@@ -216,3 +216,9 @@
 @media screen and (max-width: 600px) {
   .aContent .post .post-game-card { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Simple data table, e.g. patch notes numbers */
+.aContent .post table.post-table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 16px; }
+.aContent .post table.post-table th,
+.aContent .post table.post-table td { padding: 8px 12px; border-bottom: 1px solid #e3dde8; text-align: left; }
+.aContent .post table.post-table th { background: var(--post-soft); font-weight: 600; }
