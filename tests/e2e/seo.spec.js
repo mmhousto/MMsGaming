@@ -229,3 +229,14 @@ test.describe('Recent Posts sidebar', () => {
     expect(card).toContain('Test Post');
   });
 });
+
+test('Follow Me links to Facebook, X and TikTok on every blog page', async ({ request }) => {
+  const dir = path.join(__dirname, '../../blog');
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.php'))) {
+    const body = await (await request.get('/blog/' + f)).text();
+    expect(body, f).toContain('href="https://x.com/MMs_Gaming_Co"');
+    expect(body, f).toContain('href="https://www.tiktok.com/@mmsgamingco"');
+    expect(body, f).toContain('href="https://www.facebook.com/MMsGamingCo/"');
+    expect(body, f).not.toContain('twitter.com/');
+  }
+});

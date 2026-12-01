@@ -233,3 +233,24 @@
 .blog-layout .recent-post-title { display: block; font-weight: bold; font-size: 15px; line-height: 1.3; }
 .blog-layout .recent-post-date { display: block; font-size: 12px; color: #777; }
 .blog-layout .recent-posts-more { margin: 4px 0 0; }
+
+/* Follow Me icons (templates/follow-me.php) */
+.blog-layout .follow-me .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 4px;
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.blog-layout .follow-me .social-icon:hover,
+.blog-layout .follow-me .social-icon:focus { opacity: 0.85; color: white; }
+.blog-layout .follow-me .social-icon .fa { padding: 0; width: auto; height: auto; font-size: 26px; background: none; line-height: 1; }
+.blog-layout .follow-me .social-icon svg { width: 24px; height: 24px; fill: currentColor; }
+.blog-layout .follow-me .social-facebook { background: #3B5998; }
+.blog-layout .follow-me .social-x,
+.blog-layout .follow-me .social-tiktok { background: #000; }
