@@ -250,7 +250,8 @@
 .blog-layout .follow-me .social-icon:hover,
 .blog-layout .follow-me .social-icon:focus { opacity: 0.85; color: white; }
 .blog-layout .follow-me .social-icon .fa { padding: 0; width: auto; height: auto; font-size: 26px; background: none; line-height: 1; }
-.blog-layout .follow-me .social-icon svg { width: 24px; height: 24px; fill: currentColor; }
+.blog-layout .follow-me .social-icon img { display: block; }
+.blog-layout .follow-me .social-x img { width: 22px; height: auto; }
+.blog-layout .follow-me .social-tiktok img { width: 50px; height: 50px; border-radius: 50%; }
 .blog-layout .follow-me .social-facebook { background: #3B5998; }
-.blog-layout .follow-me .social-x,
-.blog-layout .follow-me .social-tiktok { background: #000; }
+.blog-layout .follow-me .social-x { background: #000; }
