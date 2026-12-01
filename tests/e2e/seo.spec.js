@@ -240,3 +240,10 @@ test('Follow Me links to Facebook, X and TikTok on every blog page', async ({ re
     expect(body, f).not.toContain('twitter.com/');
   }
 });
+
+test('the X and TikTok icons load', async ({ request }) => {
+  for (const icon of ['/Icons/x-logo-white-48.png', '/Icons/x-logo-white-48.webp', '/Icons/tiktok-icon-100.png', '/Icons/tiktok-icon-100.webp']) {
+    const res = await request.get(icon);
+    expect(res.status(), icon).toBe(200);
+  }
+});
