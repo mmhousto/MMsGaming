@@ -679,12 +679,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
       <img class="myimg" src="../me.JPG"/>
       <p>I am a computer science student. Starting this blog to help inform gamers of new games, updates, and anything related to gaming. Play awesome browser games, while staying up to date on the latest news.</p>
     </div>
-    <div class="card">
-      <h3>Popular Post</h3>
-      <div class="fakeimg">Image</div><br>
-      <div class="fakeimg">Image</div><br>
-      <div class="fakeimg">Image</div>
-    </div>
+    <?php echo recentPostsCard($link); ?>
     <div class="card">
       <h3>Follow Me</h3>
       <a href="https://www.facebook.com/MMsGamingCo/" class="fa fa-facebook"></a>&nbsp;

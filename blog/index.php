@@ -702,12 +702,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
           <?php echo getPosts($link); ?>
   </div>
   <div class="rightcolumn">
-    <div class="card">
-      <h3>Popular Post</h3>
-      <a href='Best-Io-Games.php'><img src='../Best-Io.jpg' class='myimg'/></a><br><br>
-      <div class="fakeimg">Image</div><br>
-      <div class="fakeimg">Image</div>
-    </div>
+    <?php echo recentPostsCard($link); ?>
     <div class="card">
       <h3>Follow Me</h3>
       <a href="https://www.facebook.com/MMsGamingCo/" class="fa fa-facebook"></a>&nbsp;

@@ -197,3 +197,35 @@ test('Slush.io, Hole.io and Carjack.io are gone and their old links go to the IO
   }
   expect(await (await request.get('/Madalin/')).text()).not.toContain('Carjack');
 });
+
+test.describe('Recent Posts sidebar', () => {
+  const { query } = require('../helpers/db');
+  test.beforeAll(() => {
+    query(`INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VALUES
+      ('Older Post', 's', '2026-02-01', '/blog/images/old.jpg', 'old', 'Shooting-and-Mouse-Look.php', 'MM', 'b'),
+      ('Newest Post', 's', '2026-03-01', '/blog/images/new.jpg', 'new', 'Top-Steam-Games-April-2025.php', 'MM', 'b')`);
+  });
+  test.afterAll(() => {
+    query("DELETE FROM posts WHERE title IN ('Older Post', 'Newest Post')");
+  });
+
+  test('the blog front page lists the newest posts first', async ({ request }) => {
+    const body = await (await request.get('/blog/')).text();
+    expect(body).not.toContain('Popular Post');
+    const card = body.slice(body.indexOf('<div class="card recent-posts">'));
+    expect(card).toContain('<h3>Recent Posts</h3>');
+    const order = ['Newest Post', 'Older Post', 'Test Post'].map((t) => card.indexOf(`<span class="recent-post-title">${t}</span>`));
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(card).toContain('<a class="recent-post" href="/blog/Top-Steam-Games-April-2025.php">');
+    expect(card).toContain('<a class="recent-post" href="/blog/Best-Io-Games.php">');
+  });
+
+  test('an article does not list itself', async ({ request }) => {
+    const body = await (await request.get('/blog/Top-Steam-Games-April-2025.php')).text();
+    const card = body.slice(body.indexOf('<div class="card recent-posts">'), body.indexOf('class="leftcolumn"', body.indexOf('recent-posts')));
+    expect(card).not.toContain('Newest Post');
+    expect(card).toContain('Older Post');
+    expect(card).toContain('Test Post');
+  });
+});

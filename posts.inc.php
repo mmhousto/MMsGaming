@@ -19,6 +19,34 @@ function getPosts($link) {
 
 
 /*
+ * Sidebar card with the newest posts (same order as the blog list), leaving
+ * out the post being read. Used on the blog front page and every article.
+ */
+function recentPostsCard($link, int $limit = 4): string
+{
+    $page = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    $result = db_query($link, 'SELECT title, posted, image, alt, href FROM posts WHERE NOT (href = ? OR href LIKE ?) ORDER BY posted DESC, aid DESC LIMIT ?', [$page, '%/' . $page, $limit]);
+    $items = '';
+    while ($result && ($row = mysqli_fetch_assoc($result))) {
+        $href = (string) $row['href'];
+        // "Best-Io-Games.php" or "blog/Best-Io-Games.php" -> "/blog/Best-Io-Games.php"
+        if (!preg_match('#^(https?:)?//|^/#', $href)) {
+            $href = '/blog/' . preg_replace('#^blog/#', '', $href);
+        }
+        $img = (string) $row['image'];
+        $items .= '<li><a class="recent-post" href="' . e($href) . '">'
+            . ($img !== '' ? '<img src="' . e($img) . '" alt="' . e($row['alt'] ?: $row['title']) . '" loading="lazy">' : '')
+            . '<span class="recent-post-title">' . e($row['title']) . '</span>'
+            . '<span class="recent-post-date">' . e($row['posted']) . '</span></a></li>';
+    }
+    if ($items === '') {
+        return '';
+    }
+    return '<div class="card recent-posts"><h3>Recent Posts</h3><ul>' . $items . '</ul>'
+        . '<p class="recent-posts-more"><a href="/blog/">All posts &raquo;</a></p></div>';
+}
+
+/*
  * The article for the blog post page being viewed, found by the page's own
  * file name (posts.href is e.g. "Best-Io-Games.php" or a full address).
  * Older "Read more" buttons posted the article id instead; still accepted.
