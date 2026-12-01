@@ -703,11 +703,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
   </div>
   <div class="rightcolumn">
     <?php echo recentPostsCard($link); ?>
-    <div class="card">
-      <h3>Follow Me</h3>
-      <a href="https://www.facebook.com/MMsGamingCo/" class="fa fa-facebook"></a>&nbsp;
-      <a href="https://twitter.com/MM6sGamingCo" class="fa fa-twitter"></a>
-    </div>
+<?php include __DIR__ . '/../templates/follow-me.php'; ?>
   </div>
   <div class="leftcolumn col-md-8">
   <div class='card'>
