@@ -25,7 +25,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   <li><a href="#apple-crumble">Apple Crumble</a>: December 2</li>
   <li><a href="#guns-of-eschaton">Guns of Eschaton</a>: December 8 (demo available)</li>
   <li><a href="#four-am">4:AM</a>: December 10</li>
-  <li><a href="#hookeye">Hookeye</a>: December (demo available)</li>
+  <li><a href="#hookeye">Hookeye</a>: delayed to Q1 2027 (demo available)</li>
 </ol>
 
 <h2 id="hela">Hela: of Mice &amp; Magic</h2>
@@ -117,12 +117,13 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 
 <h2 id="hookeye">Hookeye</h2>
 <ul class="post-game-meta">
-  <li><strong>Release:</strong> December (exact date to be announced)</li>
+  <li><strong>Release:</strong> Delayed to Q1 2027</li>
   <li><strong>Developers:</strong> Mallorian and FloralNoise</li>
   <li><strong>Platforms:</strong> PC</li>
   <li><strong>Demo:</strong> Free on Steam</li>
 </ul>
 <p>Fishing games are relaxing, right? Not this one. &ldquo;It&rsquo;s the end of the line,&rdquo; and in Hookeye you resist the madness and use questionable bait to just keep fishing, sacrificing everything for a bigger catch. It is a dark, unsettling twist on a cozy genre, and the free demo is a great way to see if you have the nerve for it.</p>
+<div class="post-tip"><p><strong>Update:</strong> Hookeye has been delayed since we published this article. Its Steam page now lists Q1 2027, and the free demo is still available.</p></div>
 <div class="post-grid">
   <figure>
     <img src="/blog/images/indie-december-2026/hookeye.jpg" alt="A freshly caught fish laid out on a wooden cutting board in Hookeye" loading="lazy" width="1100" height="619">
