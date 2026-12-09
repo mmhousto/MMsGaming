@@ -42,7 +42,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 <h2 id="when">When is Unity 7 coming out?</h2>
 <p>Unity revealed Unity 7 at Unite Seoul in July 2026. The plan is a <strong>beta in December 2026</strong> and the <strong>full release in Q1 2027</strong>. If you want to poke at it now, Unity 7 alphas (version 7000.0) have been in the Unity Hub&rsquo;s Pre-Release section since October, with alpha 23 landing on December 1. Just do not use them for a production project yet!</p>
 <p>The best news for anyone with a game in progress: Unity says Unity 7 is a <strong>direct continuation of Unity 6</strong>, not a reboot. In the words of Unity CEO Matthew Bromberg: &ldquo;No breaking changes, no new language to learn, none of the traditional upgrade headaches.&rdquo;</p>
-<p>Even better, a lot of Unity 7 is already shipping in pieces. Unity is testing the big foundations inside Unity 6.x first, and many features arrive early in <strong>Unity 6.7 LTS</strong>.</p>
+<p>Even better, a lot of Unity 7 is already shipping in pieces. Unity is testing the big foundations inside Unity 6.x first, and many features arrive early in <strong>Unity 6.7 LTS</strong>, which is <a href="/blog/Unity-6-7-LTS-Released.php">out now</a>.</p>
 <figure>
   <div class="post-video">
     <iframe src="https://www.youtube-nocookie.com/embed/ZTkvearTewE" title="Unite Seoul Keynote" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -79,11 +79,11 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 </figure>
 
 <h2 id="ecs">ECS for every GameObject</h2>
-<p>Unity 7 puts <strong>Entities at the heart of the engine</strong>. Under &ldquo;ECS for All,&rdquo; every GameObject gets an entity behind the scenes, transforms are updated, and you get performance by default without rewriting your game. In one roadmap demo, a scene jumped from <strong>24.5 FPS to 58.4 FPS</strong>.</p>
+<p>Unity is putting <strong>Entities at the heart of the engine</strong>, and this one arrived early: as of Unity 6.7 LTS, every GameObject is also an entity. Under &ldquo;ECS for All,&rdquo; every GameObject gets an entity behind the scenes, transforms are updated, and you get performance by default without rewriting your game. In one roadmap demo, a scene jumped from <strong>24.5 FPS to 58.4 FPS</strong>.</p>
 <p>Authoring gets much friendlier too: you can add <strong>Data Components straight to GameObjects and prefabs</strong>, with no subscenes or baking scripts needed.</p>
 <figure>
   <img src="/blog/images/unity-7/ecs-for-all.jpg" alt="Unity roadmap slide: ECS for All, entities at the heart of the engine, 24.5 FPS to 58.4 FPS" loading="lazy" width="1200" height="675">
-  <figcaption>ECS for All in Unity 7. Image: Unity, Unite Tokyo 2026 roadmap</figcaption>
+  <figcaption>ECS for All, shipping in Unity 6.7 LTS. Image: Unity, Unite Tokyo 2026 roadmap</figcaption>
 </figure>
 
 <h2 id="graphics">Graphics: real-time GI and Neural Rendering</h2>
@@ -170,7 +170,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
     <tr><td>Unity CLI, Unified Netcode, UI updates</td><td>Starts in 6.7 LTS, continues in Unity 7</td></tr>
     <tr><td>Neural Rendering</td><td>Starts in 6.7, expands in Unity 7</td></tr>
     <tr><td>CoreCLR with .NET 10 and C# 14</td><td>Unity 7</td></tr>
-    <tr><td>ECS for All</td><td>Unity 7</td></tr>
+    <tr><td>ECS for All</td><td>Unity 6.7 LTS</td></tr>
     <tr><td>Volumetric Fog, Graphics Kernel</td><td>Unity 7</td></tr>
     <tr><td>New Unity Animation</td><td>Unity 7</td></tr>
   </tbody>
@@ -182,7 +182,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   <li><strong>Turn on Fast Enter Play Mode</strong> and fix any code that relies on statics being reset by a domain reload.</li>
   <li><strong>Check your Asset Store packages:</strong> Unity has already tested the 68 most popular ones with CoreCLR, and more are being added.</li>
   <li><strong>Still on Built-In?</strong> Start planning your move to URP. Project Auditor is adding URP migration workflows, and Light Falloff Mode helps your lighting carry over.</li>
-  <li><strong>Get on Unity 6.7 LTS</strong> when it lands. Unity&rsquo;s upgrade path runs from 6.7 to 7.0.</li>
+  <li><strong>Get on Unity 6.7 LTS</strong>, out now. Unity&rsquo;s upgrade path runs from 6.7 to 7.0.</li>
   <li><strong>Try the alpha or beta</strong> on a copy of your project and share feedback on Unity Discussions.</li>
 </ul>
 <figure>
