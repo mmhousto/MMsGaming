@@ -128,7 +128,7 @@ test.describe('our games come first', () => {
     const showcase = body.indexOf('id="our-games"');
     expect(showcase).toBeGreaterThan(-1);
     // Before the studio/pricing introduction.
-    expect(showcase).toBeLessThan(body.indexOf("WELCOME TO MM's GAMING COMMUNITY"));
+    expect(showcase).toBeLessThan(body.indexOf('id="studio"'));
     const section = body.slice(showcase, body.indexOf('</section>', showcase));
     for (const slug of ['Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer']) {
       expect(section, slug).toContain(`class="showcase-card" href="/${slug}/"`);
@@ -151,4 +151,18 @@ test.describe('our games come first', () => {
     expect(menu.indexOf('>Our Games<')).toBeLessThan(menu.indexOf('>Games<'));
     expect(menu.indexOf('>Home<')).toBeLessThan(menu.indexOf('>Our Games<'));
   });
+});
+
+test('the homepage welcome section lists publishing, marketing and Unity development services', async ({ request }) => {
+  const body = await (await request.get('/index.php')).text();
+  const start = body.indexOf('id="studio"');
+  expect(start).toBeGreaterThan(-1);
+  const section = body.slice(start, body.indexOf('</section>', start));
+  for (const text of ['Indie Game Marketing', 'Spotlight Combo', '7-Day Signal Boost', 'Premium Publishing',
+    '$20 <span>/ platform</span>', 'Unity Game Development', 'Netcode for GameObjects', 'href="/contactform.html"']) {
+    expect(section, text).toContain(text);
+  }
+  // The old giant all-caps heading is gone, and there is only one h1.
+  expect(body).not.toContain('PRICING INFO');
+  expect(body.match(/<h1[\s>]/g)).toHaveLength(1);
 });
