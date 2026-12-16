@@ -36,7 +36,7 @@ $studioMarketingMore = [
     <div class="studio-pillar">
       <i class="fa fa-rocket" aria-hidden="true"></i>
       <h3>Publishing</h3>
-      <p>Store pages, submissions and compliance on every major platform.</p>
+      <p>Store pages, compliance checks and launch posts on any platform.</p>
     </div>
     <div class="studio-pillar">
       <i class="fa fa-bullhorn" aria-hidden="true"></i>
@@ -61,26 +61,22 @@ $studioMarketingMore = [
       <p class="studio-price">$20 <span>/ platform</span></p>
       <ul class="studio-list">
         <li>Game / app store page creation</li>
-        <li>Initial app submission</li>
         <li>Compliance checks</li>
         <li>A social media post for your launch</li>
       </ul>
-      <p class="studio-platforms-label">Available for:</p>
+      <p class="studio-platforms-label">Any platform, including:</p>
       <div class="studio-tags">
-        <span>iOS</span><span>Android</span><span>macOS</span><span>Meta Quest</span><span>Microsoft Creators Program</span><span>Steam</span>
+        <span>Steam</span><span>Apple</span><span>Google Play</span><span>Microsoft</span><span>itch.io</span><span>and more</span>
       </div>
     </div>
     <div class="studio-plan studio-plan-featured">
-      <span class="studio-ribbon">Best value</span>
+      <span class="studio-ribbon">Most complete</span>
       <h3>Premium Publishing</h3>
-      <p class="studio-price">10% <span>revenue share</span></p>
+      <p class="studio-price studio-price-quote"><a href="/contactform.html">Contact us for pricing</a></p>
       <ul class="studio-list">
-        <li>Every publishing package, on every platform</li>
-        <li>Unlimited updates</li>
-        <li>Post-launch support</li>
-        <li>Weekly social media posts</li>
+        <li>The Publishing Package on every platform you choose</li>
+        <li>Weekly social media posts until launch</li>
       </ul>
-      <p class="studio-note">No upfront cost: we take 10% of the revenue from your game&rsquo;s sales.</p>
     </div>
   </div>
 
