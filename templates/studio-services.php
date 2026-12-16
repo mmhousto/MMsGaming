@@ -4,7 +4,7 @@
  * Edit prices and packages here; styles are in css/studio.css.
  */
 $studioMarketingMore = [
-    ['Single Shot', 'One custom X post about your game.', '$5'],
+    ['Single Shot', 'One custom X post about your game.', '$3'],
     ['Thread Builder', 'A 5&ndash;8 post X thread on your game&rsquo;s features or dev story.', '$15'],
     ['Trailer / GIF Cut', 'Short clips or GIFs cut from your footage, ready to post.', '$25'],
     ['Launch Day Blitz', '3&ndash;5 posts on launch day plus a short thread.', '$25'],
