@@ -83,8 +83,7 @@ $studioMarketingMore = [
   <h2 class="studio-heading">Indie Game Marketing <span class="studio-new">New</span></h2>
   <p class="studio-intro">Get your game seen on our <a href="/blog/">indie gaming news blog</a> and on X at <a href="https://x.com/MMs_Gaming_Co" target="_blank" rel="noopener">@MMs_Gaming_Co</a>.</p>
   <div class="studio-plans">
-    <div class="studio-plan studio-plan-featured">
-      <span class="studio-ribbon">Most popular</span>
+    <div class="studio-plan">
       <h3>Spotlight Combo</h3>
       <p class="studio-price">$5</p>
       <ul class="studio-list">
@@ -92,7 +91,8 @@ $studioMarketingMore = [
         <li>An X post linking to it</li>
       </ul>
     </div>
-    <div class="studio-plan">
+    <div class="studio-plan studio-plan-featured">
+      <span class="studio-ribbon">Most popular</span>
       <h3>7-Day Signal Boost</h3>
       <p class="studio-price">$20</p>
       <ul class="studio-list">
