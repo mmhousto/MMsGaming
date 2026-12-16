@@ -931,42 +931,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 <br>
 <?php include __DIR__ . '/templates/my-games-showcase.php'; ?>
 
-<div class="bgY" style="text-align: middle;">
-    
-    <h1><font size="+3"><strong>WELCOME TO MM's GAMING COMMUNITY!<br/>We are an independent game development & publishing studio! Need help developing or publishing your indie game? <a href='contactform.html'>Reach out to us!</a></strong></font></h1>
-    <h2><strong>PRICING INFO</strong></h2>
-    <p><font size="+2">Host Your Free Browser Game = FREE</font></p>
-    <p><font size="+2">Blog Post = $5</font></p>
-    
-    <h3><strong>Publishing Services:</strong></h3>
-    <ul><font size="+2">
-        <li>iOS Publishing Package</li>
-        <li>Android Publishing Package</li>
-        <li>MacOS Publishing Package</li>
-        <li>Meta Quest Publishing Package</li>
-        <li>Microsoft Creators Program Publishing Package</li>
-        <li>Steam Publishing Package</li>
-        <li>Premium Publishing Package</li>
-        <li>Post-Launch Support and Updates</li>
-    </font></ul>
-    <p><font size="+2">Publishing Package includes Game/App Store Page Creation, Initial App Submission, Compliance Checks and Social Media Post. $20/platform</font></p>
-    <p><font size="+2">Premium Publishing Package includes all publishing packages and unlimited updates with weekly Social Media Posts. MM's Gaming Community uses a Revenue Share Model: We take 10% of the revenue generated from the game sales.</font></p>
-    
-    <h3><strong>Unity Game Development Services</strong></h3>
-    <ul><font size="+2">
-        <li>iOS Game Center Integration</li>
-        <li>Android Google Play Game Services Integration</li>
-        <li>Steam SDK Integration</li>
-        <li>Cross-Platform Development</li>
-        <li>Multiplayer with PUN</li>
-        <li>Multiplayer with Netcode for GameObjects</li>
-        <li>Consultation and assistance with game design, mechanics, and user experience.</li>
-        <li>Code review and optimization to improve game performance and stability.</li>
-        <li>QA Testing</li>
-    </font></ul>
-    <p><font size="+2"><a href='contactform.html'>Contact us</a> for pricing and payment!</font></p>
-<br>
-	</div>
+<?php include __DIR__ . '/templates/studio-services.php'; ?>
 <br>
 
     <div class="bgY" style="text-align: left;">
