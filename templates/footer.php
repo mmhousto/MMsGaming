@@ -25,7 +25,7 @@ $footerSlim = $footerClass === 'footer2';
       <a href="/Free-Games.php">Free Games</a>
       <a href="/blog/">Blog</a>
       <a href="/about.php">About</a>
-      <a href="/contactform.html">Contact Me!</a>
+      <a href="/contactform.html">Contact Us!</a>
     </nav>
     <div class="site-footer-social">
       <p>Follow us</p>
@@ -35,7 +35,7 @@ $footerSlim = $footerClass === 'footer2';
 <?php } ?>
   <div class="site-footer-bottom">
     <span>© 2019-<?php echo date('Y'); ?> MM's Gaming Community LLC. All Rights Reserved.</span>
-    <span class="site-footer-legal"><a href="/sitemap.xml">Sitemap</a> <a href="/terms.html">Terms &amp; Conditions</a> <a href="<?php echo e($privacyUrl); ?>">Privacy Policy</a><?php if ($footerSlim) { ?> <a href="/contactform.html">Contact Me!</a><?php } ?></span>
+    <span class="site-footer-legal"><a href="/sitemap.xml">Sitemap</a> <a href="/terms.html">Terms &amp; Conditions</a> <a href="<?php echo e($privacyUrl); ?>">Privacy Policy</a><?php if ($footerSlim) { ?> <a href="/contactform.html">Contact Us!</a><?php } ?></span>
 <?php if ($footerSlim) { include __DIR__ . '/social-icons.php'; } ?>
   </div>
 </footer>
