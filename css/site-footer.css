@@ -32,7 +32,9 @@
   padding: 32px 24px 24px;
 }
 #site-footer .site-footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-#site-footer .site-footer-brand img { display: block; width: 150px; height: 50px; }
+#site-footer .site-footer-brand .site-footer-logo { padding: 8px 10px; background: #ffffff; border-radius: 16px; }
+#site-footer .site-footer-brand .site-footer-logo:hover, #site-footer .site-footer-brand .site-footer-logo:focus { text-decoration: none; box-shadow: 0 0 0 3px #38b6ff; }
+#site-footer .site-footer-brand img { display: block; width: 96px; height: 85px; }
 #site-footer .site-footer-links { display: flex; flex-direction: column; gap: 6px; }
 #site-footer .site-footer-links a { font-weight: bold; }
 #site-footer .site-footer-social p { font-weight: bold; color: #ffffff; margin-bottom: 10px; }
@@ -92,4 +94,4 @@
   #site-footer .site-footer-legal { justify-content: center; }
   #site-footer.site-footer-slim { position: static; }
 }
-#site-footer .site-footer-brand a { display: block; padding: 0; margin: 0; }
+#site-footer .site-footer-brand a { display: block; margin: 0; }

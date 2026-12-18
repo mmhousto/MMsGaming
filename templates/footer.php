@@ -17,7 +17,7 @@ $footerSlim = $footerClass === 'footer2';
 <?php if (!$footerSlim) { ?>
   <div class="site-footer-inner">
     <div class="site-footer-brand">
-      <a href="/index.php"><picture><source srcset="/Icons/mms-logo-300.webp" type="image/webp"><img src="/Icons/mms-logo-300.png" alt="MM's Gaming Community" width="150" height="50" loading="lazy"></picture></a>
+      <a class="site-footer-logo" href="/index.php"><picture><source srcset="/Icons/mms-gaming-co-logo-192.webp" type="image/webp"><img src="/Icons/mms-gaming-co-logo-192.png" alt="MM's Gaming Co. logo" width="96" height="85" loading="lazy"></picture></a>
       <p>Independent studio that develops, publishes and markets indie games.</p>
     </div>
     <nav class="site-footer-links" aria-label="Footer">
