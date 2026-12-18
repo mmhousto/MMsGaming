@@ -112,7 +112,13 @@ test('Retro Space Ball shows its itch.io build in a frame', async ({ request }) 
 
 test('Our Games lists every published game from the table, and only those', async ({ request }) => {
   const body = await (await request.get('/Unity-Games.php')).text();
-  const list = body.match(/<ul[^>]*id="my-games-list">([\s\S]*?)<\/ul>/)[1];
+  // Same cards as the home page "Play Our Games" section, as the page heading.
+  const start = body.indexOf('id="my-games-list"');
+  expect(start).toBeGreaterThan(-1);
+  const list = body.slice(start, body.indexOf('</section>', start));
+  expect(body).toMatch(/<h1 class="showcase-title"><strong>OUR GAMES<\/strong><\/h1>/);
+  expect(list).toContain('class="showcase-card"');
+  expect(list).not.toContain('See all our games');
   for (const slug of ['Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer', 'RetroSpaceBall']) {
     expect(list, slug).toContain(`href="/${slug}/"`);
   }

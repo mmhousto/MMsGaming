@@ -884,17 +884,13 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
     
 <div id="MyGames" class="tabcontent">
     
- <div class="bgW">
-     
- <h1 style="text-align: center;"><font size="+5"><strong>Our Games</strong></font></h1>
-<p style="text-align: left;"><font size="+3">Play games developed & published by MM's Gaming Community LLC! These are Unity games I have made/worked on:</font></p><br/>
-    <ul style="display: flex; list-style-type: none;" id="my-games-list">
-<?php foreach (unity_games_published($link) as $mmsgGame) { ?>
-        <li><a href="/<?php echo rawurlencode($mmsgGame['slug']); ?>/"><?php if ($mmsgGame['thumbnail'] !== '') { ?><img alt="<?php echo e($mmsgGame['tagline'] ?: $mmsgGame['title']); ?>" src="<?php echo e($mmsgGame['thumbnail']); ?>" width="120"/><br/><?php } ?><font size="+3"><?php echo e($mmsgGame['title']); ?></font></a></li>
-<?php } ?>
-	</ul><br/>
-	
-  </div>
+<?php
+$showcaseTitle = 'OUR GAMES';
+$showcaseHeading = 'h1';
+$showcaseIntro = "Games developed and published by MM's Gaming Community LLC. Play in your browser or get them on Steam, Xbox and mobile.";
+$showcaseMore = false;
+include __DIR__ . '/templates/my-games-showcase.php';
+?>
 <br>
 
 <script defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>

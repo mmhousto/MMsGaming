@@ -1,0 +1,95 @@
+/* Shared site footer (templates/footer.php). Selectors start with
+   #site-footer so the many older per-page .footer / p / ul / a rules lose. */
+#site-footer {
+  display: block;
+  position: static;
+  clear: both;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: #0b1736;
+  color: #dfe7ff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(to right, #2076ff, #38b6ff, #ff3d7f) 1;
+  box-sizing: border-box;
+}
+#site-footer *, #site-footer *::before, #site-footer *::after { box-sizing: border-box; }
+#site-footer p { width: auto; margin: 0; line-height: 1.5; font-size: 15px; color: #dfe7ff; }
+#site-footer a { color: #ffffff; text-decoration: none; }
+#site-footer a:hover, #site-footer a:focus { color: #38b6ff; text-decoration: underline; }
+
+#site-footer .site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+}
+#site-footer .site-footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+#site-footer .site-footer-brand img { display: block; width: 150px; height: 50px; }
+#site-footer .site-footer-links { display: flex; flex-direction: column; gap: 6px; }
+#site-footer .site-footer-links a { font-weight: bold; }
+#site-footer .site-footer-social p { font-weight: bold; color: #ffffff; margin-bottom: 10px; }
+
+#site-footer .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+#site-footer .social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+#site-footer .social-link:hover, #site-footer .social-link:focus { transform: translateY(-2px); color: #ffffff; text-decoration: none; }
+#site-footer .social-link-facebook:hover, #site-footer .social-link-facebook:focus { background: #1877f2; }
+#site-footer .social-link-x:hover, #site-footer .social-link-x:focus { background: #000000; }
+#site-footer .social-link-tiktok:hover, #site-footer .social-link-tiktok:focus { background: #fe2c55; }
+#site-footer .social-link-discord:hover, #site-footer .social-link-discord:focus { background: #5865f2; }
+#site-footer .social-link svg { display: block; width: 20px; height: 20px; }
+
+#site-footer .site-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  color: #aab6d6;
+}
+#site-footer .site-footer-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+#site-footer .site-footer-legal a { color: #cfd9f5; }
+
+/* Slim bar for full-screen game pages: one row, fixed to the bottom. */
+#site-footer.site-footer-slim { position: fixed; left: 0; bottom: 0; z-index: 50; border-top-width: 3px; }
+#site-footer.site-footer-slim .site-footer-bottom { max-width: none; padding: 6px 16px; border-top: 0; }
+#site-footer.site-footer-slim .social-links { gap: 6px; }
+#site-footer.site-footer-slim .social-link { width: 28px; height: 28px; }
+#site-footer.site-footer-slim .social-link svg { width: 15px; height: 15px; }
+
+@media (max-width: 800px) {
+  #site-footer .site-footer-inner { grid-template-columns: 1fr 1fr; }
+  #site-footer .site-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  #site-footer .site-footer-inner { grid-template-columns: 1fr; text-align: center; padding: 26px 16px 18px; }
+  #site-footer .site-footer-brand { align-items: center; }
+  #site-footer .site-footer-links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+  #site-footer .social-links { justify-content: center; }
+  #site-footer .site-footer-bottom { flex-direction: column; text-align: center; padding: 14px 16px; }
+  #site-footer .site-footer-legal { justify-content: center; }
+  #site-footer.site-footer-slim { position: static; }
+}
+#site-footer .site-footer-brand a { display: block; padding: 0; margin: 0; }
