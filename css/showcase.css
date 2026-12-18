@@ -10,7 +10,7 @@
   box-sizing: border-box;
 }
 /* index.php sets p, h1-h6 { width: 90% } which pushes text left; undo it here. */
-.showcase p, .showcase h2 { width: auto; margin-left: auto; margin-right: auto; }
+.showcase p, .showcase h1, .showcase h2 { width: auto; margin-left: auto; margin-right: auto; }
 .showcase-title { margin: 0 0 6px; font-size: 2.2rem; line-height: 1.2; }
 .showcase-intro { font-size: 1.15rem; line-height: 1.4; margin: 0 0 16px; }
 .showcase-grid {
