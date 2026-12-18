@@ -58,7 +58,7 @@ for (const who of ['guest', 'player']) {
         // Pages with the site footer use the shared one (working links, current year).
         expect(body, `old footer on ${page}`).not.toContain('<footer id="gradient"');
         if (body.includes('<footer id="site-footer"')) {
-          expect(body, `footer contact link on ${page}`).toContain('<a href="/contactform.html">Contact Me!</a>');
+          expect(body, `footer contact link on ${page}`).toContain('<a href="/contactform.html">Contact Us!</a>');
           expect(body, `footer year on ${page}`).toContain(`© 2019-${new Date().getFullYear()}`);
           for (const social of ['facebook.com/MMsGamingCo', 'x.com/MMs_Gaming_Co', 'tiktok.com/@mmsgamingco', 'discord.gg/BvEqRUh']) {
             expect(body, `footer ${social} link on ${page}`).toContain(social);

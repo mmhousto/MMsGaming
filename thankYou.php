@@ -318,7 +318,7 @@ span2 {
 
 </center>
 <div id="gradient" class="footer">
-  <span1 class="alignLeft">© 2019-2024 MM's Gaming Community LLC. All Rights Reserved.</span1><span1 class="alignRight"><a href="sitemap.xml">Sitemap</a> | <a href="terms.html">Terms & Conditions</a> | <a href="privacyPolicy.html">Privacy Policy</a> | <a href="contactform.html">Contact Me!</a></span1>
+  <span1 class="alignLeft">© 2019-2024 MM's Gaming Community LLC. All Rights Reserved.</span1><span1 class="alignRight"><a href="sitemap.xml">Sitemap</a> | <a href="terms.html">Terms & Conditions</a> | <a href="privacyPolicy.html">Privacy Policy</a> | <a href="contactform.html">Contact Us!</a></span1>
 </div>
 </body>
 

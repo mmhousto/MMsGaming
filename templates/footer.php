@@ -17,7 +17,7 @@ $footerSlim = $footerClass === 'footer2';
 <?php if (!$footerSlim) { ?>
   <div class="site-footer-inner">
     <div class="site-footer-brand">
-      <a href="/index.php"><picture><source srcset="/Icons/mms-logo-300.webp" type="image/webp"><img src="/Icons/mms-logo-300.png" alt="MM's Gaming Community" width="150" height="50" loading="lazy"></picture></a>
+      <a class="site-footer-logo" href="/index.php"><picture><source srcset="/Icons/mms-gaming-co-logo-192.webp" type="image/webp"><img src="/Icons/mms-gaming-co-logo-192.png" alt="MM's Gaming Co. logo" width="96" height="85" loading="lazy"></picture></a>
       <p>Independent studio that develops, publishes and markets indie games.</p>
     </div>
     <nav class="site-footer-links" aria-label="Footer">
@@ -25,7 +25,7 @@ $footerSlim = $footerClass === 'footer2';
       <a href="/Free-Games.php">Free Games</a>
       <a href="/blog/">Blog</a>
       <a href="/about.php">About</a>
-      <a href="/contactform.html">Contact Me!</a>
+      <a href="/contactform.html">Contact Us!</a>
     </nav>
     <div class="site-footer-social">
       <p>Follow us</p>
@@ -35,7 +35,7 @@ $footerSlim = $footerClass === 'footer2';
 <?php } ?>
   <div class="site-footer-bottom">
     <span>© 2019-<?php echo date('Y'); ?> MM's Gaming Community LLC. All Rights Reserved.</span>
-    <span class="site-footer-legal"><a href="/sitemap.xml">Sitemap</a> <a href="/terms.html">Terms &amp; Conditions</a> <a href="<?php echo e($privacyUrl); ?>">Privacy Policy</a><?php if ($footerSlim) { ?> <a href="/contactform.html">Contact Me!</a><?php } ?></span>
+    <span class="site-footer-legal"><a href="/sitemap.xml">Sitemap</a> <a href="/terms.html">Terms &amp; Conditions</a> <a href="<?php echo e($privacyUrl); ?>">Privacy Policy</a><?php if ($footerSlim) { ?> <a href="/contactform.html">Contact Us!</a><?php } ?></span>
 <?php if ($footerSlim) { include __DIR__ . '/social-icons.php'; } ?>
   </div>
 </footer>

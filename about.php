@@ -870,7 +870,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 <br>
 
   <div class="bgW">
-  <h4 style="text-align: center;"><font size="+3" align="left"><strong>PUBLISH YOUR GAME</strong></font></h4><p style="text-align: left;"><font size="+2">Do you want to publish your own WebGL, HTML5, IO, epic game? Feel free to <a class="orange" href="contactform.html">Contact Me</a>. Then fill out the form on the next page and we can discuss further... I look forward to hearing from you, your feedback helps improve my website!<br></font></p>
+  <h4 style="text-align: center;"><font size="+3" align="left"><strong>PUBLISH YOUR GAME</strong></font></h4><p style="text-align: left;"><font size="+2">Do you want to publish your own WebGL, HTML5, IO, epic game? Feel free to <a class="orange" href="contactform.html">Contact Us</a>. Then fill out the form on the next page and we can discuss further... I look forward to hearing from you, your feedback helps improve my website!<br></font></p>
   </div>
 
 </div>

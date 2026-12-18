@@ -920,7 +920,7 @@ custom layout.<br>
 MM’s Gaming Co. has a bunch of amazing items
 specially designed for you. Use these items to design your
 dream custom layout.<br><br>
-HAVE A LOOK. NEED HELP? <a href="contactform.htm">CONTACT ME!</a></font></p></div>
+HAVE A LOOK. NEED HELP? <a href="contactform.html">CONTACT US!</a></font></p></div>
   <div style="overflow-x:auto;">
   <table border='2' id='myStore'>
     <tr>
