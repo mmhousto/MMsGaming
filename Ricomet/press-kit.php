@@ -75,12 +75,12 @@ return [
 
     // Press kit
     'facts' => [
-        'Title' => 'Ricomet: Ricochet Roguelite',
-        'Developer' => "MM's Gaming Community LLC",
+        'Title' => 'Ricomet',
+        'Developer' => 'Morgan Houston',
         'Publisher' => "MM's Gaming Community LLC",
         'Release date' => 'January 4, 2027',
         'Platforms' => 'iPhone and iPad (iOS)',
-        'Genre' => 'Action, arcade roguelite',
+        'Genre' => 'Action, Roguelite, Retro, Arcade',
         'Price' => 'Free, with optional in-app purchases',
         'Run length' => '3 to 8 minutes',
         'Languages' => 'English',
