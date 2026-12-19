@@ -77,7 +77,7 @@ INSERT INTO unity_games (slug, title, play_type, published) VALUES ('TestHiddenG
 INSERT INTO unity_games (slug, title, tagline, description, how_to_play, controls, tips, credits, thumbnail,
   play_type, launch_url, steam_url, itch_url, xbox_url, app_store_url, privacy_url, meta_description, sort_order)
 VALUES ('ZombCube', 'ZombCube', 'A 3D FPS, wave-based, zombie survival game on PC, Xbox, MacOS, tvOS and iOS.',
-  'ZombCube is a first-person, cross-platform, zombie survival, wave based game. Play solo or with friends all over the world destroying the evil ZombCubes. Use teamwork, leadership, and skills to be the best and rank on the leaderboards.\n\nZombCube was designed to allow students to follow along and incorporate a lot of cross-platform features. We look into Unity Ads, In-App Purchases, Unity''s New Input System, Pathfinding, and networking.\n\nFeatures: multiplayer, singleplayer, blasters, skins, music, stats, leaderboards and achievements.\n\nZombCube is in early access. Report bugs through the Contact Me page.',
+  'ZombCube is a first-person, cross-platform, zombie survival, wave based game. Play solo or with friends all over the world destroying the evil ZombCubes. Use teamwork, leadership, and skills to be the best and rank on the leaderboards.\n\nZombCube was designed to allow students to follow along and incorporate a lot of cross-platform features. We look into Unity Ads, In-App Purchases, Unity''s New Input System, Pathfinding, and networking.\n\nFeatures: multiplayer, singleplayer, blasters, skins, music, stats, leaderboards and achievements.\n\nZombCube is in early access. Report bugs through the Contact Us page.',
   'Survive wave after wave of ZombCubes, alone or with friends. Swap between blasters, pick the right weapon for each wave and climb the leaderboards.',
   'Left Stick | to move\nSwipe/Right Stick | to look\nSpace/Bottom Button | to jump\nLMB/Right Trigger | to fire\nQ/Top Button | to swap weapons (hold for weapon select)\n1 2 3 4/D-Pad | to quick switch\nE/Button Left | to interact (hold)\nEsc/P/Start | to pause',
   '',
@@ -130,3 +130,13 @@ ON DUPLICATE KEY UPDATE slug = slug;
 
 -- db/migrations/005_magnet_destroyer_play.sql
 UPDATE unity_games SET play_type = 'launch', launch_url = '/Magnet-Destroyer/Play-Magnet-Destroyer/' WHERE slug = 'Magnet-Destroyer';
+
+-- Row from db/migrations/026_ricomet.sql
+INSERT INTO unity_games (slug, title, tagline, description, thumbnail, play_type,
+  app_store_url, privacy_url, meta_description, published, sort_order)
+VALUES ('Ricomet', 'Ricomet', 'A one-finger neon arcade roguelite. Coming to iOS January 4.',
+  'Drag. Release. Ricochet. You are a comet of neon light: drag anywhere to aim, let go, and smash through everything in your path.',
+  '/Ricomet/images/icon-256.png', 'store',
+  'https://apps.apple.com/app/id6839930359', '/OurGames/PrivacyPolicy.html',
+  'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Coming to the App Store January 4, 2027. Play the TestFlight beta now.',
+  1, 1);
