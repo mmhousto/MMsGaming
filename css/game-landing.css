@@ -86,7 +86,8 @@
 .gl-small { font-size: 0.9rem; color: var(--gl-muted); margin: 10px 0 0; }
 
 .gl-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--gl-line); background: #000; box-shadow: 0 0 30px rgba(255, 61, 216, 0.2); }
-.gl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gl-video iframe, .gl-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gl-video video { object-fit: contain; background: #000; }
 
 .gl-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .gl-feature { padding: 18px; border-radius: 16px; background: var(--gl-panel); border: 1px solid var(--gl-line); }
@@ -137,6 +138,27 @@
 .gl-zomb .gl-icon img { box-shadow: 0 0 24px rgba(255, 59, 48, 0.5); }
 .gl-zomb.gl h1 { text-shadow: 0 0 18px rgba(95, 225, 239, 0.5); }
 .gl-zomb .gl-video { box-shadow: 0 0 30px rgba(255, 59, 48, 0.25); }
+
+/* "medieval" theme (Imprecision): forest green and torch gold, Cinzel headings */
+.gl-medieval {
+  --gl-bg: #0c120d;
+  --gl-panel: #142016;
+  --gl-line: #2a3a2c;
+  --gl-text: #f1efe4;
+  --gl-muted: #b8bba6;
+  --gl-cyan: #3fb8f0;
+  --gl-pink: #f2b33d;
+  --gl-yellow: #f2b33d;
+}
+.gl-medieval h1, .gl-medieval h2, .gl-medieval h3, .gl-medieval .gl-tagline { font-family: Cinzel, Georgia, "Times New Roman", serif; }
+.gl-medieval.gl h1 { text-shadow: 0 0 18px rgba(63, 184, 240, 0.45); }
+.gl-medieval h2 { color: #6fd36b; }
+.gl-medieval .gl-store-primary, .gl-medieval .gl-store-steam { background: linear-gradient(135deg, #f2b33d, #c4711a); color: #1a1205; border: 0; box-shadow: 0 0 18px rgba(242, 179, 61, 0.4); }
+.gl.gl-medieval .gl-store-primary:hover, .gl.gl-medieval .gl-store-primary:focus,
+.gl.gl-medieval .gl-store-steam:hover, .gl.gl-medieval .gl-store-steam:focus { color: #1a1205; background: linear-gradient(135deg, #ffc95a, #d9822a); box-shadow: 0 0 26px rgba(242, 179, 61, 0.7); }
+.gl-medieval .gl-icon img { box-shadow: 0 0 24px rgba(242, 179, 61, 0.45); }
+.gl-medieval .gl-feature li::before { background: #6fd36b; box-shadow: 0 0 8px #6fd36b; }
+.gl-medieval .gl-video { box-shadow: 0 0 30px rgba(242, 179, 61, 0.2); }
 
 /* Each store's own color on hover (after the themes, so it wins) */
 .gl .gl-store-steam:hover, .gl .gl-store-steam:focus { background: rgba(102, 192, 244, 0.2); }

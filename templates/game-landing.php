@@ -107,7 +107,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
   <link rel="stylesheet" href="/css/game-page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=<?php echo e($g['heading_font'] ?? 'Orbitron:wght@600;800'); ?>&display=swap">
   <link rel="stylesheet" href="/css/game-landing.css">
   <style type="text/css">
     body { cursor: <?php include __DIR__ . '/../loadCursor.php'; ?>; font-family: <?php include __DIR__ . '/../loadFont.php'; ?>; }
@@ -161,7 +161,19 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
     </nav>
   </section>
 
-<?php if (!empty($g['trailer']['youtube'])) { $yt = rawurlencode($g['trailer']['youtube']); ?>
+<?php if (!empty($g['trailer']['video'])) { ?>
+  <section class="gl-section" id="trailer" aria-labelledby="gl-trailer-title">
+    <h2 id="gl-trailer-title"><?php echo e($g['trailer']['heading'] ?? 'Gameplay Trailer'); ?></h2>
+    <div class="gl-video">
+      <video controls playsinline preload="none" poster="<?php echo e($g['trailer']['poster']); ?>" aria-label="<?php echo e($g['trailer']['title']); ?>">
+        <source src="<?php echo e($g['trailer']['video']); ?>" type="video/mp4">
+      </video>
+    </div>
+<?php if (!empty($g['trailer']['note'])) { ?>
+    <p class="gl-small"><?php echo e($g['trailer']['note']); ?></p>
+<?php } ?>
+  </section>
+<?php } elseif (!empty($g['trailer']['youtube'])) { $yt = rawurlencode($g['trailer']['youtube']); ?>
   <section class="gl-section" id="trailer" aria-labelledby="gl-trailer-title">
     <h2 id="gl-trailer-title"><?php echo e($g['trailer']['heading'] ?? 'Gameplay Trailer'); ?></h2>
     <div class="gl-video">
