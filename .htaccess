@@ -14,6 +14,10 @@ RewriteRule (^|/)(package(-lock)?\.json|\.git[^/]*|\.user\.ini)$ - [R=404,L]
 # The sitemap is built from the site itself (sitemap.php).
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+# Ricomet's App Store listing gives /PrivacyPolicy.html as its privacy policy; the
+# policy lives in /OurGames/. (Case-sensitive, so the site's /privacyPolicy.html is untouched.)
+RewriteRule ^PrivacyPolicy\.html$ /OurGames/PrivacyPolicy.html [R=301,L]
+
 # UNO Online was renamed Duo with Friends: send old links and bookmarks to the new page.
 RewriteRule ^UNO(/.*)?$ /Duo/ [R=301,L]
 

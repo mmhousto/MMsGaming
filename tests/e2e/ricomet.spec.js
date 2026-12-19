@@ -1,0 +1,64 @@
+// @ts-check
+// Ricomet's landing page and press kit (/Ricomet/, built by templates/game-landing.php).
+const { test, expect } = require('@playwright/test');
+
+const RELEASED = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) >= '2027-01-04';
+
+test('Ricomet page: title, store buttons, trailer, screenshots and press kit', async ({ request }) => {
+  const res = await request.get('/Ricomet/');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  // Same check as pages.spec.js (older shared files still warn for guests, hidden on the live site).
+  expect(body).not.toMatch(/(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|Warning<\/b>:\s+mysqli)/);
+
+  expect(body).toContain('<h1 id="gl-title">Ricomet: Ricochet Roguelite</h1>');
+  expect(body).toContain('<link rel="canonical" href="https://mms-gaming.com/Ricomet/">');
+  expect(body).toContain('<meta property="og:image" content="https://mms-gaming.com/Ricomet/images/keyart-2400.jpg">');
+  expect(body).toContain('"@type":"VideoGame"');
+
+  // Store buttons sit above the trailer.
+  const stores = body.indexOf('id="gl-stores"');
+  expect(stores).toBeGreaterThan(-1);
+  expect(stores).toBeLessThan(body.indexOf('id="trailer"'));
+  if (RELEASED) {
+    expect(body).toContain('href="https://apps.apple.com/app/id6839930359"');
+    expect(body).not.toContain('testflight.apple.com');
+  } else {
+    expect(body).toContain('href="https://testflight.apple.com/join/Zy8x9raz"');
+    expect(body).toContain('On the App Store January 4, 2027');
+    expect(body).not.toContain('href="https://apps.apple.com/app/id6839930359"');
+  }
+
+  expect(body).toContain('src="https://www.youtube-nocookie.com/embed/ebt9Yq6dm8w?rel=0"');
+  expect(body.match(/class="gl-shot"/g)).toHaveLength(8);
+  for (const id of ['trailer', 'about', 'screenshots', 'press-kit']) {
+    expect(body, id).toContain(`id="${id}"`);
+    expect(body, `jump link ${id}`).toContain(`<a href="#${id}">`);
+  }
+  expect(body).toContain('<dt>Release date</dt>');
+  expect(body).toContain('href="/OurGames/PrivacyPolicy.html"');
+});
+
+test('Ricomet images and press downloads are there', async ({ request }) => {
+  const body = await (await request.get('/Ricomet/')).text();
+  const urls = new Set([...body.matchAll(/(?:src|srcset|href)="(\/Ricomet\/[^" ]+)/g)].map((m) => m[1]));
+  for (const u of [...body.matchAll(/data-gl-full="([^"]+)"/g)].map((m) => m[1])) {
+    urls.add(u + '.jpg');
+    urls.add(u + '.webp');
+  }
+  expect(urls.size).toBeGreaterThan(30);
+  for (const url of urls) {
+    expect((await request.head(url)).status(), url).toBe(200);
+  }
+  for (const file of ['Ricomet-Press-Kit.zip', 'Ricomet_AppIcon_1024.png', 'Ricomet_KeyArt_3840x1646.jpg']) {
+    expect(body).toContain(`href="/Ricomet/press/${file}" download`);
+  }
+});
+
+test('Ricomet comes first in "Play Our Games" and on the Our Games page', async ({ request }) => {
+  for (const page of ['/index.php', '/Unity-Games.php']) {
+    const body = await (await request.get(page)).text();
+    const first = body.match(/class="showcase-card" href="([^"]+)"/);
+    expect(first && first[1], page).toBe('/Ricomet/');
+  }
+});
