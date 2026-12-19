@@ -107,12 +107,44 @@ test('ZombCube: landing page with Play in browser, store buttons, controls, cred
   }
 });
 
-test('Imprecision is a store page; Magnet Destroyer launches its own build', async ({ request }) => {
-  const imp = await (await request.get('/Imprecision/')).text();
+test('Imprecision: landing page with store buttons, intro cutscene and press kit', async ({ request }) => {
+  const res = await request.get('/Imprecision/');
+  expect(res.status()).toBe(200);
+  const imp = await res.text();
+  expect(imp).not.toMatch(/(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|Warning<\/b>:\s+mysqli)/);
+  expect(imp).toContain('<h1 id="gl-title">Imprecision</h1>');
+  expect(imp).toContain('class="gl gl-medieval"');
   expect(imp).not.toContain('id="play-game"');
-  expect(imp).toContain('href="https://store.steampowered.com/app/2466820/Imprecision"');
+  for (const href of ['https://store.steampowered.com/app/2466820/Imprecision/',
+    'https://www.xbox.com/en-US/games/store/imprecision/9pftxqfp0p4w',
+    'https://apps.apple.com/us/app/imprecision/id1611688361', 'https://mms-gaming-co.itch.io/imprecision']) {
+    const at = imp.indexOf(`href="${href}" target="_blank" rel="noopener"`);
+    expect(at, href).toBeGreaterThan(-1);
+    expect(at, href).toBeLessThan(imp.indexOf('id="trailer"'));
+  }
+  // Fixed links: no Early Access Xbox page, TestFlight beta or Google Play.
+  expect(imp).not.toContain('imprecision-early-access');
+  expect(imp).not.toContain('testflight.apple.com');
+  expect(imp).not.toContain('play.google.com');
+  expect(imp).toContain('<source src="/Imprecision/video/intro-cutscene.mp4" type="video/mp4">');
   expect(imp).toContain('CC BY 4.0');
+  expect(imp.match(/class="gl-shot"/g)).toHaveLength(8);
+  expect(imp).toContain('<a href="/ImprecisionPrivacyPolicy.html">Imprecision Privacy Policy</a>');
+  const urls = new Set([...imp.matchAll(/(?:src|srcset|href|poster)="(\/Imprecision\/[^" ]+)/g)].map((m) => m[1]));
+  for (const u of [...imp.matchAll(/data-gl-full="([^"]+)"/g)].map((m) => m[1])) {
+    urls.add(u + '.jpg');
+    urls.add(u + '.webp');
+  }
+  for (const file of ['Imprecision-Press-Kit.zip', 'Imprecision_Logo_1080.png', 'Imprecision_KeyArt_3840x2160.jpg']) {
+    expect(imp).toContain(`href="/Imprecision/press/${file}" download`);
+  }
+  expect(urls.size).toBeGreaterThan(25);
+  for (const url of urls) {
+    expect((await request.head(url)).status(), url).toBe(200);
+  }
+});
 
+test('Magnet Destroyer launches its own build', async ({ request }) => {
   const mag = await (await request.get('/Magnet-Destroyer/')).text();
   expect(mag).toContain('<a class="button" id="play-game" href="/Magnet-Destroyer/Play-Magnet-Destroyer/">PLAY GAME</a>');
   expect(mag).toContain('href="https://apps.apple.com/us/app/magnet-destroyer/id1622929531"');
