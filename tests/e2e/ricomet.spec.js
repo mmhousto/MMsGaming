@@ -11,7 +11,7 @@ test('Ricomet page: title, store buttons, trailer, screenshots and press kit', a
   // Same check as pages.spec.js (older shared files still warn for guests, hidden on the live site).
   expect(body).not.toMatch(/(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|Warning<\/b>:\s+mysqli)/);
 
-  expect(body).toContain('<h1 id="gl-title">Ricomet: Ricochet Roguelite</h1>');
+  expect(body).toContain('<h1 id="gl-title">Ricomet</h1>');
   expect(body).toContain('<link rel="canonical" href="https://mms-gaming.com/Ricomet/">');
   expect(body).toContain('<meta property="og:image" content="https://mms-gaming.com/Ricomet/images/keyart-2400.jpg">');
   expect(body).toContain('"@type":"VideoGame"');

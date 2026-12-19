@@ -68,19 +68,43 @@ test("game pages' points script doesn't run code hidden in an old username", asy
   expect(body).toContain('Gamer   : "z\\u0027;alert(9)\\/\\/"');
 });
 
-test('ZombCube: PLAY GAME opens its full-window player; store buttons; credits', async ({ request }) => {
-  const body = await (await request.get('/ZombCube/')).text();
-  expect(body).toContain('<a class="button" id="play-game" href="/ZombCube/Play-ZombCube/">PLAY GAME</a>');
-  for (const href of ['https://store.steampowered.com/app/3035180/ZombCube/', 'https://mms-gaming-co.itch.io/zombcube',
-    'https://www.xbox.com/en-us/games/store/zombcube/9pd5qmlqxw5j', 'https://apps.apple.com/us/app/zombcube/id1606013960']) {
-    expect(body).toContain(`href="${href}"`);
+test('ZombCube: landing page with Play in browser, store buttons, controls, credits and press kit', async ({ request }) => {
+  const res = await request.get('/ZombCube/');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body).not.toMatch(/(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|Warning<\/b>:\s+mysqli)/);
+  expect(body).toContain('<h1 id="gl-title">ZombCube</h1>');
+  expect(body).toContain('class="gl gl-zomb"');
+  // Play in the browser (same tab), then each store (new tab), all above the trailer.
+  expect(body).toContain('<a class="gl-store gl-store-primary" href="/ZombCube/Play-ZombCube/"><svg');
+  for (const href of ['https://store.steampowered.com/app/3035180/ZombCube/', 'https://apps.apple.com/app/zombcube/id1606013960',
+    'https://apps.microsoft.com/detail/9pd5qmlqxw5j', 'https://mms-gaming-co.itch.io/zombcube',
+    'https://www.roblox.com/games/81621614524062/ZombCube']) {
+    const at = body.indexOf(`href="${href}" target="_blank" rel="noopener"`);
+    expect(at, href).toBeGreaterThan(-1);
+    expect(at, href).toBeLessThan(body.indexOf('id="trailer"'));
   }
-  expect(body).toContain('<h3><strong>Credits</strong></h3>');
+  expect(body).toContain('src="https://www.youtube-nocookie.com/embed/OX-CHuigIxU?rel=0"');
+  expect(body).toContain('<h3>Controls</h3>');
+  expect(body).toContain('<h3>Credits</h3>');
   expect(body).toContain('blackSnow by airtone');
-  expect(body).toContain('<a href="/ZombCube/PrivacyPolicy.html">ZombCube privacy policy</a>');
+  expect(body.match(/class="gl-shot"/g)).toHaveLength(8);
+  expect(body).toMatch(/<dt>Developer<\/dt>\s*<dd>Morgan Houston<\/dd>/);
+  expect(body).toContain('<a href="/ZombCube/PrivacyPolicy.html">ZombCube Privacy Policy</a>');
   expect(body).not.toContain('function addPoints()'); // no points on the landing page itself
-  // The full-window player page is still there.
-  expect((await request.get('/ZombCube/Play-ZombCube/')).status()).toBe(200);
+  // Every image and press download is there, and the full-window player still works.
+  const urls = new Set([...body.matchAll(/(?:src|srcset|href)="(\/ZombCube\/[^" ]+)/g)].map((m) => m[1]));
+  for (const u of [...body.matchAll(/data-gl-full="([^"]+)"/g)].map((m) => m[1])) {
+    urls.add(u + '.jpg');
+    urls.add(u + '.webp');
+  }
+  for (const file of ['ZombCube-Press-Kit.zip', 'ZombCube_Logo_1080.png', 'ZombCube_KeyArt_3840x2160.jpg']) {
+    expect(body).toContain(`href="/ZombCube/press/${file}" download`);
+  }
+  expect(urls.size).toBeGreaterThan(25);
+  for (const url of urls) {
+    expect((await request.head(url)).status(), url).toBe(200);
+  }
 });
 
 test('Imprecision is a store page; Magnet Destroyer launches its own build', async ({ request }) => {
