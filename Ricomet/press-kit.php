@@ -7,7 +7,7 @@
 return [
     'slug' => 'Ricomet',
     'title' => 'Ricomet',
-    'full_title' => 'Ricomet: Ricochet Roguelite',
+    'full_title' => 'Ricomet',
     'tagline' => 'Drag. Release. Ricochet.',
     'subtitle' => 'A one-finger neon arcade roguelite for iPhone and iPad.',
     'meta_description' => 'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Drag, release and ricochet through waves, bosses and wild upgrade builds. Coming to the App Store January 4, 2027. Play the TestFlight beta now.',

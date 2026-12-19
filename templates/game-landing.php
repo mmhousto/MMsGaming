@@ -29,7 +29,7 @@ $today = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m
 $released = isset($g['release_date']) && $today >= $g['release_date'];
 
 $canonical = SITE_URL . '/' . rawurlencode($g['slug']) . '/';
-$pageTitle = $g['full_title'] . ($released ? " | Out Now on iOS" : " | Coming " . $g['release_label']) . " | MM's Gaming Community";
+$pageTitle = $g['page_title'] ?? ($g['full_title'] . ($released ? ' | Out Now on ' . $g['platforms_label'] : ' | Coming ' . $g['release_label']) . " | MM's Gaming Community");
 $ogImage = SITE_URL . $g['hero']['base'] . '-2400.jpg';
 
 $visibleStores = [];
@@ -50,7 +50,7 @@ $jsonLd = [
     'image' => $ogImage,
     'author' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'],
     'publisher' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'],
-    'gamePlatform' => ['iOS', 'iPadOS'],
+    'gamePlatform' => $g['game_platforms'] ?? ['iOS', 'iPadOS'],
     'applicationCategory' => 'Game',
     'genre' => $g['facts']['Genre'] ?? 'Game',
     'datePublished' => $g['release_date'],
@@ -60,6 +60,13 @@ if (!empty($g['trailer']['youtube'])) {
         'embedUrl' => 'https://www.youtube.com/embed/' . $g['trailer']['youtube'],
         'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $g['trailer']['youtube'] . '/hqdefault.jpg',
         'uploadDate' => $g['release_date'], 'description' => $g['tagline']];
+}
+
+/** A store button's icon: templates/store-icons/<type>.svg (brand icons from Simple Icons, CC0). */
+function gl_store_icon(string $type): string
+{
+    $file = __DIR__ . '/store-icons/' . basename($type) . '.svg';
+    return is_file($file) ? file_get_contents($file) : '';
 }
 
 /** A <picture> with WebP and JPG versions of "$base-$width". */
@@ -138,14 +145,15 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
     <div class="gl-stores" id="gl-stores">
 <?php foreach ($visibleStores as $s) {
     $url = unity_safe_url($s['url']);
+    $external = $url !== '' && $url[0] !== '/' ? ' target="_blank" rel="noopener"' : '';
     if ($s['type'] === 'appstore' && $s['soonOnly']) { ?>
       <span class="gl-store gl-store-soon"><img src="/appStore.svg" alt="" width="150" height="50"><span><?php echo e($s['soon']); ?></span></span>
 <?php } elseif ($s['type'] === 'appstore') { ?>
-      <a class="gl-store gl-store-badge" href="<?php echo e($url); ?>" target="_blank" rel="noopener"><img src="/appStore.svg" alt="<?php echo e($s['label']); ?>" width="180" height="60"></a>
-<?php } elseif ($s['type'] === 'testflight') { ?>
-      <a class="gl-store gl-store-primary" href="<?php echo e($url); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg><?php echo e($s['label']); ?></a>
-<?php } else { ?>
-      <a class="gl-store gl-store-ghost" href="<?php echo e($url); ?>" target="_blank" rel="noopener"><?php echo e($s['label']); ?></a>
+      <a class="gl-store gl-store-badge" href="<?php echo e($url); ?>"<?php echo $external; ?>><img src="/appStore.svg" alt="<?php echo e($s['label']); ?>" width="180" height="60"></a>
+<?php } else {
+    // 'play' and 'testflight' are the main call to action; stores get a brand icon.
+    $class = in_array($s['type'], ['play', 'testflight'], true) ? 'gl-store-primary' : 'gl-store-ghost gl-store-' . $s['type']; ?>
+      <a class="gl-store <?php echo e($class); ?>" href="<?php echo e($url); ?>"<?php echo $external; ?>><?php echo gl_store_icon($s['type']); ?><?php echo e($s['label']); ?></a>
 <?php } } ?>
     </div>
     <nav class="gl-jump" aria-label="On this page">
@@ -155,7 +163,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 
 <?php if (!empty($g['trailer']['youtube'])) { $yt = rawurlencode($g['trailer']['youtube']); ?>
   <section class="gl-section" id="trailer" aria-labelledby="gl-trailer-title">
-    <h2 id="gl-trailer-title">Gameplay Trailer</h2>
+    <h2 id="gl-trailer-title"><?php echo e($g['trailer']['heading'] ?? 'Gameplay Trailer'); ?></h2>
     <div class="gl-video">
       <iframe src="https://www.youtube-nocookie.com/embed/<?php echo $yt; ?>?rel=0" title="<?php echo e($g['trailer']['title']); ?>" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
@@ -180,6 +188,30 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
       </div>
 <?php } ?>
     </div>
+<?php if (!empty($g['controls']) || !empty($g['credits'])) { ?>
+    <div class="gl-features gl-extras">
+<?php if (!empty($g['controls'])) { ?>
+      <div class="gl-feature">
+        <h3>Controls</h3>
+        <dl class="gl-controls">
+<?php foreach ($g['controls'] as $action => $keys) { ?>
+          <dt><?php echo e($action); ?></dt><dd><?php echo e($keys); ?></dd>
+<?php } ?>
+        </dl>
+      </div>
+<?php } ?>
+<?php if (!empty($g['credits'])) { ?>
+      <div class="gl-feature">
+        <h3>Credits</h3>
+        <dl class="gl-controls">
+<?php foreach ($g['credits'] as $role => $names) { ?>
+          <dt><?php echo e($role); ?></dt><dd><?php echo e($names); ?></dd>
+<?php } ?>
+        </dl>
+      </div>
+<?php } ?>
+    </div>
+<?php } ?>
   </section>
 
   <section class="gl-section" id="screenshots" aria-labelledby="gl-shots-title">

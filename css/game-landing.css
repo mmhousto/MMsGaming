@@ -112,6 +112,39 @@
 .gl-downloads span { display: block; color: var(--gl-muted); font-size: 0.9rem; }
 .gl-press-info .gl-store { margin-top: 4px; }
 
+.gl-extras { margin-top: 16px; }
+.gl-controls { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.gl-controls dt { color: var(--gl-muted); font-weight: normal; }
+.gl-controls dd { margin: 0; }
+
+/* Store buttons with a brand icon */
+.gl .gl-store svg { flex: none; }
+
+/* "zomb" theme (ZombCube): ZombCube red and the logo's cyan on a dark arena */
+.gl-zomb {
+  --gl-bg: #0d0f12;
+  --gl-panel: #171a1f;
+  --gl-line: #2b3038;
+  --gl-text: #eef2f5;
+  --gl-muted: #a9b2bd;
+  --gl-cyan: #5fe1ef;
+  --gl-pink: #ff3b30;
+  --gl-yellow: #ffd23f;
+}
+.gl-zomb .gl-store-primary { background: linear-gradient(135deg, #ff4436, #c40000); color: #fff; box-shadow: 0 0 18px rgba(255, 59, 48, 0.45); }
+.gl-zomb .gl-store-primary:hover, .gl-zomb .gl-store-primary:focus { color: #fff; box-shadow: 0 0 26px rgba(255, 59, 48, 0.75); }
+.gl-zomb .gl-store-ghost:hover, .gl-zomb .gl-store-ghost:focus { background: rgba(255, 59, 48, 0.15); }
+.gl-zomb .gl-icon img { box-shadow: 0 0 24px rgba(255, 59, 48, 0.5); }
+.gl-zomb.gl h1 { text-shadow: 0 0 18px rgba(95, 225, 239, 0.5); }
+.gl-zomb .gl-video { box-shadow: 0 0 30px rgba(255, 59, 48, 0.25); }
+
+/* Each store's own color on hover (after the themes, so it wins) */
+.gl .gl-store-steam:hover, .gl .gl-store-steam:focus { background: rgba(102, 192, 244, 0.2); }
+.gl .gl-store-microsoft:hover, .gl .gl-store-microsoft:focus { background: rgba(0, 164, 239, 0.2); }
+.gl .gl-store-itch:hover, .gl .gl-store-itch:focus { background: rgba(250, 92, 92, 0.2); }
+.gl .gl-store-roblox:hover, .gl .gl-store-roblox:focus { background: rgba(255, 255, 255, 0.14); }
+.gl .gl-store-discord:hover, .gl .gl-store-discord:focus { background: rgba(88, 101, 242, 0.25); }
+
 /* Screenshot viewer */
 .gl-lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; }
 .gl-lightbox::backdrop { background: rgba(5, 3, 18, 0.88); }
