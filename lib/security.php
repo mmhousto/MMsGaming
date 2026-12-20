@@ -164,6 +164,7 @@ const CSRF_EXEMPT_SCRIPTS = [
     'donate.php', // PayPal's server-to-server payment notification
     'mcp.php', // MCP agent endpoint: read-only JSON-RPC, no session or form
     'paypal-ipn.php', // PayPal's payment notices for developer portal orders (dev/)
+    'freecontactformprocess.php', // posted from the static contactform.html, which can't hold a token
 ];
 
 function csrf_token(): string

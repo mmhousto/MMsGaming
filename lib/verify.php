@@ -50,22 +50,7 @@ function needs_email_verification(mysqli $link): bool
     return is_logged_in() && !is_email_verified($link, $_SESSION['id']);
 }
 
-/**
- * Send an email from the site. Uses PHP mail(); the sender comes from
- * MAIL_FROM in MMsGamingconfig.php. For automated tests, MMSG_MAIL_LOG
- * makes it write the email to a file instead of sending it.
- */
-function site_mail(string $to, string $subject, string $html): bool
-{
-    $log = getenv('MMSG_MAIL_LOG');
-    if ($log) {
-        return file_put_contents($log, json_encode(['to' => $to, 'subject' => $subject, 'html' => $html]) . "\n", FILE_APPEND | LOCK_EX) !== false;
-    }
-    $from = defined('MAIL_FROM') ? MAIL_FROM : 'no-reply@mms-gaming.com';
-    $headers = "From: MM's Gaming Community <$from>\r\n"
-        . "Content-Type: text/html; charset=utf-8\r\n";
-    return mail($to, $subject, $html, $headers);
-}
+// site_mail() is in lib/mailer.php.
 
 /**
  * Email a fresh verification link to the player. Older links stop working.

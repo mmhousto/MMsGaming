@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('child_process');
 const path = require('path');
-const { registerUser, login, postForm, PASSWORD, uniqueName } = require('../helpers/site');
+const { registerUser, login, postForm, PASSWORD, uniqueName, sentEmails } = require('../helpers/site');
 const { scalar, mysql, q } = require('../helpers/db');
 
 const LIB = path.join(__dirname, '..', '..', 'lib', 'accounts.php');
@@ -126,4 +126,12 @@ test("reset requests don't reveal whether an email has an account, and are limit
   }
   // Only the first 3 were processed.
   expect(scalar(`SELECT COUNT(*) FROM rate_limits WHERE kind = 'reset' AND subject = ${q(email)}`)).toBe('3');
+});
+
+test('a reset request emails the link from the site', async ({ request }) => {
+  const name = await registerUser(request);
+  await postForm(request, '/reset-request.inc.php', { form: { 'forgot-password': '1', 'user-email': `${name}@example.com` }, maxRedirects: 0 });
+  const mail = sentEmails().filter((m) => m.to === `${name}@example.com` && /Reset your password/.test(m.subject)).pop();
+  expect(mail.subject).toBe("Reset your password for MM's Gaming Community");
+  expect(mail.html).toMatch(/https:\/\/mms-gaming\.com\/create-new-password\.php\?selector=[0-9a-f]{16}&validator=[0-9a-f]{64}/);
 });

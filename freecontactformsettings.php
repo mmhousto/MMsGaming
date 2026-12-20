@@ -2,7 +2,7 @@
 
 $email_to = "Morgan.houston@mms-gaming.com"; // your email address
 $email_subject = "Contact Form Submission"; // email subject line
-$thankyou = "thankyou.htm"; // thank you page
+$thankyou = "thankyou.html"; // thank you page
 
 // If you update the question on the form -
 // you need to update the questions answer below

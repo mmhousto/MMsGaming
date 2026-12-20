@@ -52,16 +52,12 @@ if(isset($_POST["forgot-password"])){
 	
 	$to = $userEmail;
 	
-	$subject = "Reset your password for MM's Gamming Co.";
+	$subject = "Reset your password for MM's Gaming Community";
 	
 	$message = '<p>We received a password reset request. The link to reset your password is below. If you did not make this request, you can ignore this email.</p>';
 	$message .= '<p><a href="'.$url.'">Here is your link to reset your password</a></p>';
 	
-	$headers = "From: MM's Gaming Co <morgan.houston@mms-gaming.com>\r\n";
-	$headers .= "Reply-To: morgan.houston@mms-gaming.com\r\n";
-	$headers .= "Content-type: text/html\r\n";
-	
-	mail($to, $subject, $message, $headers);
+	site_mail($to, $subject, $message);
 	header("Location: forgot-password.php?reset=success");
 	
 	} else {

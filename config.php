@@ -15,6 +15,8 @@
  *
  * MMsGamingconfig.php must define DB_SERVER, DB_USERNAME, DB_PASSWORD and
  * DB_NAME (it may also open $link itself, like the old config.php did).
+ * For email, it should also define MAIL_FROM and the SMTP_* settings listed
+ * in lib/mailer.php.
  */
 
 $mmsgConfigCandidates = array_filter([
@@ -56,6 +58,7 @@ if (!isset($link) || !($link instanceof mysqli)) {
 mysqli_set_charset($link, 'utf8mb4');
 
 require_once __DIR__ . '/lib/security.php';
+require_once __DIR__ . '/lib/mailer.php';
 require_once __DIR__ . '/lib/points.php';
 require_once __DIR__ . '/lib/player.php';
 require_once __DIR__ . '/lib/accounts.php';
