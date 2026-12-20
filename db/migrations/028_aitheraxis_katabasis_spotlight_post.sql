@@ -9,7 +9,7 @@
 DELETE FROM posts WHERE href = 'AITHERAXIS-KATABASIS-Indie-Spotlight.php';
 
 INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VALUES (
-  'Indie Spotlight: AITHERAXIS: KATABASIS Is a Shoot ''em Up That Won''t Sit Still',
+  'AITHERAXIS: KATABASIS Brings Real-Time Perspective Shifts to the Classic Shoot ''em Up',
   'A sci-fi shoot ''em up (shmup) that flips between side-scroller, top-down and 3D mid-game, with bosses that keep changing, a ship that levels up with the story and four-player couch multiplayer. Here is a look at AITHERAXIS: KATABASIS developed by Diego Ceballos, owner of PE Studio.',
   DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '-06:00')),
   '/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg',
