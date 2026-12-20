@@ -83,10 +83,13 @@ if(isset($_POST['Email_Address'])) {
 	$email_message .= "Telephone: ".clean_string($telephone)."\r\n";
 	$email_message .= "Message: ".clean_string($comments)."\r\n\r\n".base64_decode($base)."\r\n";
 	
-$headers = 'From: '.$email_from."\r\n".
-'Reply-To: '.$email_from."\r\n" .
-'X-Mailer: PHP/' . phpversion();
-mail($email_to, $email_subject, $email_message, $headers);
+// Sent from the site's own mailbox (lib/mailer.php), so it isn't flagged as
+// spoofed; replies go to the visitor. At most 5 messages per visitor per hour.
+require_once __DIR__ . '/config.php';
+if (rate_count($link, 'contact', null, client_ip(), 3600) < 5) {
+	rate_record($link, 'contact', $email_from);
+	site_mail($email_to, $email_subject, '<pre style="font-family: Arial, sans-serif; white-space: pre-wrap;">' . e($email_message) . '</pre>', ['reply_to' => $email_from]);
+}
 header("Location: $thankyou");
 echo "<script>location.replace('$thankyou')</script>";
 }
