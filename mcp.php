@@ -67,7 +67,7 @@ function mcp_call(mysqli $link, string $name, array $args): array
             $search = mb_strtolower(trim((string) ($args['search'] ?? '')));
             $posts = agent_blog_posts($link, $search === '' ? $limit : 50);
             if ($search !== '') {
-                $posts = array_values(array_filter($posts, fn ($p) => str_contains(mb_strtolower($p['title'] . ' ' . $p['summary']), $search)));
+                $posts = array_values(array_filter($posts, fn ($p) => mb_strpos(mb_strtolower($p['title'] . ' ' . $p['summary']), $search) !== false));
                 $posts = array_slice($posts, 0, max(1, min(50, $limit)));
             }
             return [['posts' => $posts, 'blog' => SITE_URL . '/blog/'], null];
@@ -180,7 +180,8 @@ if ($body === null) {
     exit;
 }
 
-if (is_array($body) && array_is_list($body) && $body !== []) {
+// A batch is a JSON array (keys 0, 1, 2, ...). The live server runs PHP 7.4: no array_is_list().
+if (is_array($body) && $body !== [] && array_keys($body) === range(0, count($body) - 1)) {
     $replies = array_values(array_filter(array_map(fn ($m) => mcp_handle($link, $m), $body)));
     if ($replies === []) {
         http_response_code(202);

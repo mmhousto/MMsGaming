@@ -6,6 +6,8 @@
  *
  * Studio prices also feed the home page (templates/studio-services.php);
  * tests/e2e/agents.spec.js checks that the two agree.
+ *
+ * The live server runs PHP 7.4: no PHP 8-only functions or syntax here.
  */
 
 const SITE_EMAIL = 'morgan.houston@mms-gaming.com';
@@ -179,7 +181,7 @@ function agent_blog_posts(mysqli $link, int $limit = 10): array
     while ($res && ($row = mysqli_fetch_assoc($res))) {
         $href = (string) $row['href'];
         if (!preg_match('#^https?://#', $href)) {
-            $href = SITE_URL . (str_starts_with($href, '/') ? $href : '/blog/' . preg_replace('#^blog/#', '', $href));
+            $href = SITE_URL . (substr($href, 0, 1) === '/' ? $href : '/blog/' . preg_replace('#^blog/#', '', $href));
         }
         $posts[] = ['title' => $row['title'], 'date' => $row['posted'], 'summary' => trim(strip_tags((string) $row['summary'])), 'url' => $href];
     }

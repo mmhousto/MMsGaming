@@ -49,6 +49,15 @@ jobs:
       - name: PHP syntax check
         run: find . -name '*.php' -not -path './tests/node_modules/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
 
+      # The live server (Hostinger) runs PHP 7.4, but this job runs 8.3: catch
+      # PHP 8-only functions and syntax (str_contains, match, ?->, ...) here.
+      - name: PHP 7.4 compatibility check
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcs" && cd "$RUNNER_TEMP/phpcs"
+          composer require --no-interaction --quiet --no-plugins phpcompatibility/php-compatibility:10.0.0-alpha2
+          vendor/bin/phpcs --config-set installed_paths "$PWD/vendor/phpcompatibility/php-compatibility,$PWD/vendor/phpcsstandards/phpcsutils"
+          vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 7.4 --extensions=php --ignore='*/tests/node_modules/*' "$GITHUB_WORKSPACE"
+
       - name: Install test tools
         working-directory: tests
         run: |
