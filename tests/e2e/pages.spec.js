@@ -58,7 +58,10 @@ for (const who of ['guest', 'player']) {
         // Pages with the site footer use the shared one (working links, current year).
         expect(body, `old footer on ${page}`).not.toContain('<footer id="gradient"');
         if (body.includes('<footer id="site-footer"')) {
-          expect(body, `footer contact link on ${page}`).toContain('<a href="/contactform.html">Contact Us!</a>');
+          // The developer portal (dev/) links back to the main site with full addresses.
+          const base = page.startsWith('dev/') ? 'https://mms-gaming.com' : '';
+          expect(body, `footer contact link on ${page}`).toContain(`<a href="${base}/contactform.html">Contact Us!</a>`);
+          if (body.includes('class="site-footer-links"')) expect(body, `footer Developer Portal link on ${page}`).toContain('<a href="https://dev.mms-gaming.com/">Developer Portal</a>');
           expect(body, `footer year on ${page}`).toContain(`© 2019-${new Date().getFullYear()}`);
           for (const social of ['facebook.com/MMsGamingCo', 'x.com/MMs_Gaming_Co', 'tiktok.com/@mmsgamingco', 'discord.gg/BvEqRUh']) {
             expect(body, `footer ${social} link on ${page}`).toContain(social);
@@ -82,7 +85,7 @@ for (const htmlPage of ['terms.html', 'privacyPolicy.html', 'contactform.html'])
     const footer = page.locator('footer#site-footer');
     await expect(footer).toContainText(`© 2019-${new Date().getFullYear()} MM's Gaming Community LLC`);
     for (const href of ['/sitemap.xml', '/terms.html', '/privacyPolicy.html', '/contactform.html',
-      'https://x.com/MMs_Gaming_Co', 'https://www.tiktok.com/@mmsgamingco', 'https://discord.gg/BvEqRUh']) {
+      'https://x.com/MMs_Gaming_Co', 'https://www.tiktok.com/@mmsgamingco', 'https://discord.gg/BvEqRUh', 'https://dev.mms-gaming.com/']) {
       await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
     // Same markup as the PHP footer, so it is styled the same way.

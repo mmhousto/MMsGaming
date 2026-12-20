@@ -112,17 +112,11 @@ function dev_page_end(array $scripts = []): void
 {
     ?>
   </main>
-  <footer class="dp-foot">
-    <div class="dp-foot-in">
-      <p>&copy; <?= date('Y') ?> MM’s Gaming Community LLC</p>
-      <p>
-        <a href="<?= e(SITE_URL) ?>/">mms-gaming.com</a>
-        <a href="<?= e(SITE_URL) ?>/contactform.html">Contact</a>
-        <a href="<?= e(SITE_URL) ?>/terms.html">Terms</a>
-        <a href="<?= e(SITE_URL) ?>/privacyPolicy.html">Privacy</a>
-      </p>
-    </div>
-  </footer>
+<?php
+    // The main site's footer, with its links pointing at mms-gaming.com.
+    $footerBase = SITE_URL;
+    include __DIR__ . '/footer.php';
+    ?>
   <?php foreach ($scripts as $src): ?>
   <script src="<?= e($src) ?>" defer></script>
   <?php endforeach; ?>
