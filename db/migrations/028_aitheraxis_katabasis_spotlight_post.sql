@@ -107,7 +107,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   </figure>
 </div>
 
-<h2>Who is making it</h2>
+<h2>Game Developer</h2>
 <p>AITHERAXIS comes from PE Studio, a small indie studio in Seville, Spain, and it is a one-person show: <strong>Diego Ceballos</strong> is building the whole thing on his own. Knowing that makes everything above even more impressive.</p>
 
 <h2>When can you play it?</h2>
