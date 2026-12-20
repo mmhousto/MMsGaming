@@ -198,6 +198,7 @@ function agent_pages(): array
         'blog' => ['url' => SITE_URL . '/blog/', 'title' => 'Indie gaming news blog'],
         'about' => ['url' => SITE_URL . '/about.php', 'title' => 'About the studio'],
         'contact' => ['url' => SITE_CONTACT_URL, 'title' => 'Contact Us form'],
+        'developer_portal' => ['url' => DEV_URL . '/', 'title' => 'Developer Portal: order and pay for marketing, publishing and development, and track orders'],
         'store' => ['url' => SITE_URL . '/Store.php', 'title' => 'Points store (cursors, colors and fonts for members)'],
         'scoreboard' => ['url' => SITE_URL . '/Scoreboard.php', 'title' => 'Points leaderboard'],
     ];
