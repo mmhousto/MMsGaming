@@ -73,24 +73,24 @@ to freecontactform.com must be kept intact.
       <p class="contact-small"><a href="/index.php#studio-pricing">See our services &amp; pricing &raquo;</a></p>
     </div>
 
-    <form class="contact-form" name="freecontactform" method="post" action="freecontactformprocess.php" onsubmit="return validate.check(this)">
+    <form class="contact-form" name="freecontactform" toolname="contact_us" tooldescription="Send a message to MM&#39;s Gaming Community: quotes for game development, publishing or marketing, adding a game to the site, press, bug reports and questions." method="post" action="freecontactformprocess.php" onsubmit="return validate.check(this)">
       <p class="contact-required-note">Fields marked <span class="required_star">*</span> are required.</p>
 
       <label for="Full_Name">Full Name <span class="required_star">*</span></label>
-      <input type="text" name="Full_Name" id="Full_Name" maxlength="80" autocomplete="name">
+      <input type="text" name="Full_Name" id="Full_Name" toolparamdescription="The sender&#39;s full name" maxlength="80" autocomplete="name">
 
       <label for="Email_Address">Email Address <span class="required_star">*</span></label>
-      <input type="text" name="Email_Address" id="Email_Address" maxlength="100" autocomplete="email" inputmode="email">
+      <input type="text" name="Email_Address" id="Email_Address" toolparamdescription="The sender&#39;s email address, for the reply" maxlength="100" autocomplete="email" inputmode="email">
 
       <label for="Telephone_Number">Telephone Number <span class="contact-optional">(optional)</span></label>
-      <input type="text" name="Telephone_Number" id="Telephone_Number" maxlength="100" autocomplete="tel" inputmode="tel">
+      <input type="text" name="Telephone_Number" id="Telephone_Number" toolparamdescription="Optional phone number" maxlength="100" autocomplete="tel" inputmode="tel">
 
       <label for="Your_Message">Your Message <span class="required_star">*</span></label>
-      <textarea name="Your_Message" id="Your_Message" maxlength="2000" rows="7"></textarea>
+      <textarea name="Your_Message" id="Your_Message" toolparamdescription="The message" maxlength="2000" rows="7"></textarea>
 
       <div class="contact-antispam">
         <label for="AntiSpam">To help prevent spam: using only numbers, what is 10 plus 15? <span class="required_star">*</span></label>
-        <input type="text" name="AntiSpam" id="AntiSpam" maxlength="100" inputmode="numeric">
+        <input type="text" name="AntiSpam" id="AntiSpam" toolparamdescription="Anti-spam answer: what is 10 plus 15, in numbers" maxlength="100" inputmode="numeric">
       </div>
 
       <button type="submit" class="contact-submit">Send Message</button>
@@ -106,6 +106,7 @@ to freecontactform.com must be kept intact.
 </main>
 </div>
 <link rel="stylesheet" href="/css/site-footer.css">
+<script src="/js/webmcp.js" defer></script>
 <footer id="site-footer" class="site-footer">
   <div class="site-footer-inner">
     <div class="site-footer-brand">

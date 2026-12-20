@@ -1,18 +1,10 @@
 <?php
 /*
  * Home page "Welcome" section: who we are, what we offer and what it costs.
- * Edit prices and packages here; styles are in css/studio.css.
+ * Edit prices and packages here (the "More marketing services" list is
+ * STUDIO_MARKETING_MORE in lib/agent.php, which AI agents read too; keep the
+ * other prices in step with agent_services() there). Styles: css/studio.css.
  */
-$studioMarketingMore = [
-    ['Single Shot', 'One custom X post about your game.', '$3'],
-    ['Thread Builder', 'A 5&ndash;8 post X thread on your game&rsquo;s features or dev story.', '$15'],
-    ['Trailer / GIF Cut', 'Short clips or GIFs cut from your footage, ready to post.', '$25'],
-    ['Launch Day Blitz', '3&ndash;5 posts on launch day plus a short thread.', '$25'],
-    ['Wishlist Push', 'Posts timed to your Steam page going live, a demo or Next Fest.', '$30'],
-    ['Store Page Polish', 'We rewrite your Steam or itch.io description and tags.', '$35'],
-    ['Press Kit Lite', 'A one-page press kit: description, screenshots, key facts and links.', '$40'],
-    ['30-Day Signal Boost', 'A daily X post for a whole month.', '$75'],
-];
 ?>
 <link rel="stylesheet" href="/css/studio.css">
 <section class="studio" id="studio" aria-labelledby="studio-title">
@@ -103,10 +95,10 @@ $studioMarketingMore = [
 
   <h3 class="studio-subheading">More marketing services</h3>
   <div class="studio-menu">
-<?php foreach ($studioMarketingMore as [$name, $desc, $price]) { ?>
+<?php foreach (STUDIO_MARKETING_MORE as [$name, $desc, $price]) { ?>
     <div class="studio-menu-item">
-      <div><strong><?php echo $name; ?></strong><br><span><?php echo $desc; ?></span></div>
-      <span class="studio-menu-price"><?php echo $price; ?></span>
+      <div><strong><?php echo e($name); ?></strong><br><span><?php echo e($desc); ?></span></div>
+      <span class="studio-menu-price"><?php echo e($price); ?></span>
     </div>
 <?php } ?>
   </div>

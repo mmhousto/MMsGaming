@@ -143,3 +143,10 @@ CREATE TABLE donations (
   UNIQUE KEY txn_id (txn_id),
   KEY user_id (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- When each public page last changed, for sitemap.xml (lib/sitemap.php).
+CREATE TABLE page_lastmod (
+  path varchar(255) NOT NULL PRIMARY KEY,
+  hash char(40) DEFAULT NULL,
+  lastmod date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

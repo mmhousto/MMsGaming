@@ -1,8 +1,15 @@
 # All search engines may crawl the whole site. Account pages (login,
 # sign-up, password reset, ...) carry a "noindex" tag instead of being
 # blocked here, so search engines can see and respect it.
+#
+# Content signals (https://contentsignals.org): use this site's content for
+# search results and for AI answers that cite it, but not to train AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://mms-gaming.com/sitemap.xml
 Sitemap: https://mms-gaming.com/image-sitemap.xml
+
+# A summary of the site for AI systems: https://mms-gaming.com/llms.txt
+# MCP agent endpoint: https://mms-gaming.com/.well-known/mcp/server-card.json

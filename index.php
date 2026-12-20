@@ -112,8 +112,14 @@ $_SESSION['secure'] = $secure;
     <?php echo seo_json_ld([
         '@context' => 'https://schema.org',
         '@graph' => [
-            ['@type' => 'Organization', '@id' => SITE_URL . '/#org', 'name' => SITE_NAME, 'url' => SITE_URL . '/',
-             'logo' => SITE_URL . SITE_DEFAULT_IMAGE, 'sameAs' => ['https://discord.gg/BvEqRUh']],
+            ['@type' => 'Organization', '@id' => SITE_URL . '/#org', 'name' => SITE_NAME,
+             'legalName' => "MM's Gaming Community LLC", 'url' => SITE_URL . '/',
+             'logo' => SITE_URL . SITE_DEFAULT_IMAGE, 'description' => SITE_SUMMARY,
+             'email' => SITE_EMAIL, 'foundingDate' => '2019',
+             'founder' => ['@type' => 'Person', 'name' => 'Morgan Houston'],
+             'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support',
+                 'email' => SITE_EMAIL, 'url' => SITE_CONTACT_URL, 'availableLanguage' => 'English']],
+             'sameAs' => array_values(SITE_SOCIAL)],
             ['@type' => 'WebSite', '@id' => SITE_URL . '/#site', 'name' => SITE_NAME, 'url' => SITE_URL . '/',
              'publisher' => ['@id' => SITE_URL . '/#org']],
         ],
