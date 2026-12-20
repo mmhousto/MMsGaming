@@ -85,8 +85,8 @@ $_SESSION['secure'] = $secure;
   <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Ensures optimal rendering on mobile devices. -->
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /> <!-- Optimal Internet Explorer compatibility -->
 
-    <title>[Gaming Blog] Indie Spotlight: AITHERAXIS: KATABASIS, the Sci-Fi Shoot &#039;em Up Where the Battlefield Shifts</title>
-    <meta name="description" content="A solo-developed sci-fi shoot &#039;em up from Seville, Spain: real-time shifts between side-scrolling, top-down and 3D, multi-phase bosses, an evolving ship and SQUADRON 4-player local multiplayer.">
+    <title>[Gaming Blog] Indie Spotlight: AITHERAXIS: KATABASIS Is a Shoot &#039;em Up That Won&#039;t Sit Still</title>
+    <meta name="description" content="A sci-fi shmup that flips between side-on, top-down and 3D mid-level, with multi-phase bosses, an evolving ship and four-player couch multiplayer.">
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
@@ -96,8 +96,8 @@ $_SESSION['secure'] = $secure;
     <link rel="canonical" href="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Indie-Spotlight.php">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="MM's Gaming Co.">
-    <meta property="og:title" content="Indie Spotlight: AITHERAXIS: KATABASIS, the Sci-Fi Shoot &#039;em Up Where the Battlefield Shifts">
-    <meta property="og:description" content="A solo-developed sci-fi shoot &#039;em up from Seville, Spain: real-time shifts between side-scrolling, top-down and 3D, multi-phase bosses, an evolving ship and SQUADRON 4-player local multiplayer.">
+    <meta property="og:title" content="Indie Spotlight: AITHERAXIS: KATABASIS Is a Shoot &#039;em Up That Won&#039;t Sit Still">
+    <meta property="og:description" content="A sci-fi shmup that flips between side-on, top-down and 3D mid-level, with multi-phase bosses, an evolving ship and four-player couch multiplayer.">
     <meta property="og:url" content="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Indie-Spotlight.php">
     <meta property="og:image" content="https://mms-gaming.com/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg">
     <meta property="og:image:width" content="1200">
@@ -105,8 +105,8 @@ $_SESSION['secure'] = $secure;
     <meta property="og:image:alt" content="AITHERAXIS: KATABASIS key art: a silver starfighter over a glowing spiral galaxy">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@MMs_Gaming_Co">
-    <meta name="twitter:title" content="Indie Spotlight: AITHERAXIS: KATABASIS, the Sci-Fi Shoot &#039;em Up Where the Battlefield Shifts">
-    <meta name="twitter:description" content="A solo-developed sci-fi shoot &#039;em up from Seville, Spain: real-time shifts between side-scrolling, top-down and 3D, multi-phase bosses, an evolving ship and SQUADRON 4-player local multiplayer.">
+    <meta name="twitter:title" content="Indie Spotlight: AITHERAXIS: KATABASIS Is a Shoot &#039;em Up That Won&#039;t Sit Still">
+    <meta name="twitter:description" content="A sci-fi shmup that flips between side-on, top-down and 3D mid-level, with multi-phase bosses, an evolving ship and four-player couch multiplayer.">
     <meta name="twitter:image" content="https://mms-gaming.com/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
