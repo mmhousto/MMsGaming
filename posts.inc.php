@@ -50,8 +50,10 @@ function recentPostsCard($link, int $limit = 4): string
  * The article for the blog post page being viewed, found by the page's own
  * file name (posts.href is e.g. "Best-Io-Games.php" or a full address).
  * Older "Read more" buttons posted the article id instead; still accepted.
+ * $notice, if given, is shown under the date in the same style, e.g. a
+ * "Paid Promotional Ad" label on sponsored posts.
  */
-function getArticle($link) {
+function getArticle($link, string $notice = '') {
     if (isset($_POST['readSubmit'], $_POST['aid'])) {
         $result = db_query($link, 'SELECT * FROM posts WHERE aid = ?', [(int) $_POST['aid']]);
     } else {
@@ -66,7 +68,8 @@ function getArticle($link) {
       <h1>".$row['title']."</h1>
       <p>Author: ".$row['author']."</p>
       <p>Posted: ".$row['posted']."</p>
-      <h4>".$row['summary']."</h4>
+      ".($notice !== '' ? "<p>".e($notice)."</p>
+      " : '')."<h4>".$row['summary']."</h4>
       <img src='".$row['image']."' style='max-width:100%;height:auto;' alt='".e($row['title'])."'><br><br>
       <div class='aContent'>".$row['content']."</div>
     </div>";

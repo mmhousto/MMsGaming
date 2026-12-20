@@ -670,7 +670,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 <center>
  <div class="row blog-layout">
   <div class="leftcolumn">
-      <?php echo getArticle($link);
+      <?php echo getArticle($link, 'Paid Promotional Ad');
     ?>
     </div>
   <div class="rightcolumn">
