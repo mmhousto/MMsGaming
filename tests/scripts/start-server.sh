@@ -17,6 +17,9 @@ define('DB_PASSWORD', '${DB_PASS:-testpw}');
 define('DB_NAME', '${DB_NAME:-mmsg_test}');
 // Test PayPal account (donations are only credited for payments to it).
 define('PAYPAL_RECEIVER', 'seller@example.com');
+// Developer portal: who may use dev/admin.php, and where press kits go.
+define('DEV_ADMIN_EMAILS', 'studio-admin@example.com');
+define('DEV_UPLOAD_DIR', '$CONF_DIR/dev-uploads');
 PHP
 
 export MMSG_CONFIG="$CONF"

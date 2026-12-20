@@ -64,4 +64,5 @@ require_once __DIR__ . '/lib/unity-games.php';
 require_once __DIR__ . '/lib/donations.php';
 require_once __DIR__ . '/lib/seo.php';
 require_once __DIR__ . '/lib/agent.php';
+require_once __DIR__ . '/lib/devportal.php';
 csrf_protect();

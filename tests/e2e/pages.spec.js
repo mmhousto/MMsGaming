@@ -42,7 +42,7 @@ for (const who of ['guest', 'player']) {
         const res = await request.get(`/${page}`, { maxRedirects: 0 });
         // Pages that need something in the address correctly refuse without it:
         // verify-email.php needs a link (400), game.php needs a game (404).
-        const okStatuses = { 'verify-email.php': [400], 'game.php': [404], 'mcp.php': [405] /* POST-only agent endpoint */ }[page] || [200, 301, 302];
+        const okStatuses = { 'verify-email.php': [400], 'game.php': [404], 'mcp.php': [405] /* POST-only agent endpoint */, 'dev/paypal-ipn.php': [405] /* PayPal posts only */, 'dev/download.php': [404] /* needs a press kit link */ }[page] || [200, 301, 302];
         expect(okStatuses, `HTTP status for ${page}`).toContain(res.status());
         const body = await res.text();
         const match = body.match(PHP_ERROR);

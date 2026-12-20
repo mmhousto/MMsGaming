@@ -14,7 +14,8 @@
     <p class="studio-lead">We are an independent studio that <strong>develops, publishes and markets</strong> indie games.</p>
     <p class="studio-sub">Building your first game, getting it onto stores or finding players for it? We can help with every step.</p>
     <div class="studio-cta">
-      <a class="studio-btn" href="/contactform.html">Reach out to us</a>
+      <a class="studio-btn" href="<?= e(DEV_URL) ?>/">Order online</a>
+      <a class="studio-btn studio-btn-ghost" href="/contactform.html">Reach out to us</a>
       <a class="studio-btn studio-btn-ghost" href="#studio-pricing">See pricing</a>
     </div>
   </header>
