@@ -30,7 +30,7 @@ dev_page_start('Order indie game marketing, publishing and development', [
 <ol class="dp-steps" aria-label="How it works">
   <li><h3>Send your game</h3><p>Your press kit, gameplay trailers and the date you want to go live.</p></li>
   <li><h3>Pay with PayPal</h3><p>PayPal, debit or credit card. You get a confirmation email right away.</p></li>
-  <li><h3>We get to work</h3><p>We start within 24 hours. Every order takes 24–72 hours; nothing is posted instantly.</p></li>
+  <li><h3>We get to work</h3><p>We start within 24 hours. Every order takes 24–72 hours.</p></li>
   <li><h3>Go live</h3><p>Your posts go live on your date. Track every step in your portal.</p></li>
 </ol>
 
