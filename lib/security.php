@@ -202,6 +202,52 @@ function csrf_inject_forms(string $html): string
     }, $html);
 }
 
+/**
+ * Makes the session cookie HttpOnly (scripts can't read it), SameSite=Lax
+ * (other sites can't send it with their forms) and Secure on HTTPS.
+ * .user.ini asks for the same, but the live server doesn't always read it,
+ * and many older pages start their session before loading config.php. So
+ * this also fixes the cookie header just before it is sent, which covers a
+ * session started earlier and a new session id from signing in.
+ */
+function session_cookie_hardening(): void
+{
+    $https = ($_SERVER['HTTPS'] ?? '') !== '' && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+    if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+        session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+    }
+    if (headers_sent()) {
+        return;
+    }
+    header_register_callback(function () use ($https) {
+        $name = session_name();
+        $cookies = [];
+        $changed = false;
+        foreach (headers_list() as $header) {
+            if (stripos($header, 'Set-Cookie:') !== 0) {
+                continue;
+            }
+            $value = trim(substr($header, 11));
+            if (strpos($value, $name . '=') === 0) {
+                foreach (['HttpOnly' => true, 'SameSite=Lax' => true, 'secure' => $https] as $flag => $want) {
+                    $key = strtolower(strtok($flag, '='));
+                    if ($want && !preg_match('/;\s*' . preg_quote($key, '/') . '\b/i', $value)) {
+                        $value .= '; ' . $flag;
+                        $changed = true;
+                    }
+                }
+            }
+            $cookies[] = $value;
+        }
+        if ($changed) {
+            header_remove('Set-Cookie');
+            foreach ($cookies as $value) {
+                header('Set-Cookie: ' . $value, false);
+            }
+        }
+    });
+}
+
 function csrf_protect(): void
 {
     static $done = false;
@@ -210,6 +256,7 @@ function csrf_protect(): void
     }
     $done = true;
 
+    session_cookie_hardening();
     if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
         session_start();
     }

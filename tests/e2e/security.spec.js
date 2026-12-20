@@ -1,6 +1,6 @@
 // Regression tests for the Phase 0 security fixes.
 const { test, expect } = require('@playwright/test');
-const { registerUser, login, insertUserDirect, userId, postForm } = require('../helpers/site');
+const { registerUser, login, insertUserDirect, userId, postForm, PASSWORD } = require('../helpers/site');
 const { query, scalar, q } = require('../helpers/db');
 
 test('changing email only changes your own account, whatever user id the form sends', async ({ playwright, baseURL }) => {
@@ -59,4 +59,31 @@ test('the site config file contains no password', async () => {
   const path = require('path');
   const config = fs.readFileSync(path.join(__dirname, '..', '..', 'config.php'), 'utf8');
   expect(config).not.toMatch(/define\(\s*'DB_PASSWORD'\s*,\s*'/);
+});
+
+test('session cookies are HttpOnly and SameSite=Lax, including a new one at sign-in', async ({ playwright, baseURL }) => {
+  const sessionCookies = (res) => res.headersArray()
+    .filter((h) => h.name.toLowerCase() === 'set-cookie' && h.value.startsWith('PHPSESSID='))
+    .map((h) => h.value);
+  const flagged = (cookies, label) => {
+    expect(cookies.length, label).toBeGreaterThan(0);
+    for (const c of cookies) {
+      expect(c, label).toMatch(/;\s*HttpOnly/i);
+      expect(c, label).toMatch(/;\s*SameSite=Lax/i);
+    }
+  };
+  // about.php starts its session before loading config.php; the portal loads config first.
+  for (const path of ['/about.php', '/dev/login.php']) {
+    const ctx = await playwright.request.newContext({ baseURL });
+    flagged(sessionCookies(await ctx.get(path)), path);
+    await ctx.dispose();
+  }
+  // Signing in gives a new session id; that cookie is flagged too.
+  const ctx = await playwright.request.newContext({ baseURL });
+  const name = await registerUser(ctx);
+  await ctx.get('/login.php');
+  const res = await postForm(ctx, '/login.php', { form: { username: name, password: PASSWORD }, maxRedirects: 0 });
+  expect(res.status()).toBe(302);
+  flagged(sessionCookies(res), 'sign-in');
+  await ctx.dispose();
 });
