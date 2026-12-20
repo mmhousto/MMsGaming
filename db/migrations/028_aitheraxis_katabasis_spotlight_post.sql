@@ -128,8 +128,6 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   </div>
 </div>
 
-<p><small>Paid Promotional Ad</small></p>
-
 <div class="post-sources">
   <h2>Sources</h2>
   <ul>
