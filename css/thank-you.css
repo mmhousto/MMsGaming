@@ -1,0 +1,99 @@
+/* Donation thank-you page (thankYou.php), styled like the Contact page cards. */
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; }
+
+.ty-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 48px;
+}
+.ty-logo img { display: block; width: 360px; max-width: 80vw; height: auto; margin-bottom: 20px; }
+
+.ty-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 36px 32px 32px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 25px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.ty-heart {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4fa3, #d400c8);
+  color: #fff;
+  font-size: 34px;
+  line-height: 64px;
+}
+.ty-card h1 { font-size: 2.4rem; font-weight: 800; line-height: 1.15; margin: 0 0 10px; overflow-wrap: anywhere; }
+.ty-lead { font-size: 1.15rem; line-height: 1.45; margin: 0 auto 22px; max-width: 560px; color: #333; }
+.ty-card a { color: #1a5fd8; }
+
+.ty-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #eef5ff;
+  border: 1px solid #bcd4fb;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+.ty-status strong { font-size: 1.12rem; }
+.ty-status-done { background: #eafaf0; border-color: #9fdcb5; }
+.ty-status-done strong { color: #137a3a; }
+.ty-status-note { background: #fff7e6; border-color: #f3d28c; }
+
+.ty-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.ty-stats div { padding: 12px 8px; border-radius: 14px; background: #f3f5f9; }
+.ty-stats dt { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #666; margin-bottom: 4px; }
+.ty-stats dd { margin: 0; font-size: 1.12rem; font-weight: bold; overflow-wrap: anywhere; }
+.ty-stats dd a { color: #137a3a; text-decoration: none; }
+.ty-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #19a34a;
+  color: #fff;
+  font-size: 0.72rem;
+  vertical-align: middle;
+}
+
+.ty-card h2 { font-size: 1.3rem; margin: 0 0 10px; }
+.ty-perks { list-style: none; padding: 0; margin: 0 auto 26px; max-width: 520px; text-align: left; }
+.ty-perks li { position: relative; padding: 6px 0 6px 28px; font-size: 1.02rem; line-height: 1.4; }
+.ty-perks li::before { content: "\2713"; position: absolute; left: 4px; top: 6px; color: #19a34a; font-weight: bold; }
+
+.ty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ty-card .ty-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #1a5fd8;
+  border: 2px solid #1a5fd8;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+.ty-card .ty-btn:hover, .ty-card .ty-btn:focus-visible { background: #134aad; border-color: #134aad; }
+.ty-card .ty-btn-ghost { background: #fff; color: #1a5fd8; }
+.ty-card .ty-btn-ghost:hover, .ty-card .ty-btn-ghost:focus-visible { background: #eef5ff; color: #134aad; }
+
+@media (max-width: 560px) {
+  .ty-card { padding: 28px 18px 24px; }
+  .ty-card h1 { font-size: 1.9rem; }
+  .ty-stats { grid-template-columns: 1fr; }
+  .ty-actions .ty-btn { width: 100%; box-sizing: border-box; }
+}
