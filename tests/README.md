@@ -18,7 +18,7 @@ check is green, because Hostinger deploys `master` straight to the live site.
 
 ## Running them on your computer
 
-You need PHP 8 (with mysqli), Node.js 22, and MariaDB or MySQL.
+You need PHP 8 (with mysqli; the live server runs PHP 7.4, so CI also checks PHP 7.4 compatibility), Node.js 22, and MariaDB or MySQL.
 
 1. Create a test database and user (the name must contain `test`):
 
