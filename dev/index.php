@@ -37,7 +37,7 @@ dev_page_start('Order indie game marketing, publishing and development', [
 <h2 class="dp-section-title" id="services">Marketing</h2>
 <p class="dp-section-sub">Order and pay online. Choose a go-live date at least <?= DEV_LEAD_DAYS ?> days away.</p>
 <div class="dp-services">
-  <?php foreach (DEV_SERVICES as $key => $svc): if ($svc['price'] === null) { continue; } ?>
+  <?php foreach (DEV_SERVICES as $key => $svc): if (empty($svc['featured'])) { continue; } ?>
     <article class="dp-service<?= !empty($svc['popular']) ? ' is-popular' : '' ?>">
       <?php if (!empty($svc['popular'])): ?><span class="dp-flag">Most popular</span><?php endif; ?>
       <span class="dp-group"><?= e($svc['group']) ?></span>
@@ -49,9 +49,25 @@ dev_page_start('Order indie game marketing, publishing and development', [
   <?php endforeach; ?>
 </div>
 
-<h2 class="dp-section-title">Publishing, development and more</h2>
+<h3 class="dp-more-title">More marketing services</h3>
+<div class="dp-more">
+  <?php foreach (DEV_SERVICES as $key => $svc): if (!empty($svc['featured']) || $svc['price'] === null) { continue; } ?>
+    <article class="dp-more-item">
+      <div class="dp-more-text">
+        <h4><?= e($svc['name']) ?></h4>
+        <p><?= e($svc['summary']) ?></p>
+      </div>
+      <div class="dp-more-buy">
+        <span class="dp-more-price"><?= e(dev_money($svc['price'])) ?></span>
+        <a class="dp-btn dp-btn-sm" href="<?= e($orderHref($key)) ?>" aria-label="Order <?= e($svc['name']) ?>">Order</a>
+      </div>
+    </article>
+  <?php endforeach; ?>
+</div>
+
+<h2 class="dp-section-title">Publishing and development</h2>
 <p class="dp-section-sub">Tell us what you need and we’ll reply with a quote within 1–2 business days. Pay once you accept it.</p>
-<div class="dp-services">
+<div class="dp-services dp-services-2">
   <?php foreach (DEV_SERVICES as $key => $svc): if ($svc['price'] !== null) { continue; } ?>
     <article class="dp-service">
       <span class="dp-group"><?= e($svc['group']) ?></span>

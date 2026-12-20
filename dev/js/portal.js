@@ -6,30 +6,38 @@
   // New order: adjust the date and notes fields to the chosen service.
   var form = document.querySelector('form[action="order-new.php"]');
   if (form) {
-    var dateLabel = form.querySelector('[data-date-label]');
-    var dateHint = form.querySelector('[data-date-hint]');
-    var detailsLabel = form.querySelector('[data-details-label]');
-    var detailsHint = form.querySelector('[data-details-hint]');
-    var submit = form.querySelector('[data-submit-label]');
+    var $ = function (sel) { return form.querySelector(sel); };
+    var submit = $('[data-submit-label]');
     var update = function () {
       var picked = form.querySelector('input[name="service"]:checked');
       if (!picked) return;
       var dates = picked.getAttribute('data-dates');
       var quote = picked.getAttribute('data-quote') === '1';
-      if (dates === 'week') {
-        dateLabel.textContent = 'First day of your week';
-        dateHint.textContent = 'One post a day for 7 days from this date (America/Chicago time).';
-      } else if (dates === 'target') {
-        dateLabel.textContent = 'Target date';
-        dateHint.textContent = 'Optional: when you need it done or launch.';
-      } else {
-        dateLabel.textContent = 'Go-live date';
-        dateHint.textContent = 'The day your post goes live (America/Chicago time).';
-      }
-      detailsLabel.textContent = quote ? 'What do you need?' : 'Notes for us';
-      detailsHint.textContent = quote
+      var needs = ' ' + (picked.getAttribute('data-needs') || '') + ' ';
+      var cut = picked.value === 'trailer-cut';
+      $('[data-date-name]').textContent = picked.getAttribute('data-date-label');
+      $('[data-date-hint]').textContent = {
+        week: 'One post a day for 7 days from this date (America/Chicago time).',
+        month: 'One post a day for 30 days from this date (America/Chicago time).',
+        delivery: 'When you’d like the finished work (at least 3 days away).',
+        target: 'Optional: when you need it done or launch.'
+      }[dates] || 'The day your posts go live (America/Chicago time).';
+      $('[data-store-hint]').textContent = needs.indexOf(' store ') >= 0
+        ? 'Required: your Steam, itch.io or other store page.'
+        : 'Steam, itch.io, App Store, Google Play… Optional';
+      $('[data-kit-hint]').textContent = needs.indexOf(' kit ') >= 0
+        ? 'A press kit page, Google Drive, Dropbox…'
+        : 'Optional: a press kit page, Google Drive, Dropbox…';
+      $('[data-trailer-label]').textContent = cut ? 'Footage or trailers to cut from' : 'Gameplay trailers';
+      $('[data-trailer-hint]').textContent = needs.indexOf(' trailer ') >= 0
+        ? 'YouTube, Vimeo, Steam or Google Drive links. Up to 3'
+        : 'Optional: YouTube, Vimeo or Steam links. Up to 3';
+      $('[data-details-label]').textContent = quote ? 'What do you need?' : (picked.value === 'press-kit-lite' ? 'About your game' : 'Notes for us');
+      $('[data-details-hint]').textContent = quote
         ? 'Platforms, features, deadlines, budget… the more we know, the better the quote.'
-        : 'Optional: anything to mention or avoid, your X handle, hashtags…';
+        : (picked.value === 'press-kit-lite'
+          ? 'Description, release date, platforms, price, genre, features and where to find screenshots.'
+          : 'Optional: anything to mention or avoid, your X handle, hashtags…');
       submit.textContent = quote ? 'Request a quote' : 'Continue to payment';
     };
     form.addEventListener('change', function (e) {

@@ -49,16 +49,19 @@ dev_page_start('New order', ['account' => $acct, 'nav' => 'orders']);
   <form class="dp-form" method="post" action="order-new.php" enctype="multipart/form-data" novalidate>
     <div class="dp-card">
       <fieldset class="dp-fieldset">
-        <legend class="dp-label" style="margin-top:0">Service</legend>
-        <div class="dp-svc-pick">
-          <?php foreach (DEV_SERVICES as $key => $svc): ?>
-            <label>
-              <input type="radio" name="service" value="<?= e($key) ?>" data-dates="<?= e($svc['dates']) ?>" data-quote="<?= $svc['price'] === null ? '1' : '0' ?>"<?= $key === $serviceKey ? ' checked' : '' ?>>
-              <strong><?= e($svc['name']) ?></strong>
-              <span><?= $svc['price'] !== null ? e(dev_money($svc['price'])) : e($svc['from']) . ' · quote' ?></span>
-            </label>
-          <?php endforeach; ?>
-        </div>
+        <legend class="dp-label" style="margin:0">Service</legend>
+        <?php foreach (['Order now' => true, 'Get a quote' => false] as $groupName => $paid): ?>
+          <p class="dp-svc-group"><?= e($groupName) ?></p>
+          <div class="dp-svc-pick">
+            <?php foreach (DEV_SERVICES as $key => $svc): if (($svc['price'] !== null) !== $paid) { continue; } ?>
+              <label>
+                <input type="radio" name="service" value="<?= e($key) ?>" data-dates="<?= e($svc['dates']) ?>" data-date-label="<?= e(dev_date_label_for($svc)) ?>" data-needs="<?= e(implode(' ', $svc['needs'] ?? [])) ?>" data-quote="<?= $svc['price'] === null ? '1' : '0' ?>"<?= $key === $serviceKey ? ' checked' : '' ?>>
+                <strong><?= e($svc['name']) ?></strong>
+                <span><?= $svc['price'] !== null ? e(dev_money($svc['price'])) : e($svc['from']) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
+        <?php endforeach; ?>
       </fieldset>
     </div>
 
@@ -68,11 +71,11 @@ dev_page_start('New order', ['account' => $acct, 'nav' => 'orders']);
       <input type="text" id="game_title" name="game_title" maxlength="120" required value="<?= e($in['game_title']) ?>"<?= dev_field_aria($errors, 'game_title') ?>>
       <?= dev_field_error($errors, 'game_title') ?>
 
-      <label for="game_url">Store or website link <span class="dp-hint">Steam, itch.io, App Store, Google Play… Optional</span></label>
+      <label for="game_url">Store or website link <span class="dp-hint" data-store-hint>Steam, itch.io, App Store, Google Play… Optional</span></label>
       <input type="url" id="game_url" name="game_url" maxlength="500" placeholder="https://" value="<?= e($in['game_url']) ?>"<?= dev_field_aria($errors, 'game_url') ?>>
       <?= dev_field_error($errors, 'game_url') ?>
 
-      <label for="press_kit_url">Press kit link <span class="dp-hint">A press kit page, Google Drive, Dropbox…</span></label>
+      <label for="press_kit_url">Press kit link <span class="dp-hint" data-kit-hint>A press kit page, Google Drive, Dropbox…</span></label>
       <input type="url" id="press_kit_url" name="press_kit_url" maxlength="500" placeholder="https://" value="<?= e($in['press_kit_url']) ?>"<?= dev_field_aria($errors, 'press_kit_url') ?>>
       <?= dev_field_error($errors, 'press_kit_url') ?>
       <label for="press_kit_file">…or upload your press kit <span class="dp-hint">.zip or .pdf, up to 25 MB</span></label>
@@ -80,7 +83,7 @@ dev_page_start('New order', ['account' => $acct, 'nav' => 'orders']);
       <input type="file" id="press_kit_file" name="press_kit_file" accept=".zip,.pdf,application/zip,application/pdf"<?= dev_field_aria($errors, 'press_kit_file') ?>>
       <?= dev_field_error($errors, 'press_kit_file') ?>
 
-      <label for="trailer_0">Gameplay trailers <span class="dp-hint">YouTube, Vimeo or Steam links. Up to 3</span></label>
+      <label for="trailer_0"><span data-trailer-label>Gameplay trailers</span> <span class="dp-hint" data-trailer-hint>YouTube, Vimeo or Steam links. Up to 3</span></label>
       <?php for ($i = 0; $i < 3; $i++): ?>
         <input type="url" id="trailer_<?= $i ?>" name="trailer_urls[]" maxlength="500" placeholder="https://" value="<?= e($in['trailer_urls'][$i] ?? '') ?>"<?= $i > 0 ? ' style="margin-top:8px"' : '' ?><?= $i === 0 ? dev_field_aria($errors, 'trailer_urls') : '' ?> aria-label="Gameplay trailer <?= $i + 1 ?>">
       <?php endfor; ?>
@@ -89,7 +92,7 @@ dev_page_start('New order', ['account' => $acct, 'nav' => 'orders']);
 
     <div class="dp-card">
       <h2>When and what</h2>
-      <label for="go_live_date"><span data-date-label>Go-live date</span> <span class="dp-hint" data-date-hint>The day your post goes live (America/Chicago time).</span></label>
+      <label for="go_live_date"><span data-date-name>Go-live date</span> <span class="dp-hint" data-date-hint>The day your post goes live (America/Chicago time).</span></label>
       <input type="date" id="go_live_date" name="go_live_date" min="<?= e(dev_earliest_date()) ?>" max="<?= e(dev_latest_date()) ?>" value="<?= e((string) $in['go_live_date']) ?>"<?= dev_field_aria($errors, 'go_live_date') ?>>
       <?= dev_field_error($errors, 'go_live_date') ?>
 

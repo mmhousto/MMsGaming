@@ -43,22 +43,64 @@ const DEV_SESSION_HOURS = 12;     // signed-in sessions end after this
 const DEV_CURRENCY = 'USD';
 
 /*
- * What developers can order. 'price' null means it's quoted first.
- * 'dates': 'one' (a go-live date), 'week' (7 days from a start date) or
- * 'target' (an optional target date for quoted work).
+ * What developers can order. Prices match the home page (lib/agent.php,
+ * templates/studio-services.php; tests/e2e/dev-portal.spec.js checks they agree).
+ * 'price' null means it's quoted first. 'featured' services get the big cards.
+ * 'dates': 'one' (a go-live date), 'week' or 'month' (7 or 30 days from a start
+ * date), 'delivery' (when we hand the work over) or 'target' (optional, quotes).
+ * 'date_label': what the date means for this service.
+ * 'needs': what the order form requires: 'kit' (press kit), 'trailer', 'store' (store page link).
  */
 const DEV_SERVICES = [
     'spotlight' => [
-        'name' => 'Spotlight Combo', 'group' => 'Marketing', 'price' => '5.00', 'dates' => 'one',
+        'name' => 'Spotlight Combo', 'group' => 'Marketing', 'price' => '5.00', 'dates' => 'one', 'featured' => true,
+        'needs' => ['kit', 'trailer'],
         'summary' => 'A blog post about your game on mms-gaming.com and an X post linking to it.',
     ],
     'signal-boost' => [
-        'name' => '7-Day Signal Boost', 'group' => 'Marketing', 'price' => '20.00', 'dates' => 'week', 'popular' => true,
+        'name' => '7-Day Signal Boost', 'group' => 'Marketing', 'price' => '20.00', 'dates' => 'week', 'featured' => true, 'popular' => true,
+        'needs' => ['kit', 'trailer'],
         'summary' => 'A custom X post about your game every day for a week.',
     ],
     'single-shot' => [
-        'name' => 'Single Shot', 'group' => 'Marketing', 'price' => '3.00', 'dates' => 'one',
+        'name' => 'Single Shot', 'group' => 'Marketing', 'price' => '3.00', 'dates' => 'one', 'featured' => true,
+        'needs' => ['kit', 'trailer'],
         'summary' => 'One custom X post about your game.',
+    ],
+    'thread-builder' => [
+        'name' => 'Thread Builder', 'group' => 'Marketing', 'price' => '15.00', 'dates' => 'one',
+        'needs' => ['kit'],
+        'summary' => 'A 5–8 post X thread on your game’s features or dev story.',
+    ],
+    'trailer-cut' => [
+        'name' => 'Trailer / GIF Cut', 'group' => 'Marketing', 'price' => '25.00', 'dates' => 'delivery',
+        'needs' => ['trailer'],
+        'summary' => 'Short clips or GIFs cut from your footage, ready to post.',
+    ],
+    'launch-blitz' => [
+        'name' => 'Launch Day Blitz', 'group' => 'Marketing', 'price' => '25.00', 'dates' => 'one', 'date_label' => 'Launch day',
+        'needs' => ['kit', 'trailer'],
+        'summary' => '3–5 posts on launch day plus a short thread.',
+    ],
+    'wishlist-push' => [
+        'name' => 'Wishlist Push', 'group' => 'Marketing', 'price' => '30.00', 'dates' => 'one', 'date_label' => 'Your Steam page, demo or Next Fest date',
+        'needs' => ['kit', 'store'],
+        'summary' => 'Posts timed to your Steam page going live, a demo or Next Fest.',
+    ],
+    'store-polish' => [
+        'name' => 'Store Page Polish', 'group' => 'Marketing', 'price' => '35.00', 'dates' => 'delivery',
+        'needs' => ['store'],
+        'summary' => 'We rewrite your Steam or itch.io description and tags.',
+    ],
+    'press-kit-lite' => [
+        'name' => 'Press Kit Lite', 'group' => 'Marketing', 'price' => '40.00', 'dates' => 'delivery',
+        'needs' => [],
+        'summary' => 'A one-page press kit: description, screenshots, key facts and links.',
+    ],
+    'signal-boost-30' => [
+        'name' => '30-Day Signal Boost', 'group' => 'Marketing', 'price' => '75.00', 'dates' => 'month',
+        'needs' => ['kit', 'trailer'],
+        'summary' => 'A daily X post for a whole month.',
     ],
     'publishing' => [
         'name' => 'Publishing', 'group' => 'Publishing', 'price' => null, 'dates' => 'target', 'from' => '$20 / platform',
@@ -67,10 +109,6 @@ const DEV_SERVICES = [
     'development' => [
         'name' => 'Unity Development', 'group' => 'Development', 'price' => null, 'dates' => 'target', 'from' => 'Quoted per project',
         'summary' => 'Platform integration, multiplayer, design and UX consultation, code review, optimization and QA testing.',
-    ],
-    'marketing-custom' => [
-        'name' => 'Other Marketing', 'group' => 'Marketing', 'price' => null, 'dates' => 'target', 'from' => 'From $15',
-        'summary' => 'Thread Builder, Trailer / GIF Cut, Launch Day Blitz, Wishlist Push, Store Page Polish, Press Kit Lite or a 30-Day Signal Boost.',
     ],
 ];
 
@@ -143,6 +181,22 @@ function dev_money(?string $amount): string
 function dev_service(string $key): ?array
 {
     return DEV_SERVICES[$key] ?? null;
+}
+
+/** What the date field means for a service, as a label. */
+function dev_date_label_for(array $svc): string
+{
+    if (!empty($svc['date_label'])) {
+        return $svc['date_label'];
+    }
+    $labels = ['week' => 'First day of your week', 'month' => 'First day of your month', 'delivery' => 'Delivery date', 'target' => 'Target date'];
+    return $labels[$svc['dates']] ?? 'Go-live date';
+}
+
+/** The error shown when a required date is missing. */
+function dev_date_needed(array $svc): string
+{
+    return 'Choose the ' . lcfirst(dev_date_label_for($svc)) . '.';
 }
 
 function dev_status_label(string $status): string
@@ -717,17 +771,22 @@ function dev_validate_order(string $serviceKey, array $in, ?array $file): array
             $errors['press_kit_file'] = $fileError;
         }
     }
-    $marketing = $svc['price'] !== null;
-    if ($marketing && $o['press_kit_url'] === '' && !$hasFile && !isset($errors['press_kit_url'])) {
+    $needs = $svc['needs'] ?? [];
+    if (in_array('kit', $needs, true) && $o['press_kit_url'] === '' && !$hasFile && !isset($errors['press_kit_url'])) {
         $errors['press_kit_url'] = 'Add a link to your press kit or upload it as a .zip or .pdf.';
     }
-    if ($marketing && !$o['trailer_urls'] && !isset($errors['trailer_urls'])) {
-        $errors['trailer_urls'] = 'Add at least one gameplay trailer link.';
+    if (in_array('trailer', $needs, true) && !$o['trailer_urls'] && !isset($errors['trailer_urls'])) {
+        $errors['trailer_urls'] = $serviceKey === 'trailer-cut'
+            ? 'Add a link to the footage or trailer we should cut from.'
+            : 'Add at least one gameplay trailer link.';
+    }
+    if (in_array('store', $needs, true) && $o['game_url'] === '' && !isset($errors['game_url'])) {
+        $errors['game_url'] = 'Add the link to your store page (Steam, itch.io…).';
     }
 
     $date = trim((string) ($in['go_live_date'] ?? ''));
     if ($date === '' && $svc['dates'] !== 'target') {
-        $errors['go_live_date'] = $svc['dates'] === 'week' ? 'Choose the first day of your week.' : 'Choose your go-live date.';
+        $errors['go_live_date'] = dev_date_needed($svc);
     } elseif ($date !== '') {
         if (!dev_valid_date($date)) {
             $errors['go_live_date'] = 'Choose a date from the calendar.';
@@ -737,13 +796,17 @@ function dev_validate_order(string $serviceKey, array $in, ?array $file): array
             $errors['go_live_date'] = 'Choose a date within the next year.';
         } else {
             $o['go_live_date'] = $date;
-            if ($svc['dates'] === 'week') {
-                $o['go_live_end'] = (new DateTimeImmutable($date))->modify('+6 days')->format('Y-m-d');
+            $days = ['week' => 7, 'month' => 30][$svc['dates']] ?? 0;
+            if ($days > 0) {
+                $o['go_live_end'] = (new DateTimeImmutable($date))->modify('+' . ($days - 1) . ' days')->format('Y-m-d');
             }
         }
     }
-    if (!$marketing && $o['details'] === '') {
+    if ($svc['price'] === null && $o['details'] === '') {
         $errors['details'] = 'Tell us what you need, so we can quote it.';
+    }
+    if ($serviceKey === 'press-kit-lite' && $o['details'] === '' && $o['game_url'] === '' && $o['press_kit_url'] === '' && !$hasFile) {
+        $errors['details'] = 'Tell us about your game (or add its store page), so we have something to build the press kit from.';
     }
     if (empty($in['agree'])) {
         $errors['agree'] = 'Please confirm you have the rights to the material you send us.';
@@ -1057,10 +1120,11 @@ function dev_work_prompt(mysqli $link, array $order): string
     foreach (array_filter(explode("\n", (string) $order['trailer_urls'])) as $i => $url) {
         $lines[] = 'Gameplay trailer' . ($i > 0 ? ' ' . ($i + 1) : '') . ': ' . $url;
     }
+    $dateName = $svc ? dev_date_label_for($svc) : 'Go-live date';
     if (!empty($order['go_live_end'])) {
         $lines[] = 'Go live: ' . dev_order_dates($order) . ' (one post a day, America/Chicago)';
     } elseif (!empty($order['go_live_date'])) {
-        $lines[] = 'Go live: ' . dev_date_label($order['go_live_date']) . ' (America/Chicago)';
+        $lines[] = $dateName . ': ' . dev_date_label($order['go_live_date']) . ' (America/Chicago)';
     }
     if ($order['details'] !== '') {
         $lines[] = 'Developer notes: ' . str_replace("\n", ' / ', $order['details']);
@@ -1082,6 +1146,37 @@ function dev_work_prompt(mysqli $link, array $order): string
             break;
         case 'single-shot':
             $lines[] = 'Draft one custom X post about this game using the press kit and trailer, to be scheduled in Buffer for ' . $date . '.';
+            break;
+        case 'thread-builder':
+            $lines[] = 'Write a 5–8 post X thread about this game\'s features or development story, using the press kit'
+                . ($order['trailer_urls'] !== '' ? ' and trailer' : '') . ', to be scheduled in Buffer for ' . $date . '.';
+            break;
+        case 'trailer-cut':
+            $lines[] = 'Plan 3–5 short clips or GIFs (6–15 seconds each, sized for X) cut from the footage linked above: list each one with its start and end time, '
+                . 'what it shows and a suggested post text. Once I approve the list, help me cut and export them; they are delivered to the developer by ' . $date . ', not posted.';
+            break;
+        case 'launch-blitz':
+            $lines[] = 'Draft 3–5 X posts for launch day, ' . $date . ' (spread through the day: launch announcement, trailer, key features, store link, thanks to players), '
+                . 'plus a short 3–4 post thread about the launch, using the press kit and trailer. Schedule them all in Buffer for ' . $date . '.';
+            break;
+        case 'wishlist-push':
+            $lines[] = 'Draft 4–6 X posts that push wishlists around ' . $date . ' (the developer\'s Steam page launch, demo or Next Fest date; check their notes): '
+                . 'a teaser 2 days before, posts on the day, and a reminder 2 days after, each linking to the store page. Schedule them in Buffer for those dates.';
+            break;
+        case 'store-polish':
+            $lines[] = 'Rewrite the store page description for this game (short description, long description with feature list, and up to 20 tags), '
+                . 'based on the store page linked above and the developer\'s notes. Keep their facts, improve the wording and keywords, and show the current and new versions side by side. '
+                . 'It is delivered to the developer by ' . $date . ' as text they paste into their store page.';
+            break;
+        case 'press-kit-lite':
+            $lines[] = 'Build a one-page press kit for this game: description, key facts (developer, release date, platforms, price, genre), features, screenshots, trailer and links, '
+                . 'laid out like the Ricomet press kit (Ricomet/press-kit.php) but as a single page the developer can host or share. Use the developer\'s notes, store page and any material above; '
+                . 'list anything missing to ask the developer for. It is delivered to the developer by ' . $date . '.';
+            break;
+        case 'signal-boost-30':
+            $lines[] = 'Draft 30 custom X posts about this game, one for each day from ' . dev_order_dates($order) . ', with a mix of angles '
+                . '(features, art, the trailer, behind the scenes, the developer, the store link, calls to wishlist or play) so no two days feel the same, using the press kit and trailers. '
+                . 'Schedule them in Buffer, one a day on those dates. Show me the first week for approval before drafting the rest.';
             break;
         default:
             $lines[] = 'This was a quoted ' . $name . ' request. Read the developer\'s notes, then make a step-by-step plan for the work'

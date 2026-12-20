@@ -78,7 +78,7 @@ function dev_page_start(string $title, array $opts = []): void
   <header class="dp-top">
     <div class="dp-top-in">
       <a class="dp-brand" href="./">
-        <img src="img/logo.png" alt="MM’s Gaming Community" width="96" height="48">
+        <picture><source srcset="img/logo.webp" type="image/webp"><img src="img/logo.png" alt="MM’s Gaming Community" width="720" height="284"></picture>
         <span class="dp-brand-tag">Developer Portal</span>
       </a>
       <nav class="dp-nav" aria-label="Portal">

@@ -422,3 +422,66 @@ test('the studio quotes, tracks and updates orders in the admin page', async ({ 
   expect(await payFor(request, quoteRef, { mc_gross: '40.00' })).toBe('paid');
   await admin.dispose();
 });
+
+test('every marketing service on the home page can be ordered here, at the same price', async ({ request }) => {
+  const home = await (await request.get('/')).text();
+  const portal = await (await request.get('/dev/')).text();
+  const services = [
+    ['Spotlight Combo', '$5'], ['7-Day Signal Boost', '$20'], ['Single Shot', '$3'], ['Thread Builder', '$15'],
+    ['Trailer / GIF Cut', '$25'], ['Launch Day Blitz', '$25'], ['Wishlist Push', '$30'], ['Store Page Polish', '$35'],
+    ['Press Kit Lite', '$40'], ['30-Day Signal Boost', '$75'],
+  ];
+  for (const [name, price] of services) {
+    expect(home, `home lists ${name}`).toContain(name);
+    expect(portal, `portal lists ${name}`).toContain(name);
+    // On the portal, the price follows the name (as "$15.00").
+    const at = portal.indexOf(`<h4>${name}</h4>`) >= 0 ? portal.indexOf(`<h4>${name}</h4>`) : portal.indexOf(`<h3>${name}</h3>`);
+    expect(portal.slice(at, at + 600), `${name} price`).toContain(`${price}.00`);
+  }
+});
+
+test('each service asks for what it needs', async ({ request }) => {
+  await developer(request);
+  // Store Page Polish needs the store page, not a press kit or trailer.
+  let html = await (await postForm(request, '/dev/order-new.php', { form: orderForm({ service: 'store-polish', game_url: '', press_kit_url: '', 'trailer_urls[]': '' }) })).text();
+  expect(html).toContain('Add the link to your store page');
+  expect(html).not.toContain('Add a link to your press kit');
+  let ref = await placeOrder(request, { service: 'store-polish', press_kit_url: '', 'trailer_urls[]': '' });
+  expect(orderRow(ref, 'amount')).toBe('35.00');
+
+  // Press Kit Lite needs to know about the game, but no press kit (that's what they're buying).
+  html = await (await postForm(request, '/dev/order-new.php', { form: orderForm({ service: 'press-kit-lite', game_url: '', press_kit_url: '', 'trailer_urls[]': '', details: '' }) })).text();
+  expect(html).toContain('Tell us about your game');
+  ref = await placeOrder(request, { service: 'press-kit-lite', press_kit_url: '', 'trailer_urls[]': '' });
+  expect(orderRow(ref, 'amount')).toBe('40.00');
+
+  // Trailer / GIF Cut needs footage.
+  html = await (await postForm(request, '/dev/order-new.php', { form: orderForm({ service: 'trailer-cut', 'trailer_urls[]': '' }) })).text();
+  expect(html).toContain('Add a link to the footage or trailer we should cut from.');
+
+  // The 30-Day Signal Boost runs for 30 days, and its prompt asks for 30 posts.
+  ref = await placeOrder(request, { service: 'signal-boost-30', go_live_date: chicagoDate(4) });
+  expect(orderRow(ref, 'amount')).toBe('75.00');
+  expect(orderRow(ref, 'go_live_end')).toBe(chicagoDate(33));
+  expect(await payFor(request, ref)).toBe('paid');
+  expect(lastEmailTo(ADMIN).html).toContain('Draft 30 custom X posts');
+
+  ref = await placeOrder(request, { service: 'launch-blitz' });
+  expect(await payFor(request, ref)).toBe('paid');
+  expect(lastEmailTo(ADMIN).html).toContain('Launch day: ');
+});
+
+test('the order form’s date field follows the chosen service', async ({ page, request }) => {
+  const email = await register(request, uniqueEmail());
+  await page.goto('/dev/login.php');
+  await page.fill('#email', email);
+  await page.fill('#password', PASSWORD);
+  await page.click('button[type=submit]');
+  await page.goto('/dev/order-new.php?service=signal-boost');
+  await expect(page.locator('[data-date-name]')).toHaveText('First day of your week');
+  await page.locator('label', { hasText: 'Store Page Polish' }).click();
+  await expect(page.locator('[data-date-name]')).toHaveText('Delivery date');
+  await expect(page.locator('[data-store-hint]')).toContainText('Required');
+  await page.locator('label', { hasText: 'Unity Development' }).click();
+  await expect(page.locator('[data-submit-label]')).toHaveText('Request a quote');
+});
