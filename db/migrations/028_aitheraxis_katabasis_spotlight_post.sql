@@ -18,7 +18,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   'MM''s Gaming Co. Staff',
   '<div class="post">
 
-<p class="post-lede">If you grew up pumping quarters into arcade shooters, <strong>AITHERAXIS: KATABASIS</strong> is going to feel familiar for about ten seconds. Then the camera swings around, your <strong>side-scroller</strong> turns into a <strong>top-down</strong> shooter, and a minute later you are flying through a <strong>3D</strong> tunnel. It is an old-school <strong>shoot &rsquo;em up</strong> with a big <strong>cinematic sci-fi</strong> streak, and we have been having fun digging into it.</p>
+<p class="post-lede">If you grew up pumping quarters into arcade shooters, <strong>AITHERAXIS: KATABASIS</strong> is going to feel familiar for about ten seconds. Then the camera swings around, your <strong>side-scroller</strong> turns into a <strong>top-down</strong> shooter, and a minute later you are flying through a <strong>3D</strong> tunnel. It is an old-school <strong>shoot &rsquo;em up</strong> with a <strong>cinematic sci-fi</strong> finish. We have enjoyed digging into it and can&rsquo;t wait until it releases!</p>
 
 <ul class="post-game-meta">
   <li><strong>Studio:</strong> PE Studio (Spain)</li>
@@ -128,7 +128,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   </div>
 </div>
 
-<p>Got an indie game you want people to see? Our <a href="/#studio">Spotlight Combo</a> gets you a write-up like this one plus a post on X. This article is part of it, and the images and trailer come from PE Studio&rsquo;s press kit.</p>
+<p><small>Paid Promotional Ad</small></p>
 
 <div class="post-sources">
   <h2>Sources</h2>
