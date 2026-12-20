@@ -10,7 +10,7 @@ DELETE FROM posts WHERE href = 'AITHERAXIS-KATABASIS-Indie-Spotlight.php';
 
 INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VALUES (
   'Indie Spotlight: AITHERAXIS: KATABASIS Is a Shoot ''em Up That Won''t Sit Still',
-  'A sci-fi shmup that flips between side-on, top-down and 3D mid-level, with bosses that keep changing, a ship that levels up with the story and four-player couch multiplayer. Here is a look at AITHERAXIS: KATABASIS from Spanish indie studio PE Studio.',
+  'A sci-fi shoot ''em up (shmup) that flips between side-scroller, top-down and 3D mid-game, with bosses that keep changing, a ship that levels up with the story and four-player couch multiplayer. Here is a look at AITHERAXIS: KATABASIS developed by Diego Ceballos, owner of PE Studio.',
   DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '-06:00')),
   '/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg',
   'AITHERAXIS: KATABASIS key art: a silver starfighter flies over a glowing spiral galaxy',
@@ -18,7 +18,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   'MM''s Gaming Co. Staff',
   '<div class="post">
 
-<p class="post-lede">If you grew up pumping quarters into arcade shooters, <strong>AITHERAXIS: KATABASIS</strong> is going to feel familiar for about ten seconds. Then the camera swings around, your side-scroller turns into a top-down shooter, and a minute later you are flying through a 3D tunnel. It is an old-school shmup with a big sci-fi movie streak, and we have been having fun digging into it.</p>
+<p class="post-lede">If you grew up pumping quarters into arcade shooters, <strong>AITHERAXIS: KATABASIS</strong> is going to feel familiar for about ten seconds. Then the camera swings around, your <strong>side-scroller</strong> turns into a <strong>top-down</strong> shooter, and a minute later you are flying through a <strong>3D</strong> tunnel. It is an old-school <strong>shoot &rsquo;em up</strong> with a big <strong>cinematic sci-fi</strong> streak, and we have been having fun digging into it.</p>
 
 <ul class="post-game-meta">
   <li><strong>Studio:</strong> PE Studio (Spain)</li>
@@ -38,25 +38,25 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 </figure>
 
 <h2>The camera keeps moving</h2>
-<p>Most shmups pick a direction and stick with it. This one doesn&rsquo;t. You will be dodging bullets in a horizontal stage when you hit an energy tunnel, the whole view rotates, and suddenly you are playing a vertical shooter. Some sections go full 3D for a quick set piece, like dropping into a rift or punching through a portal.</p>
+<p>Most shmups pick a direction and stick with it. This one doesn&rsquo;t. As PE Studio puts it, &ldquo;<strong>the battlefield itself shifts</strong>.&rdquo; You will be dodging bullets in a horizontal stage when you hit an energy tunnel, the whole view rotates <strong>in real time</strong>, and suddenly you are playing a vertical shooter. Some sections go full 3D for a quick set piece: <strong>&ldquo;quantum tunnels, a fall into a rift and a portal crossing in full 3D&rdquo;</strong>.</p>
 <div class="post-grid">
   <figure>
     <img src="/blog/images/aitheraxis-katabasis/orion.jpg" alt="Side-scrolling combat over storm clouds, with the player ship firing into a formation of red enemy fighters amid explosions" loading="lazy" width="1200" height="675">
-    <figcaption>Side-on...</figcaption>
+    <figcaption>Side-scroller...</figcaption>
   </figure>
   <figure>
     <img src="/blog/images/aitheraxis-katabasis/topdown.jpg" alt="Top-down view of the player ship climbing through clouds toward red enemy fighters" loading="lazy" width="1200" height="675">
     <figcaption>...then top-down, in the same stage.</figcaption>
   </figure>
 </div>
-<p>It keeps you on your toes in a good way. Just when you have a bullet pattern figured out, you are looking at it from a new angle. Your toolkit is simple but satisfying: barrel rolls that slice through enemies, a quick dodge for close calls, and a laser that overheats if you get trigger-happy.</p>
+<p>It keeps you on your toes in a good way. Just when you have a bullet pattern figured out, you are looking at it from a new angle. Your toolkit is simple but satisfying: <strong>attack barrel rolls</strong> that slice through enemies, <strong>last-second dodges</strong>, and &ldquo;<strong>a laser you have to keep cool</strong>&rdquo; if you get trigger-happy.</p>
 <figure>
   <img src="/blog/images/aitheraxis-katabasis/tunnel.jpg" alt="The player ship races down a neon tunnel as a red X-shaped laser barrier closes in, with a boss health bar at the top" loading="lazy" width="1200" height="675">
   <figcaption>The tunnel sections look great in motion.</figcaption>
 </figure>
 
 <h2>A quick bit of story</h2>
-<p>You play Iason, a pilot from Earth who crash-lands in a strange galaxy called Akryon with only his ship&rsquo;s AI, LYRA, for company. The only way forward is down, through ten sectors. The story comes in short comic pages and LYRA&rsquo;s logs between stages, so it adds flavour without slowing down the shooting.</p>
+<p>You play <strong>Iason Vale</strong>, a pilot from Earth who crash-lands in <strong>Akryon</strong>, &ldquo;a galaxy full of dead civilizations&rdquo;, with only his ship&rsquo;s AI, <strong>LYRA</strong>, for company. The only way forward is down, through <strong>ten hand-crafted sectors</strong>. The story comes in an <strong>animated comic prologue</strong> and LYRA&rsquo;s logs between stages, so it adds flavour without slowing down the shooting.</p>
 <div class="post-grid">
   <figure>
     <img src="/blog/images/aitheraxis-katabasis/asteroids.jpg" alt="The player ship, wrapped in a shield bubble, weaves through an asteroid belt" loading="lazy" width="1200" height="675">
@@ -69,7 +69,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 </div>
 
 <h2>Bosses that don&rsquo;t stay the same</h2>
-<p>Every sector ends with a big boss, and each one has several phases. Break off a piece and it starts fighting differently, so you can&rsquo;t just learn one pattern and coast. There are ten of them, and the last one is still a secret.</p>
+<p>Every sector ends with a <strong>Custodian</strong>: &ldquo;<strong>a multi-phase boss that changes its attacks as it breaks apart</strong>.&rdquo; Break off a piece and it starts fighting differently, so you can&rsquo;t just learn one pattern and coast. There are <strong>ten of them</strong>, and the last one is still a secret.</p>
 <div class="post-grid">
   <figure>
     <img src="/blog/images/aitheraxis-katabasis/boss-nulo.jpg" alt="A crackling purple energy boss tears through a crystalline cavern" loading="lazy" width="1200" height="672">
@@ -82,20 +82,20 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 </div>
 
 <h2>Your ship grows with you</h2>
-<p>Beating bosses upgrades your ship for good. Each win unlocks a new form, nine in total, so the ship you finish with looks and plays very differently from the one you crashed in. We like this a lot more than the usual power-ups you lose the second you get hit.</p>
+<p>Beating bosses upgrades your ship for good. Each win frees a Squixi and unlocks a new form: it&rsquo;s &ldquo;<strong>a ship that evolves through nine forms</strong>&rdquo;, so the ship you finish with looks and plays very differently from the one you crashed in. We like this a lot more than the usual power-ups you lose the second you get hit.</p>
 
 <h2>SQUADRON: grab three friends</h2>
 <figure>
   <img src="/blog/images/aitheraxis-katabasis/squadron-key-art.jpg" alt="SQUADRON promotional artwork: three starfighters race toward the viewer" loading="lazy" width="1200" height="675">
   <figcaption>SQUADRON comes with the game.</figcaption>
 </figure>
-<p>This might be our favourite part. SQUADRON is a split-screen mode for up to four people on one screen, flying around open 3D arenas. No online needed, just pass out the controllers. There are three ways to play:</p>
+<p>This might be our favourite part. <strong>SQUADRON</strong> is a <strong>local split-screen</strong> mode: &ldquo;<strong>Up to four pilots. One screen.</strong>&rdquo; You fly around <strong>free-flight 3D arenas</strong>, and there is no online needed, just pass out the controllers. There are three ways to play:</p>
 <ul class="post-checklist">
   <li><strong>Battle:</strong> everyone for themselves, or two against two</li>
   <li><strong>Colossus Hunt:</strong> team up and take down a giant boss together</li>
   <li><strong>Siege:</strong> hold out against waves that keep getting tougher</li>
 </ul>
-<p>You pick from 22 ships, and each one has its own strengths and weaknesses, so it comes down to play style rather than one obvious pick. There are three arenas to fight in, and they all have optional hazards to make things messier.</p>
+<p>You pick from <strong>22 ships</strong>, with &ldquo;no &lsquo;best&rsquo; one&rdquo;: each has its own weapon, special ability and strengths and weaknesses, so it comes down to play style rather than one obvious pick. There are <strong>three arenas</strong> to fight in, and they all have optional hazards to make things messier.</p>
 <div class="post-grid">
   <figure>
     <img src="/blog/images/aitheraxis-katabasis/squadron-modes.jpg" alt="SQUADRON game mode select screen showing Battle, Colossus Hunt and Siege" loading="lazy" width="1200" height="672">
@@ -108,10 +108,10 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 </div>
 
 <h2>Who is making it</h2>
-<p>AITHERAXIS comes from PE Studio, a small indie studio in Seville, Spain, and it is a one-person show: Diego Ceballos is building the whole thing on his own. Knowing that makes everything above even more impressive.</p>
+<p>AITHERAXIS comes from PE Studio, a small indie studio in Seville, Spain, and it is a one-person show: <strong>Diego Ceballos</strong> is building the whole thing on his own. Knowing that makes everything above even more impressive.</p>
 
 <h2>When can you play it?</h2>
-<p>The plan is a summer 2027 release on PC, with a demo landing before that. There is no Steam page yet, and console versions are in the works too. For now, the official site is the best place to keep up.</p>
+<p>The plan is a <strong>summer 2027</strong> release on <strong>PC</strong>, with a <strong>demo</strong> landing before that. There is no Steam page yet, and console versions are in the works too. For now, the official site is the best place to keep up.</p>
 <p>
   <a class="post-play-btn" href="https://pestudio.eu/" target="_blank" rel="noopener">Official website</a>
   <a class="post-play-btn" href="https://www.youtube.com/@PEStudioGamesEU" target="_blank" rel="noopener">PE Studio on YouTube</a>
