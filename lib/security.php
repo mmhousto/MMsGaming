@@ -162,6 +162,7 @@ const CSRF_FIELD = 'csrf_token';
 /** Requests that legitimately arrive without a browser session. */
 const CSRF_EXEMPT_SCRIPTS = [
     'donate.php', // PayPal's server-to-server payment notification
+    'mcp.php', // MCP agent endpoint: read-only JSON-RPC, no session or form
 ];
 
 function csrf_token(): string

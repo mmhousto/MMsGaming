@@ -13,6 +13,7 @@ $privacyUrl = $privacyUrl ?? '/privacyPolicy.html';
 $footerSlim = $footerClass === 'footer2';
 ?>
 <link rel="stylesheet" href="/css/site-footer.css">
+<script src="/js/webmcp.js" defer></script>
 <footer id="site-footer" class="site-footer<?php echo $footerSlim ? ' site-footer-slim' : ''; ?>">
 <?php if (!$footerSlim) { ?>
   <div class="site-footer-inner">

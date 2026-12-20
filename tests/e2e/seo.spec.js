@@ -75,7 +75,7 @@ test('the sitemap lists real pages and games but not account pages', async ({ re
 
 test('robots.txt allows crawling and points at the sitemap', async ({ request }) => {
   const txt = await (await request.get('/robots.txt')).text();
-  expect(txt).toContain('User-agent: *\nAllow: /');
+  expect(txt).toMatch(/User-agent: \*\n(Content-Signal: [^\n]+\n)?Allow: \/\n/);
   expect(txt).toContain('Sitemap: https://mms-gaming.com/sitemap.xml');
   expect(txt).not.toMatch(/Disallow: \/\s*$/m);
 });
