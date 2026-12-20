@@ -10,7 +10,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 }
 
 $mmsgResult = handle_paypal_ipn($link, (string) file_get_contents('php://input'), $_POST);
-if (!in_array($mmsgResult, ['credited', 'credited-guest', 'refunded', 'duplicate', 'ignored-status'], true)) {
+if (!in_array($mmsgResult, ['credited', 'credited-guest', 'refunded', 'duplicate', 'ignored-status', 'not-donation'], true)) {
     error_log('MMsGaming: PayPal notice ' . $mmsgResult . ' (txn ' . substr((string) ($_POST['txn_id'] ?? ''), 0, 64) . ')');
 }
 // Always answer 200 so PayPal doesn't keep re-sending; the result is logged.

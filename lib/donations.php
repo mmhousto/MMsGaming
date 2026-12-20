@@ -24,6 +24,21 @@ function donation_secret(): string
     return hash('sha256', $base, true);
 }
 
+/** What the Donate button sends PayPal as "custom" for a signed-out visitor. */
+const DONATION_GUEST_MARKER = 'guest-donation';
+
+/**
+ * Whether a payment came from the Store's Donate button. The button always
+ * sends "custom": a player code, or DONATION_GUEST_MARKER. Other payments to
+ * the same PayPal account (e.g. older marketing buttons; developer portal
+ * orders are tracked in dev_orders) don't, so they aren't recorded as donations.
+ */
+function is_donation_payment(array $ipn): bool
+{
+    $custom = (string) ($ipn['custom'] ?? '');
+    return $custom === DONATION_GUEST_MARKER || preg_match('/^u[0-9]/', $custom) === 1;
+}
+
 /** Signed code identifying a player, sent to PayPal as "custom". */
 function donation_custom_token(int $uid): string
 {
@@ -76,8 +91,8 @@ function paypal_receiver_ok(array $ipn): bool
 
 /**
  * Handle one PayPal notice. Returns what happened (for logs and tests):
- * credited, credited-guest, refunded, duplicate, ignored-status, invalid,
- * wrong-receiver, wrong-currency, not-configured, error.
+ * credited, credited-guest, refunded, duplicate, ignored-status, not-donation,
+ * invalid, wrong-receiver, wrong-currency, not-configured, error.
  */
 function handle_paypal_ipn(mysqli $link, string $rawBody, array $ipn): string
 {
@@ -101,6 +116,9 @@ function handle_paypal_ipn(mysqli $link, string $rawBody, array $ipn): string
     try {
         if (in_array($status, ['Refunded', 'Reversed'], true)) {
             return donation_refund($link, $txn, substr((string) ($ipn['parent_txn_id'] ?? ''), 0, 64), $status);
+        }
+        if (!is_donation_payment($ipn)) {
+            return 'not-donation';
         }
         if ($status !== 'Completed') {
             return 'ignored-status';
