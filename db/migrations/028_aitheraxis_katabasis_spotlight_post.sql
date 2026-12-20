@@ -6,7 +6,7 @@
 --
 -- Images live in /blog/images/aitheraxis-katabasis/, taken from PE Studio's
 -- official press kit (https://pestudio.eu/press/).
-DELETE FROM posts WHERE href = 'AITHERAXIS-KATABASIS-Indie-Spotlight.php';
+DELETE FROM posts WHERE href = 'AITHERAXIS-KATABASIS-Real-Time-Perspective-Shifts-Shoot-Em-Up.php';
 
 INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VALUES (
   'AITHERAXIS: KATABASIS Brings Real-Time Perspective Shifts to the Classic Shoot ''em Up',
@@ -14,7 +14,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '-06:00')),
   '/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg',
   'AITHERAXIS: KATABASIS key art: a silver starfighter flies over a glowing spiral galaxy',
-  'AITHERAXIS-KATABASIS-Indie-Spotlight.php',
+  'AITHERAXIS-KATABASIS-Real-Time-Perspective-Shifts-Shoot-Em-Up.php',
   'MM''s Gaming Co. Staff',
   '<div class="post">
 

@@ -93,12 +93,12 @@ $_SESSION['secure'] = $secure;
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.css">
     <link rel="stylesheet" href="/css/blog.css?v=<?php echo @filemtime(__DIR__ . '/../css/blog.css') ?: 1; ?>">
-    <link rel="canonical" href="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Indie-Spotlight.php">
+    <link rel="canonical" href="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Real-Time-Perspective-Shifts-Shoot-Em-Up.php">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="MM's Gaming Co.">
     <meta property="og:title" content="AITHERAXIS: KATABASIS Brings Real-Time Perspective Shifts to the Classic Shoot &#039;em Up">
     <meta property="og:description" content="A sci-fi shoot &#039;em up (shmup) that flips between side-scroller, top-down and 3D mid-game. Here is a look at AITHERAXIS: KATABASIS developed by Diego Ceballos, owner of PE Studio.">
-    <meta property="og:url" content="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Indie-Spotlight.php">
+    <meta property="og:url" content="https://mms-gaming.com/blog/AITHERAXIS-KATABASIS-Real-Time-Perspective-Shifts-Shoot-Em-Up.php">
     <meta property="og:image" content="https://mms-gaming.com/blog/images/aitheraxis-katabasis/aitheraxis-feature.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
