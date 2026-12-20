@@ -84,7 +84,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 <h2>Evolve</h2>
 <p>Beating bosses upgrades your ship for good. Each win frees a Squixi and unlocks a new form: it&rsquo;s &ldquo;<strong>a ship that evolves through nine forms</strong>&rdquo;, so the ship you finish with looks and plays very differently from the one you crashed in. We like this a lot more than the usual power-ups you lose the second you get hit.</p>
 
-<h2>SQUADRON: grab three friends</h2>
+<h2>SQUADRON: Couch Multiplayer</h2>
 <figure>
   <img src="/blog/images/aitheraxis-katabasis/squadron-key-art.jpg" alt="SQUADRON promotional artwork: three starfighters race toward the viewer" loading="lazy" width="1200" height="675">
   <figcaption>SQUADRON comes with the game.</figcaption>
