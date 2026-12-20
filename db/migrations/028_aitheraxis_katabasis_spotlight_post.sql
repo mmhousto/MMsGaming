@@ -28,7 +28,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   <li><strong>Release:</strong> Aiming for summer 2027, with a demo before that</li>
 </ul>
 
-<h2>Watch it in action</h2>
+<h2>Gameplay</h2>
 <p>Honestly, the trailer explains the hook better than we can. Keep an eye on the camera.</p>
 <figure>
   <div class="post-video">
@@ -37,7 +37,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   <figcaption>Official gameplay trailer. The game is still in development, so things may change. Video: PE Studio</figcaption>
 </figure>
 
-<h2>The camera keeps moving</h2>
+<h2>Changing Perspectives</h2>
 <p>Most shmups pick a direction and stick with it. This one doesn&rsquo;t. As PE Studio puts it, &ldquo;<strong>the battlefield itself shifts</strong>.&rdquo; You will be dodging bullets in a horizontal stage when you hit an energy tunnel, the whole view rotates <strong>in real time</strong>, and suddenly you are playing a vertical shooter. Some sections go full 3D for a quick set piece: <strong>&ldquo;quantum tunnels, a fall into a rift and a portal crossing in full 3D&rdquo;</strong>.</p>
 <div class="post-grid">
   <figure>
@@ -55,7 +55,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   <figcaption>The tunnel sections look great in motion.</figcaption>
 </figure>
 
-<h2>A quick bit of story</h2>
+<h2>The Story</h2>
 <p>You play <strong>Iason Vale</strong>, a pilot from Earth who crash-lands in <strong>Akryon</strong>, &ldquo;a galaxy full of dead civilizations&rdquo;, with only his ship&rsquo;s AI, <strong>LYRA</strong>, for company. The only way forward is down, through <strong>ten hand-crafted sectors</strong>. The story comes in an <strong>animated comic prologue</strong> and LYRA&rsquo;s logs between stages, so it adds flavour without slowing down the shooting.</p>
 <div class="post-grid">
   <figure>
@@ -68,7 +68,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   </figure>
 </div>
 
-<h2>Bosses that don&rsquo;t stay the same</h2>
+<h2>Unique Boss Fights</h2>
 <p>Every sector ends with a <strong>Custodian</strong>: &ldquo;<strong>a multi-phase boss that changes its attacks as it breaks apart</strong>.&rdquo; Break off a piece and it starts fighting differently, so you can&rsquo;t just learn one pattern and coast. There are <strong>ten of them</strong>, and the last one is still a secret.</p>
 <div class="post-grid">
   <figure>
@@ -81,7 +81,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
   </figure>
 </div>
 
-<h2>Your ship grows with you</h2>
+<h2>Evolve</h2>
 <p>Beating bosses upgrades your ship for good. Each win frees a Squixi and unlocks a new form: it&rsquo;s &ldquo;<strong>a ship that evolves through nine forms</strong>&rdquo;, so the ship you finish with looks and plays very differently from the one you crashed in. We like this a lot more than the usual power-ups you lose the second you get hit.</p>
 
 <h2>SQUADRON: grab three friends</h2>
