@@ -110,7 +110,7 @@ INSERT INTO posts (title, summary, posted, image, alt, href, author, content) VA
 <h2>Game Developer</h2>
 <p>AITHERAXIS comes from PE Studio, a small indie studio in Seville, Spain, and it is a one-person show: <strong>Diego Ceballos</strong> is building the whole thing on his own. Knowing that makes everything above even more impressive.</p>
 
-<h2>When can you play it?</h2>
+<h2>Release Date</h2>
 <p>The plan is a <strong>summer 2027</strong> release on <strong>PC</strong>, with a <strong>demo</strong> landing before that. There is no Steam page yet, and console versions are in the works too. For now, the official site is the best place to keep up.</p>
 <p>
   <a class="post-play-btn" href="https://pestudio.eu/" target="_blank" rel="noopener">Official website</a>
