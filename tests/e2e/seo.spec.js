@@ -52,7 +52,26 @@ test('game pages describe the game as structured data', async ({ request }) => {
 test('the home page describes the studio', async ({ request }) => {
   const body = await (await request.get('/')).text();
   const graph = jsonLd(body).find((d) => d['@graph'])['@graph'];
-  expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'WebSite']);
+  expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'WebSite', 'WebPage', 'ItemList']);
+  const org = graph[0];
+  expect(org.telephone).toBe('+1-918-606-2038');
+  expect(org.address).toEqual({ '@type': 'PostalAddress', streetAddress: '3171 S 129th E Ave, Ste A #5197',
+    addressLocality: 'Tulsa', addressRegion: 'OK', postalCode: '74134', addressCountry: 'US' });
+  // Services, with prices as on the page.
+  const groups = org.hasOfferCatalog.itemListElement;
+  expect(groups.map((g) => g.name)).toEqual(['Publishing & Hosting', 'Indie Game Marketing', 'Unity Game Development']);
+  const offers = groups.flatMap((g) => g.itemListElement);
+  const byName = Object.fromEntries(offers.map((o) => [o.itemOffered.name, o]));
+  expect(byName['Showcase Game Page']).toMatchObject({ '@type': 'Offer', price: '15', priceCurrency: 'USD' });
+  expect(byName['Showcase Game Page'].itemOffered['@type']).toBe('Service');
+  expect(byName['Browser Game Hosting'].price).toBe('0');
+  expect(byName['Publishing Package'].priceSpecification.unitText).toBe('per platform');
+  expect(byName['Unity development'].price).toBeUndefined();
+  // The games shown on the page.
+  const games = graph[3].itemListElement.map((i) => i.item);
+  expect(games.every((g) => g['@type'] === 'VideoGame')).toBe(true);
+  expect(games.map((g) => g.name)).toContain('Ricomet');
+  expect(graph[3].itemListElement[0].position).toBe(1);
 });
 
 test('the sitemap lists real pages and games but not account pages', async ({ request }) => {

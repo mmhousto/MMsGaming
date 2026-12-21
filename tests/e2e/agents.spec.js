@@ -132,7 +132,8 @@ test('the MCP server card describes the endpoint and its tools', async ({ reques
 });
 
 test('home page prices and the prices agents see agree', async ({ request }) => {
-  const home = await (await request.get('/index.php')).text();
+  // The visible page only: the structured data in <head> lists the same services.
+  const home = (await (await request.get('/index.php')).text()).split('</head>')[1];
   const { services } = (await callTool(request, 'get_services')).structuredContent;
   for (const group of ['Publishing & Hosting', 'Indie Game Marketing']) {
     for (const s of services[group]) {
@@ -151,8 +152,42 @@ test('Organization data has machine-readable contact details', async ({ request 
   const ld = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const org = ld['@graph'].find((n) => n['@type'] === 'Organization');
   expect(org.email).toBe(EMAIL);
-  expect(org.contactPoint[0]).toMatchObject({ '@type': 'ContactPoint', email: EMAIL, url: 'https://mms-gaming.com/contactform.html' });
+  expect(org.contactPoint[0]).toMatchObject({ '@type': 'ContactPoint', email: EMAIL, telephone: '+1-918-606-2038', url: 'https://mms-gaming.com/contactform.html' });
   expect(org.sameAs).toEqual(expect.arrayContaining(['https://x.com/MMs_Gaming_Co', 'https://www.tiktok.com/@mmsgamingco', 'https://discord.gg/BvEqRUh']));
+});
+
+test('the home page serves Markdown to agents that ask for it', async ({ request }) => {
+  for (const url of ['/', '/index.php']) {
+    const res = await request.get(url, { headers: { Accept: 'text/markdown, text/html;q=0.5' } });
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+    expect(res.headers()['vary']).toContain('Accept');
+    expect(res.headers()['cache-control']).toContain('no-store');
+    const body = await res.text();
+    expect(body.startsWith("# MM's Gaming Community\n\n> ")).toBe(true);
+    expect(body).toContain('## Our games');
+    expect(body).not.toContain('<html');
+  }
+  // Browsers still get the page.
+  const html = await request.get('/', { headers: { Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
+  expect(html.headers()['content-type']).toContain('text/html');
+  expect(await html.text()).toContain('<link rel="alternate" type="text/markdown" href="/llms.txt"');
+});
+
+test('the home page advertises llms.txt, the MCP card and the sitemap in a Link header', async ({ request }) => {
+  const link = (await request.get('/')).headers()['link'];
+  expect(link).toContain('<https://mms-gaming.com/llms.txt>; rel="alternate"; type="text/markdown"');
+  expect(link).toContain('<https://mms-gaming.com/.well-known/mcp/server-card.json>; rel="service-desc"');
+  expect(link).toContain('<https://mms-gaming.com/sitemap.xml>; rel="sitemap"');
+});
+
+test('llms.txt and the MCP contact tool give the phone number and mailing address', async ({ request }) => {
+  const body = await (await request.get('/llms.txt')).text();
+  expect(body).toContain('+1-918-606-2038');
+  expect(body).toContain('Mailing address: 3171 S 129th E Ave, Ste A #5197, Tulsa, OK 74134, US.');
+  const contact = (await callTool(request, 'get_contact_info')).structuredContent;
+  expect(contact.phone).toBe('+1-918-606-2038');
+  expect(contact.address).toContain('Tulsa, OK 74134');
 });
 
 test('sitemap.xml gives every page a last-updated date, and it holds steady', async ({ request }) => {
