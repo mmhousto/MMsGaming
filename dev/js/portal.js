@@ -15,13 +15,16 @@
       var quote = picked.getAttribute('data-quote') === '1';
       var needs = ' ' + (picked.getAttribute('data-needs') || '') + ' ';
       var cut = picked.value === 'trailer-cut';
+      var page = picked.value === 'showcase-page';
       $('[data-date-name]').textContent = picked.getAttribute('data-date-label');
       $('[data-date-hint]').textContent = {
         week: 'One post a day for 7 days from this date (America/Chicago time).',
         month: 'One post a day for 30 days from this date (America/Chicago time).',
         delivery: 'When you’d like the finished work (at least 3 days away).',
         target: 'Optional: when you need it done or launch.'
-      }[dates] || 'The day your posts go live (America/Chicago time).';
+      }[dates] || (page
+        ? 'The day your page goes live on mms-gaming.com (America/Chicago time).'
+        : 'The day your posts go live (America/Chicago time).');
       $('[data-store-hint]').textContent = needs.indexOf(' store ') >= 0
         ? 'Required: your Steam, itch.io or other store page.'
         : 'Steam, itch.io, App Store, Google Play… Optional';
@@ -37,7 +40,9 @@
         ? 'Platforms, features, deadlines, budget… the more we know, the better the quote.'
         : (picked.value === 'press-kit-lite'
           ? 'Description, release date, platforms, price, genre, features and where to find screenshots.'
-          : 'Optional: anything to mention or avoid, your X handle, hashtags…');
+          : (page
+            ? 'Other stores or sites where your game can be played or bought (one per line), your social links, and anything to mention or avoid.'
+            : 'Optional: anything to mention or avoid, your X handle, hashtags…'));
       submit.textContent = quote ? 'Request a quote' : 'Continue to payment';
     };
     form.addEventListener('change', function (e) {

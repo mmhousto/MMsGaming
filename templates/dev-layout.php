@@ -115,6 +115,7 @@ function dev_page_end(array $scripts = []): void
 <?php
     // The main site's footer, with its links pointing at mms-gaming.com.
     $footerBase = SITE_URL;
+    $footerAssets = ''; // dev/css/site-footer.css and dev/Icons: copies, so nothing waits on the main site
     include __DIR__ . '/footer.php';
     ?>
   <?php foreach ($scripts as $src): ?>
