@@ -13,6 +13,14 @@
 const SITE_EMAIL = 'morgan.houston@mms-gaming.com';
 const SITE_CONTACT_URL = SITE_URL . '/contactform.html';
 const SITE_DISCORD = 'https://discord.gg/BvEqRUh';
+const SITE_PHONE = '+1-918-606-2038';
+const SITE_ADDRESS = [
+    'streetAddress' => '3171 S 129th E Ave, Ste A #5197',
+    'addressLocality' => 'Tulsa',
+    'addressRegion' => 'OK',
+    'postalCode' => '74134',
+    'addressCountry' => 'US',
+];
 const SITE_SOCIAL = [
     'X' => 'https://x.com/MMs_Gaming_Co',
     'TikTok' => 'https://www.tiktok.com/@mmsgamingco',
@@ -57,11 +65,26 @@ function agent_services(): array
     ];
 }
 
+/** The phone number as people write it: "(918) 606-2038". */
+function site_phone_display(): string
+{
+    return preg_replace('/^\+1-(\d{3})-(\d{3})-(\d{4})$/', '($1) $2-$3', SITE_PHONE);
+}
+
+/** The mailing address on one line, e.g. "3171 S 129th E Ave, Ste A #5197, Tulsa, OK 74134, US". */
+function site_address_line(): string
+{
+    $a = SITE_ADDRESS;
+    return $a['streetAddress'] . ', ' . $a['addressLocality'] . ', ' . $a['addressRegion'] . ' ' . $a['postalCode'] . ', ' . $a['addressCountry'];
+}
+
 function agent_contact(): array
 {
     return [
         'organization' => "MM's Gaming Community LLC",
         'email' => SITE_EMAIL,
+        'phone' => SITE_PHONE,
+        'address' => site_address_line(),
         'contact_form' => SITE_CONTACT_URL,
         'discord' => SITE_DISCORD,
         'social' => SITE_SOCIAL,

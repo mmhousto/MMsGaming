@@ -107,3 +107,83 @@ function seo_game_json_ld(array $game, string $canonical, array $storeLinks): st
     }
     return seo_json_ld($data);
 }
+
+/** A price as shown on the site ("$15", "$20 / platform", "FREE") as an Offer, or null when it is quoted. */
+function seo_price_offer(string $price): ?array
+{
+    if (strcasecmp($price, 'FREE') === 0) {
+        return ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'];
+    }
+    if (!preg_match('/^\$(\d+(?:\.\d+)?)\s*(?:\/\s*(.+))?$/', trim($price), $m)) {
+        return null;
+    }
+    $offer = ['@type' => 'Offer', 'price' => $m[1], 'priceCurrency' => 'USD'];
+    if (!empty($m[2])) {
+        $offer['priceSpecification'] = ['@type' => 'UnitPriceSpecification', 'price' => $m[1], 'priceCurrency' => 'USD', 'unitText' => 'per ' . $m[2]];
+    }
+    return $offer;
+}
+
+/**
+ * The home page's structured data: the studio (Organization with contact
+ * details), the website, the page itself, the services it sells with their
+ * prices, and the games it shows.
+ */
+function seo_home_json_ld(mysqli $link): string
+{
+    $org = SITE_URL . '/#org';
+    $catalog = [];
+    foreach (agent_services() as $group => $items) {
+        $list = [];
+        foreach ($items as $s) {
+            $offer = seo_price_offer($s['price']) ?? ['@type' => 'Offer', 'description' => $s['price']];
+            $offer['url'] = SITE_URL . '/#studio-pricing';
+            $offer['itemOffered'] = ['@type' => 'Service', 'name' => $s['name'], 'description' => $s['description'],
+                'serviceType' => $group, 'provider' => ['@id' => $org], 'areaServed' => 'Worldwide'];
+            $list[] = $offer;
+        }
+        $catalog[] = ['@type' => 'OfferCatalog', 'name' => $group, 'itemListElement' => $list];
+    }
+
+    $games = [];
+    foreach (agent_games($link) as $i => $g) {
+        $game = ['@type' => 'VideoGame', 'name' => $g['title'], 'url' => $g['url'], 'description' => $g['summary'],
+            'author' => ['@id' => $org], 'publisher' => ['@id' => $org]];
+        if ($g['image']) {
+            $game['image'] = $g['image'];
+        }
+        if ($g['genre']) {
+            $game['genre'] = $g['genre'];
+        }
+        if ($g['platforms']) {
+            $game['gamePlatform'] = array_map('trim', explode(',', $g['platforms']));
+        }
+        $games[] = ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $game];
+    }
+
+    $graph = [
+        ['@type' => 'Organization', '@id' => $org, 'name' => SITE_NAME,
+         'legalName' => "MM's Gaming Community LLC", 'url' => SITE_URL . '/',
+         'logo' => SITE_URL . SITE_DEFAULT_IMAGE, 'description' => SITE_SUMMARY,
+         'email' => SITE_EMAIL, 'telephone' => SITE_PHONE,
+         'address' => ['@type' => 'PostalAddress'] + SITE_ADDRESS,
+         'foundingDate' => '2019',
+         'founder' => ['@type' => 'Person', 'name' => 'Morgan Houston'],
+         'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support',
+             'email' => SITE_EMAIL, 'telephone' => SITE_PHONE, 'url' => SITE_CONTACT_URL, 'availableLanguage' => 'English']],
+         'sameAs' => array_values(SITE_SOCIAL),
+         'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Game development, publishing and marketing services', 'itemListElement' => $catalog]],
+        ['@type' => 'WebSite', '@id' => SITE_URL . '/#site', 'name' => SITE_NAME, 'url' => SITE_URL . '/',
+         'publisher' => ['@id' => $org]],
+        ['@type' => 'WebPage', '@id' => SITE_URL . '/#page', 'url' => SITE_URL . '/',
+         'name' => "Indie Game Development & Publishing Services [MM's Gaming Co.]",
+         'isPartOf' => ['@id' => SITE_URL . '/#site'], 'about' => ['@id' => $org],
+         'mainEntity' => ['@id' => SITE_URL . '/#games']],
+    ];
+    if ($games) {
+        $graph[] = ['@type' => 'ItemList', '@id' => SITE_URL . '/#games', 'name' => 'Our games', 'itemListElement' => $games];
+    } else {
+        unset($graph[2]['mainEntity']);
+    }
+    return seo_json_ld(['@context' => 'https://schema.org', '@graph' => $graph]);
+}

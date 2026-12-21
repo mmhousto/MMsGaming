@@ -16,7 +16,8 @@ function llms_link(string $title, string $url, string $note = ''): string
 
 $out = "# " . SITE_NAME . "\n\n";
 $out .= '> ' . SITE_SUMMARY . "\n\n";
-$out .= "Studio contact: " . SITE_EMAIL . " or the contact form at " . SITE_CONTACT_URL . ". Community: " . SITE_DISCORD . ".\n";
+$out .= "Studio contact: " . SITE_EMAIL . ", " . SITE_PHONE . " or the contact form at " . SITE_CONTACT_URL . ". Community: " . SITE_DISCORD . ".\n";
+$out .= "Mailing address: " . site_address_line() . ".\n";
 $out .= "AI agents can query games, blog posts, services and contact details through the read-only MCP endpoint at " . SITE_URL . "/mcp"
     . " (server card: " . SITE_URL . "/.well-known/mcp/server-card.json).\n\n";
 
@@ -52,6 +53,15 @@ foreach (SITE_SOCIAL as $name => $url) {
     $out .= llms_link($name, $url);
 }
 
-header('Content-Type: text/plain; charset=utf-8');
-header('Cache-Control: public, max-age=3600');
+// The home page sends agents that ask for Markdown here (index.php sets $llmsMarkdown).
+if (!empty($llmsMarkdown)) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    header('Vary: Accept');
+    header('Content-Location: ' . SITE_URL . '/llms.txt');
+    // Same address as the HTML page: a shared cache (Hostinger's CDN) must not keep it.
+    header('Cache-Control: private, no-store');
+} else {
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+}
 echo $out;
