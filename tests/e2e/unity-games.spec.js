@@ -25,6 +25,10 @@ test('Paddle Balls (modern Unity player) builds the right file names', async ({ 
   expect(body).toContain('"WebGl.loader.js"');
   expect(body).toContain('<a href="/GravBallsPrivacyPolicy.html">Paddle Balls privacy policy</a>');
   expect(body).toContain('<kbd>A</kbd>&nbsp;<kbd>D</kbd>&nbsp;to move paddle');
+  // No longer on Google Play; itch.io and the App Store instead.
+  expect(body).not.toContain('play.google.com');
+  expect(body).toContain('href="https://mms-gaming-co.itch.io/paddle-balls"');
+  expect(body).toContain('href="https://apps.apple.com/us/app/paddle-balls/id1549834349"');
 });
 
 test('Paddle Balls: landing page with Play in browser, App Store, itch.io, portrait screenshots and press kit', async ({ request }) => {
