@@ -264,11 +264,15 @@ test.describe('our games come first', () => {
     expect(body).toContain('OUR OWN GAMES');
   });
 
-  test('the menu lists Our Games before the third-party Games', async ({ request }) => {
+  test('the menu runs Home, Showcase, Our Games, then Free Games', async ({ request }) => {
     const body = await (await request.get('/Store.php')).text();
     const menu = body.match(/<header class="topnav"[\s\S]*?<\/header>/)[0];
-    expect(menu.indexOf('>Our Games<')).toBeLessThan(menu.indexOf('>Games<'));
-    expect(menu.indexOf('>Home<')).toBeLessThan(menu.indexOf('>Our Games<'));
+    const labels = [...menu.matchAll(/<a class="tablink"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    expect(labels).toEqual(['Home', 'Showcase', 'Our Games', 'Free Games', 'Store', 'Scoreboard', 'Blog', 'About']);
+    expect(menu).toContain('<a class="tablink" href="/Showcase/">Showcase</a>');
+    expect(menu).toContain('<a class="tablink" href="/Free-Games.php">Free Games</a>');
+    // Narrower tabs on wide screens so all of them fit on one row.
+    expect(body).toContain('<link rel="stylesheet" href="/css/menu.css">');
   });
 });
 

@@ -170,3 +170,9 @@ UPDATE unity_games SET
   tagline = 'Flip your polarity. Wreck the office. A free arcade endless runner.',
   meta_description = 'Magnet Destroyer is a free arcade endless runner. Flip between red and blue polarity, dodge magnetic beams and launch office furniture through walls. On iPhone, iPad, PC and Mac, or play free in your browser.'
 WHERE slug = 'Magnet-Destroyer';
+
+-- Showcase test games: one live, one not live yet, one hidden.
+INSERT INTO showcase_games (slug, title, developer, developer_url, tagline, thumbnail, genre, platforms, live_from, published, sort_order) VALUES
+('Test-Showcase', 'Test Showcase Game', 'Pixel Pine Games', 'https://pixelpine.example/', 'A cosy test adventure.', '/Ricomet/images/icon-256.png', 'Adventure', 'Windows, Mac', '2026-01-01', 1, 10),
+('Test-Showcase-Soon', 'Future Showcase Game', 'Later Studio', '', 'Not live yet.', '', 'Puzzle', 'iOS', '2099-01-01', 1, 20),
+('Test-Showcase-Hidden', 'Hidden Showcase Game', 'Gone Studio', '', 'Taken down.', '', 'Racing', 'Android', NULL, 0, 30);

@@ -28,7 +28,13 @@ $total = $mmsgStats['total'];
 $today = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m-d');
 $released = isset($g['release_date']) && $today >= $g['release_date'];
 
-$canonical = SITE_URL . '/' . rawurlencode($g['slug']) . '/';
+// Showcase pages ('showcase' => true) are other developers' games: they live
+// at /Showcase/<slug>/, sit under the Showcase tab and credit the developer.
+$isShowcase = !empty($g['showcase']);
+$canonical = SITE_URL . ($isShowcase ? '/Showcase' : '') . '/' . rawurlencode($g['slug']) . '/';
+$maker = $isShowcase && !empty($g['developer']['name'])
+    ? ['@type' => 'Organization', 'name' => $g['developer']['name']] + (unity_safe_url($g['developer']['url'] ?? '') !== '' ? ['url' => $g['developer']['url']] : [])
+    : ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'];
 $pageTitle = $g['page_title'] ?? ($g['full_title'] . ($released ? ' | Out Now on ' . $g['platforms_label'] : ' | Coming ' . $g['release_label']) . " | MM's Gaming Community");
 $ogImage = SITE_URL . $g['hero']['base'] . '-2400.jpg';
 
@@ -48,8 +54,8 @@ $jsonLd = [
     'url' => $canonical,
     'description' => $g['meta_description'],
     'image' => $ogImage,
-    'author' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'],
-    'publisher' => ['@type' => 'Organization', 'name' => SITE_NAME, 'url' => SITE_URL . '/'],
+    'author' => $maker,
+    'publisher' => $maker,
     'gamePlatform' => $g['game_platforms'] ?? ['iOS', 'iPadOS'],
     'applicationCategory' => 'Game',
     'genre' => $g['facts']['Genre'] ?? 'Game',
@@ -127,7 +133,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
     <div class="pointer pointer1"></div><div class="pointer pointer2"></div><div class="pointer pointer3"></div><div class="pointer pointer4"></div><div class="pointer pointer5"></div>
   </div>
 <?php include __DIR__ . '/topbar.php'; ?>
-<?php $menuActive = 'mygames'; $shareUrl = $canonical; include __DIR__ . '/menu.php'; ?>
+<?php $menuActive = $isShowcase ? 'showcase' : 'mygames'; $shareUrl = $canonical; include __DIR__ . '/menu.php'; ?>
 
 <main class="gl gl-<?php echo e($g['theme'] ?? 'neon'); ?>" id="game-landing">
 
@@ -141,6 +147,9 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
         <p class="gl-subtitle"><?php echo e($g['subtitle']); ?></p>
       </div>
     </div>
+<?php if ($isShowcase && !empty($g['developer']['name'])) { $devUrl = unity_safe_url($g['developer']['url'] ?? ''); ?>
+    <p class="gl-showcase-credit" id="gl-showcase-credit">Showcase game by <?php echo $devUrl !== '' ? '<a href="' . e($devUrl) . '" target="_blank" rel="noopener">' . e($g['developer']['name']) . '</a>' : e($g['developer']['name']); ?>. <a href="/Showcase/">More showcase games</a></p>
+<?php } ?>
     <p class="gl-release" id="gl-release"><?php if ($released) { ?>Out now on <?php echo e($g['platforms_label']); ?><?php } else { ?>Coming to <?php echo e($g['platforms_label']); ?> <strong><?php echo e($g['release_label']); ?></strong><?php } ?></p>
     <div class="gl-stores" id="gl-stores">
 <?php foreach ($visibleStores as $s) {

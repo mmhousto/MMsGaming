@@ -1,0 +1,13 @@
+/* Main menu tabs (templates/menu.php). Each page also has its own older
+   .topnav styles; this only narrows the tabs on wide screens so all nine
+   fit on one row with the Share/Bookmark button. The more specific selector
+   wins over the pages' ".topnav a" rules; phones keep each page's own menu. */
+@media screen and (min-width: 939px) {
+  .topnav > a.tablink,
+  .topnav > a#bookmark-this {
+    box-sizing: border-box;
+    width: 122px;
+    padding: 20px 6px;
+    white-space: nowrap;
+  }
+}
