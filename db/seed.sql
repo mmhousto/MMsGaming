@@ -163,6 +163,7 @@ WHERE slug = 'Gravity-Balls';
 
 -- Row update from db/migrations/033_magnet_destroyer_links.sql
 UPDATE unity_games SET
+  play_store_url = '',
   itch_url = 'https://mms-gaming-co.itch.io/magnet-destroyer',
   app_store_url = 'https://apps.apple.com/us/app/magnet-destroyer/id1622929531',
   privacy_url = '/MagnetDestroyerPrivacyPolicy.html',

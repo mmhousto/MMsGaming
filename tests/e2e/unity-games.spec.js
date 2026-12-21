@@ -187,6 +187,11 @@ test('Magnet Destroyer: landing page with Play in browser, gameplay video, store
   expect(mag).toContain('<a class="gl-store gl-store-primary" href="/Magnet-Destroyer/Play-Magnet-Destroyer/"><svg');
   expect(mag).toContain('href="https://apps.apple.com/us/app/magnet-destroyer/id1622929531"');
   expect(mag).toContain('href="https://mms-gaming-co.itch.io/magnet-destroyer"');
+  expect(mag).not.toContain('play.google.com');
+  // The games row (used by Our Games and the agent tools) has no Google Play link either.
+  const row = await (await request.get('/game.php?slug=Magnet-Destroyer')).text();
+  expect(row).not.toContain('play.google.com');
+  expect(row).toContain('href="https://mms-gaming-co.itch.io/magnet-destroyer"');
   expect(mag).toContain('src="https://www.youtube-nocookie.com/embed/RFtrdQbQIb8?rel=0"');
   expect(mag).toContain('href="#trailer"');
   expect(mag).toContain('<a href="/MagnetDestroyerPrivacyPolicy.html">Magnet Destroyer Privacy Policy</a>');

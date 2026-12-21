@@ -1,7 +1,9 @@
-/* Magnet Destroyer: add its itch.io page and today's description.
+/* Magnet Destroyer: no longer on Google Play; add its itch.io page and
+   today's description.
    Its page (/Magnet-Destroyer/) now comes from Magnet-Destroyer/press-kit.php;
    the browser build stays at /Magnet-Destroyer/Play-Magnet-Destroyer/. */
 UPDATE unity_games SET
+  play_store_url = '',
   itch_url = 'https://mms-gaming-co.itch.io/magnet-destroyer',
   app_store_url = 'https://apps.apple.com/us/app/magnet-destroyer/id1622929531',
   privacy_url = '/MagnetDestroyerPrivacyPolicy.html',
