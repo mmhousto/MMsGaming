@@ -180,6 +180,26 @@
 .gl-paddle .gl-icon img { box-shadow: 0 0 24px rgba(111, 245, 255, 0.5); }
 .gl-paddle .gl-feature li::before { background: #3ef06a; box-shadow: 0 0 8px #3ef06a; }
 
+/* "magnet" theme (Magnet Destroyer): office-concrete grey, the icon's red and the magnet's blue */
+.gl-magnet {
+  --gl-bg: #121315;
+  --gl-panel: #1c1e22;
+  --gl-line: #33363d;
+  --gl-text: #f2f3f5;
+  --gl-muted: #aeb3bc;
+  --gl-cyan: #4fb3ff;
+  --gl-pink: #ff3b3f;
+  --gl-yellow: #ffcf33;
+}
+.gl-magnet h1, .gl-magnet h2, .gl-magnet h3, .gl-magnet .gl-tagline { font-family: "Russo One", Arial, Helvetica, sans-serif; letter-spacing: 0.03em; }
+.gl-magnet.gl h1 { text-shadow: 3px 3px 0 #e61e24; }
+.gl-magnet .gl-store-primary { background: linear-gradient(135deg, #ff3b3f, #c4161c); color: #fff; border: 0; box-shadow: 0 0 18px rgba(230, 30, 36, 0.45); }
+.gl.gl-magnet .gl-store-primary:hover, .gl.gl-magnet .gl-store-primary:focus { color: #fff; box-shadow: 0 0 26px rgba(79, 179, 255, 0.75); }
+.gl-magnet .gl-icon img { border-radius: 18px; box-shadow: -6px 0 0 #e61e24, 6px 0 0 #2896e6; }
+.gl-magnet .gl-feature li::before { background: #4fb3ff; box-shadow: 0 0 8px #4fb3ff; }
+.gl-magnet .gl-feature:nth-child(odd) li::before { background: #ff3b3f; box-shadow: 0 0 8px #ff3b3f; }
+.gl-magnet .gl-video { box-shadow: 0 0 30px rgba(79, 179, 255, 0.25); }
+
 /* Portrait (phone) screenshots: three across, two on phones */
 .gl .gl-shots-portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
