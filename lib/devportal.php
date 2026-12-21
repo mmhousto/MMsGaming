@@ -73,7 +73,7 @@ const DEV_SERVICES = [
         'summary' => 'A 5–8 post X thread on your game’s features or dev story.',
     ],
     'showcase-page' => [
-        'name' => 'Game Showcase Page', 'group' => 'Marketing', 'price' => '15.00', 'dates' => 'one', 'date_label' => 'Page goes live',
+        'name' => 'Showcase Game Page', 'group' => 'Marketing', 'price' => '15.00', 'dates' => 'one', 'date_label' => 'Page goes live',
         'needs' => ['kit', 'store'],
         'summary' => 'Your game’s own page on mms-gaming.com: trailer, screenshots, key facts and links to every store where it can be played or bought.',
     ],
@@ -1157,12 +1157,14 @@ function dev_work_prompt(mysqli $link, array $order): string
                 . ($order['trailer_urls'] !== '' ? ' and trailer' : '') . ', to be scheduled in Buffer for ' . $date . '.';
             break;
         case 'showcase-page':
-            $lines[] = 'Build a page for this game on mms-gaming.com, laid out like the Imprecision page (Imprecision/index.php and Imprecision/press-kit.php, '
-                . 'which use templates/game-landing.php): a new folder named after the game with an index.php and a press-kit.php holding its content. '
+            $lines[] = 'Build a Showcase page for this game on mms-gaming.com, laid out like the Imprecision page (Imprecision/index.php and Imprecision/press-kit.php, '
+                . 'which use templates/game-landing.php): a new folder Showcase/Game-Name/ (the game\'s name, with dashes) with an index.php and a press-kit.php holding its content, '
+                . "with 'showcase' => true and 'developer' => ['name' => ..., 'url' => ...] so the page lives at /Showcase/Game-Name/ and credits the developer as its maker. "
                 . 'The game is not playable on our site: instead of a player, show the trailer and screenshots, with buttons to every store or website where it can be played or bought '
                 . '(the store link above plus any in the developer\'s notes). Include the description, key features, a fact sheet (developer, release date, platforms, price, genre) '
                 . 'and the developer\'s links, all from the press kit, store page and notes; list anything missing to ask the developer for. '
-                . 'Credit the developer and say it is their game, not ours. Add it to the sitemap and Our Games where it fits, and make it go live on ' . $date . '.';
+                . 'Credit the developer and say it is their game, not ours. Add a migration that inserts its row in the showcase_games table (slug, title, developer, developer_url, '
+                . "tagline, a square thumbnail, genre, platforms, order_ref " . $order['ref'] . ' and live_from ' . $date . ') so it appears on the Showcase page and in the sitemap from ' . $date . '.';
             break;
         case 'trailer-cut':
             $lines[] = 'Plan 3–5 short clips or GIFs (6–15 seconds each, sized for X) cut from the footage linked above: list each one with its start and end time, '

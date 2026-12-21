@@ -47,10 +47,18 @@ function sitemap_entries(mysqli $link): array
         $ours[$slug] = true;
     }
 
+    // Showcase: the list, then each live game's page (other developers' games).
+    $showcase = showcase_games_live($link);
+    $add('/Showcase/', '0.8', ['Showcase/index.php', 'css/showcase.css'], json_encode($showcase));
+    foreach ($showcase as $sg) {
+        $dir = 'Showcase/' . $sg['slug'];
+        $add(showcase_url($sg), '0.7', [$dir . '/index.php', $dir . '/press-kit.php', 'templates/game-landing.php']);
+    }
+
     // Third-party game pages: every top-level folder with an index.php that isn't ours.
     foreach (glob($root . '/*/index.php') as $index) {
         $slug = basename(dirname($index));
-        if (isset($ours[$slug]) || in_array($slug, ['blog', 'lib', 'templates', 'tests', 'db', 'docs', 'css', 'js', 'social'], true)) {
+        if (isset($ours[$slug]) || in_array($slug, ['blog', 'lib', 'templates', 'tests', 'db', 'docs', 'css', 'js', 'social', 'Showcase'], true)) {
             continue;
         }
         // Hidden games of ours have a row with published = 0 and a game.php page: leave them out.

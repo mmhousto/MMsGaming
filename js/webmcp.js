@@ -66,7 +66,7 @@
   if (!mc) return;
 
   var PAGES = {
-    home: '/', our_games: '/Unity-Games.php', free_games: '/Free-Games.php', blog: '/blog/',
+    home: '/', showcase: '/Showcase/', our_games: '/Unity-Games.php', free_games: '/Free-Games.php', blog: '/blog/',
     about: '/about.php', contact: '/contactform.html', store: '/Store.php', scoreboard: '/Scoreboard.php',
     services: '/#studio-pricing'
   };

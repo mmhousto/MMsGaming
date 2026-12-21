@@ -94,7 +94,7 @@ for (const htmlPage of ['terms.html', 'privacyPolicy.html', 'contactform.html'])
 }
 
 test.describe('shared header', () => {
-  const MENU_LINKS = ['/Free-Games.php', '/Unity-Games.php', '/Scoreboard.php', '/blog/', '/about.php'];
+  const MENU_LINKS = ['/Showcase/', '/Free-Games.php', '/Unity-Games.php', '/Scoreboard.php', '/blog/', '/about.php'];
 
   test('game pages: menu links work from the game folder, Bookmark button, no highlighted tab', async ({ request }) => {
     const body = await (await request.get('/8Ball/index.php')).text();

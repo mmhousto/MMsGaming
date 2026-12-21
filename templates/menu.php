@@ -2,7 +2,7 @@
 /*
  * Main menu shared by every page.
  * Optional settings before including:
- *   $menuActive       which tab is highlighted: home, games, mygames, store,
+ *   $menuActive       which tab is highlighted: home, showcase, mygames, games, store,
  *                     scoreboard, blog or about (default: none)
  *   $menuActiveOnclick  JavaScript for the highlighted tab instead of a link,
  *                     e.g. "openPage('Store', this, 'white')"
@@ -18,14 +18,16 @@ $menuIconClass = $menuIconClass ?? 'icon';
 
 $mmsgTabs = [
     'home' => ['/index.php', 'Home'],
+    'showcase' => ['/Showcase/', 'Showcase'],
     'mygames' => ['/Unity-Games.php', 'Our Games'],
-    'games' => ['/Free-Games.php', 'Games'],
+    'games' => ['/Free-Games.php', 'Free Games'],
     'store' => ['/Store.php', 'Store'],
     'scoreboard' => ['/Scoreboard.php', 'Scoreboard'],
     'blog' => ['/blog/', 'Blog'],
     'about' => ['/about.php', 'About'],
 ];
 ?>
+<link rel="stylesheet" href="/css/menu.css">
 <header class="topnav" id="myTopnav">
 <?php foreach ($mmsgTabs as $mmsgKey => [$mmsgHref, $mmsgLabel]) {
     $mmsgAttrs = 'class="tablink"';
