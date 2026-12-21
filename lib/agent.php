@@ -25,6 +25,7 @@ const SITE_SUMMARY = "MM's Gaming Community (MM's Gaming Community LLC) is an in
 const STUDIO_MARKETING_MORE = [
     ['Single Shot', 'One custom X post about your game.', '$3'],
     ['Thread Builder', 'A 5–8 post X thread on your game’s features or dev story.', '$15'],
+    ['Game Showcase Page', 'Your game’s own page on mms-gaming.com: trailer, screenshots, key facts and links to every store where it can be played or bought.', '$15'],
     ['Trailer / GIF Cut', 'Short clips or GIFs cut from your footage, ready to post.', '$25'],
     ['Launch Day Blitz', '3–5 posts on launch day plus a short thread.', '$25'],
     ['Wishlist Push', 'Posts timed to your Steam page going live, a demo or Next Fest.', '$30'],

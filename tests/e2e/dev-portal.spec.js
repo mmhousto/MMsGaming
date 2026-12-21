@@ -427,7 +427,7 @@ test('every marketing service on the home page can be ordered here, at the same 
   const home = await (await request.get('/')).text();
   const portal = await (await request.get('/dev/')).text();
   const services = [
-    ['Spotlight Combo', '$5'], ['7-Day Signal Boost', '$20'], ['Single Shot', '$3'], ['Thread Builder', '$15'],
+    ['Spotlight Combo', '$5'], ['7-Day Signal Boost', '$20'], ['Single Shot', '$3'], ['Thread Builder', '$15'], ['Game Showcase Page', '$15'],
     ['Trailer / GIF Cut', '$25'], ['Launch Day Blitz', '$25'], ['Wishlist Push', '$30'], ['Store Page Polish', '$35'],
     ['Press Kit Lite', '$40'], ['30-Day Signal Boost', '$75'],
   ];
@@ -469,6 +469,16 @@ test('each service asks for what it needs', async ({ request }) => {
   ref = await placeOrder(request, { service: 'launch-blitz' });
   expect(await payFor(request, ref)).toBe('paid');
   expect(lastEmailTo(ADMIN).html).toContain('Launch day: ');
+  // A Game Showcase Page needs the store link and a press kit; its prompt builds a page like Imprecision's.
+  html = await (await postForm(request, '/dev/order-new.php', { form: orderForm({ service: 'showcase-page', game_url: '' }) })).text();
+  expect(html).toContain('Add the link to your store page');
+  ref = await placeOrder(request, { service: 'showcase-page' });
+  expect(orderRow(ref, 'amount')).toBe('15.00');
+  expect(await payFor(request, ref)).toBe('paid');
+  const prompt = lastEmailTo(ADMIN).html;
+  expect(prompt).toContain('Page goes live: ');
+  expect(prompt).toContain('laid out like the Imprecision page');
+  expect(prompt).toContain('The game is not playable on our site');
 });
 
 test('the order form’s date field follows the chosen service', async ({ page, request }) => {
@@ -482,6 +492,10 @@ test('the order form’s date field follows the chosen service', async ({ page, 
   await page.locator('label', { hasText: 'Store Page Polish' }).click();
   await expect(page.locator('[data-date-name]')).toHaveText('Delivery date');
   await expect(page.locator('[data-store-hint]')).toContainText('Required');
+  await page.locator('label', { hasText: 'Game Showcase Page' }).click();
+  await expect(page.locator('[data-date-name]')).toHaveText('Page goes live');
+  await expect(page.locator('[data-date-hint]')).toContainText('your page goes live on mms-gaming.com');
+  await expect(page.locator('[data-details-hint]')).toContainText('Other stores or sites');
   await page.locator('label', { hasText: 'Unity Development' }).click();
   await expect(page.locator('[data-submit-label]')).toHaveText('Request a quote');
 });
