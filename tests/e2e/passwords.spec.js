@@ -129,6 +129,8 @@ test("reset requests don't reveal whether an email has an account, and are limit
 });
 
 test('a reset request emails the link from the site', async ({ request }) => {
+  // Reset requests are limited per visitor per hour; earlier tests (and runs) use them up.
+  mysql("DELETE FROM rate_limits WHERE kind = 'reset'");
   const name = await registerUser(request);
   await postForm(request, '/reset-request.inc.php', { form: { 'forgot-password': '1', 'user-email': `${name}@example.com` }, maxRedirects: 0 });
   const mail = sentEmails().filter((m) => m.to === `${name}@example.com` && /Reset your password/.test(m.subject)).pop();
