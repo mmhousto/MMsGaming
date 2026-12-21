@@ -65,6 +65,12 @@ function agent_services(): array
     ];
 }
 
+/** The phone number as people write it: "(918) 606-2038". */
+function site_phone_display(): string
+{
+    return preg_replace('/^\+1-(\d{3})-(\d{3})-(\d{4})$/', '($1) $2-$3', SITE_PHONE);
+}
+
 /** The mailing address on one line, e.g. "3171 S 129th E Ave, Ste A #5197, Tulsa, OK 74134, US". */
 function site_address_line(): string
 {

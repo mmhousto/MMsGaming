@@ -62,6 +62,10 @@ for (const who of ['guest', 'player']) {
           const base = page.startsWith('dev/') ? 'https://mms-gaming.com' : '';
           expect(body, `footer contact link on ${page}`).toContain(`<a href="${base}/contactform.html">Contact Us!</a>`);
           if (body.includes('class="site-footer-links"')) expect(body, `footer Developer Portal link on ${page}`).toContain('<a href="https://dev.mms-gaming.com/">Developer Portal</a>');
+          if (body.includes('class="site-footer-links"')) {
+            expect(body, `footer address on ${page}`).toContain('3171 S 129th E Ave, Ste A #5197<br>');
+            expect(body, `footer phone on ${page}`).toContain('<a href="tel:+1-918-606-2038">(918) 606-2038</a>');
+          }
           expect(body, `footer year on ${page}`).toContain(`© 2019-${new Date().getFullYear()}`);
           for (const social of ['facebook.com/MMsGamingCo', 'x.com/MMs_Gaming_Co', 'tiktok.com/@mmsgamingco', 'discord.gg/BvEqRUh']) {
             expect(body, `footer ${social} link on ${page}`).toContain(social);
@@ -88,6 +92,10 @@ for (const htmlPage of ['terms.html', 'privacyPolicy.html', 'contactform.html'])
       'https://x.com/MMs_Gaming_Co', 'https://www.tiktok.com/@mmsgamingco', 'https://discord.gg/BvEqRUh', 'https://dev.mms-gaming.com/']) {
       await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
+    const contact = footer.locator('#site-footer-contact');
+    await expect(contact).toContainText('3171 S 129th E Ave, Ste A #5197');
+    await expect(contact).toContainText('Tulsa, OK 74134');
+    await expect(contact.locator('a[href="tel:+1-918-606-2038"]')).toHaveText('(918) 606-2038');
     // Same markup as the PHP footer, so it is styled the same way.
     await expect(page.locator('link[href="/css/site-footer.css"]')).toHaveCount(1);
   });

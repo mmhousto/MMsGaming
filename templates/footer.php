@@ -26,6 +26,11 @@ $fa = e($footerAssets ?? ($footerBase ?? ''));
     <div class="site-footer-brand">
       <a class="site-footer-logo" href="<?php echo $fb; ?>/index.php"><picture><source srcset="<?php echo $fa; ?>/Icons/mms-gaming-co-logo-192.webp" type="image/webp"><img src="<?php echo $fa; ?>/Icons/mms-gaming-co-logo-192.png" alt="MM's Gaming Co. logo" width="96" height="85" loading="lazy"></picture></a>
       <p>Independent studio that develops, publishes and markets indie games.</p>
+      <address class="site-footer-contact" id="site-footer-contact">
+        <?php echo e(SITE_ADDRESS['streetAddress']); ?><br>
+        <?php echo e(SITE_ADDRESS['addressLocality'] . ', ' . SITE_ADDRESS['addressRegion'] . ' ' . SITE_ADDRESS['postalCode']); ?><br>
+        <a href="tel:<?php echo e(SITE_PHONE); ?>"><?php echo e(site_phone_display()); ?></a>
+      </address>
     </div>
     <nav class="site-footer-links" aria-label="Footer">
       <a href="<?php echo $fb; ?>/Unity-Games.php">Our Games</a>

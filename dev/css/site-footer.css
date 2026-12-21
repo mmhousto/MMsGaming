@@ -35,6 +35,8 @@
 #site-footer .site-footer-brand .site-footer-logo { border-radius: 12px; }
 #site-footer .site-footer-brand .site-footer-logo:hover, #site-footer .site-footer-brand .site-footer-logo:focus { text-decoration: none; transform: scale(1.04); }
 #site-footer .site-footer-brand img { display: block; width: 96px; height: 85px; }
+#site-footer .site-footer-contact { font-style: normal; font-size: 15px; line-height: 1.5; color: #000000; }
+#site-footer .site-footer-contact a { font-weight: bold; }
 #site-footer .site-footer-links { display: flex; flex-direction: column; gap: 6px; }
 #site-footer .site-footer-links a { font-weight: bold; }
 #site-footer .site-footer-social p { font-weight: bold; color: #000000; margin-bottom: 10px; }
