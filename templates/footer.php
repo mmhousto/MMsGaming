@@ -4,7 +4,10 @@
  * Optional before including: $footerClass ("footer2" = slim bar fixed to the
  * bottom of the screen, for full-screen game pages), $privacyUrl (default the
  * site privacy policy), $footerBase (put before every site link; the developer
- * portal at dev.mms-gaming.com sets it to SITE_URL so links reach the main site).
+ * portal at dev.mms-gaming.com sets it to SITE_URL so links reach the main site),
+ * $footerAssets (put before the footer's stylesheet and logo; default $footerBase.
+ * The portal sets it to '' and serves its own copies from dev/css and dev/Icons,
+ * so its pages never wait on the main site to load).
  *
  * terms.html, privacyPolicy.html and contactform.html are plain HTML and carry
  * a copy of this markup; keep them in step (tests/e2e/pages.spec.js checks).
@@ -13,14 +16,15 @@ $footerClass = $footerClass ?? 'footer';
 $privacyUrl = $privacyUrl ?? (($footerBase ?? '') . '/privacyPolicy.html');
 $footerSlim = $footerClass === 'footer2';
 $fb = e($footerBase ?? '');
+$fa = e($footerAssets ?? ($footerBase ?? ''));
 ?>
-<link rel="stylesheet" href="<?php echo $fb; ?>/css/site-footer.css">
+<link rel="stylesheet" href="<?php echo $fa; ?>/css/site-footer.css">
 <?php if ($fb === '') { ?><script src="<?php echo $fb; ?>/js/webmcp.js" defer></script><?php } ?>
 <footer id="site-footer" class="site-footer<?php echo $footerSlim ? ' site-footer-slim' : ''; ?>">
 <?php if (!$footerSlim) { ?>
   <div class="site-footer-inner">
     <div class="site-footer-brand">
-      <a class="site-footer-logo" href="<?php echo $fb; ?>/index.php"><picture><source srcset="<?php echo $fb; ?>/Icons/mms-gaming-co-logo-192.webp" type="image/webp"><img src="<?php echo $fb; ?>/Icons/mms-gaming-co-logo-192.png" alt="MM's Gaming Co. logo" width="96" height="85" loading="lazy"></picture></a>
+      <a class="site-footer-logo" href="<?php echo $fb; ?>/index.php"><picture><source srcset="<?php echo $fa; ?>/Icons/mms-gaming-co-logo-192.webp" type="image/webp"><img src="<?php echo $fa; ?>/Icons/mms-gaming-co-logo-192.png" alt="MM's Gaming Co. logo" width="96" height="85" loading="lazy"></picture></a>
       <p>Independent studio that develops, publishes and markets indie games.</p>
     </div>
     <nav class="site-footer-links" aria-label="Footer">

@@ -499,3 +499,18 @@ test('the order form’s date field follows the chosen service', async ({ page, 
   await page.locator('label', { hasText: 'Unity Development' }).click();
   await expect(page.locator('[data-submit-label]')).toHaveText('Request a quote');
 });
+
+test('portal pages load everything from the portal itself, never waiting on the main site', async ({ request }) => {
+  const fs = require('fs');
+  const root = path.join(__dirname, '..', '..');
+  // dev.mms-gaming.com only serves the dev/ folder, so the footer's stylesheet and logo are copied there.
+  for (const file of ['css/site-footer.css', 'Icons/mms-gaming-co-logo-192.png', 'Icons/mms-gaming-co-logo-192.webp']) {
+    expect(fs.readFileSync(path.join(root, 'dev', file)).equals(fs.readFileSync(path.join(root, file))), `dev/${file} matches ${file}`).toBe(true);
+  }
+  for (const pagePath of ['/dev/', '/dev/login.php', '/dev/register.php']) {
+    const html = await (await request.get(pagePath)).text();
+    const loads = [...html.matchAll(/<(?:link[^>]+rel="stylesheet"[^>]*href|script[^>]+src|img[^>]+src|source[^>]+srcset)="([^"]+)"/g)].map((m) => m[1]);
+    expect(loads.length, pagePath).toBeGreaterThan(0);
+    for (const url of loads) expect(url, `${pagePath} loads ${url}`).not.toMatch(/^(https?:)?\/\//);
+  }
+});
