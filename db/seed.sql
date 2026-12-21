@@ -151,3 +151,12 @@ UPDATE unity_games SET
   tagline = 'A first/third person action-adventure rogue-lite set in the Scandinavian Middle Ages.',
   meta_description = 'Imprecision is a first/third person medieval archery action-adventure rogue-lite. Play as the lone archer Örvar and take down the Black Knights of Bjørn.'
 WHERE slug = 'Imprecision';
+
+-- Row update from db/migrations/032_paddle_balls_links.sql
+UPDATE unity_games SET
+  play_store_url = '',
+  itch_url = 'https://mms-gaming-co.itch.io/paddle-balls',
+  app_store_url = 'https://apps.apple.com/us/app/paddle-balls/id1549834349',
+  tagline = 'Old-school Pong with a twist: gravity. Can you beat the hi-score?',
+  meta_description = 'Play Paddle Balls free in your browser: a Pong-style arcade game with gravity. Keep the balls bouncing, collect coins and power-ups and beat the hi-score. Also on iPhone and iPad.'
+WHERE slug = 'Gravity-Balls';

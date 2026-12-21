@@ -157,7 +157,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 <?php } } ?>
     </div>
     <nav class="gl-jump" aria-label="On this page">
-      <a href="#trailer">Trailer</a><a href="#about">About</a><a href="#screenshots">Screenshots</a><a href="#press-kit">Press Kit</a>
+      <?php if (!empty($g['trailer'])) { ?><a href="#trailer">Trailer</a><?php } ?><a href="#about">About</a><a href="#screenshots">Screenshots</a><a href="#press-kit">Press Kit</a>
     </nav>
   </section>
 
@@ -228,7 +228,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 
   <section class="gl-section" id="screenshots" aria-labelledby="gl-shots-title">
     <h2 id="gl-shots-title">Screenshots</h2>
-    <div class="gl-shots">
+    <div class="gl-shots<?php echo ($g['screenshot_layout'] ?? '') === 'portrait' ? ' gl-shots-portrait' : ''; ?>">
 <?php [$sw, $sh] = $g['screenshot_size']; foreach ($g['screenshots'] as $shot) { ?>
       <figure class="gl-shot">
         <a href="<?php echo e($shot['base']); ?>-1600.jpg" data-gl-full="<?php echo e($shot['base']); ?>-1600"><?php echo gl_picture($shot['base'], $sw, $sh, $g['title'] . ' screenshot: ' . $shot['caption'], 'loading="lazy"'); ?></a>

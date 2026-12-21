@@ -14,7 +14,9 @@ test('HGWK (Unity 2019 player) keeps its address and loads from the table', asyn
 });
 
 test('Paddle Balls (modern Unity player) builds the right file names', async ({ request }) => {
-  const body = await (await request.get('/Gravity-Balls/')).text();
+  const body = await (await request.get('/Gravity-Balls/Play/')).text();
+  expect(body).toContain('<link rel="canonical" href="https://mms-gaming.com/Gravity-Balls/Play/">');
+  expect(body).toContain('<a class="button store-badge" id="game-landing-link" href="/Gravity-Balls/">');
   expect(body).toContain('<canvas id="unity-canvas" width="960" height="600"');
   expect(body).toContain('var buildUrl = "\\/Gravity-Balls\\/Build";');
   expect(body).toContain('"WebGl.data"');
@@ -23,6 +25,38 @@ test('Paddle Balls (modern Unity player) builds the right file names', async ({ 
   expect(body).toContain('"WebGl.loader.js"');
   expect(body).toContain('<a href="/GravBallsPrivacyPolicy.html">Paddle Balls privacy policy</a>');
   expect(body).toContain('<kbd>A</kbd>&nbsp;<kbd>D</kbd>&nbsp;to move paddle');
+  // No longer on Google Play; itch.io and the App Store instead.
+  expect(body).not.toContain('play.google.com');
+  expect(body).toContain('href="https://mms-gaming-co.itch.io/paddle-balls"');
+  expect(body).toContain('href="https://apps.apple.com/us/app/paddle-balls/id1549834349"');
+});
+
+test('Paddle Balls: landing page with Play in browser, App Store, itch.io, portrait screenshots and press kit', async ({ request }) => {
+  const res = await request.get('/Gravity-Balls/');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body).toContain('<h1 id="gl-title">Paddle Balls</h1>');
+  expect(body).toContain('<main class="gl gl-paddle" id="game-landing">');
+  expect(body).toContain('<link rel="canonical" href="https://mms-gaming.com/Gravity-Balls/">');
+  expect(body).toContain('<a class="gl-store gl-store-primary" href="/Gravity-Balls/Play/"><svg');
+  expect(body).toContain('href="https://apps.apple.com/us/app/paddle-balls/id1549834349"');
+  expect(body).toContain('href="https://mms-gaming-co.itch.io/paddle-balls"');
+  // No trailer yet, so no Trailer section or link.
+  expect(body).not.toContain('id="trailer"');
+  expect(body).not.toContain('href="#trailer"');
+  expect(body).toContain('<div class="gl-shots gl-shots-portrait">');
+  expect(body).toContain('<a href="/GravBallsPrivacyPolicy.html">Paddle Balls Privacy Policy</a>');
+  // Every image and download on the page exists.
+  const urls = new Set([...body.matchAll(/(?:src|srcset|href|data-gl-full)="(\/Gravity-Balls\/[^" ]+)/g)].map((m) => m[1]));
+  urls.delete('/Gravity-Balls/Play/');
+  expect(urls.size).toBeGreaterThan(15);
+  for (const url of urls) {
+    const path = url.includes('.') ? url : url + '.jpg';
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  for (const file of ['PaddleBalls-Press-Kit.zip', 'PaddleBalls_Logo_1024.png', 'PaddleBalls_KeyArt_3840x2160.jpg']) {
+    expect(body).toContain(`href="/Gravity-Balls/press/${file}" download`);
+  }
 });
 
 test('a store-only game shows store buttons, no player, and only https links', async ({ request }) => {
@@ -48,12 +82,12 @@ test('unpublished and unknown games are not found', async ({ request }) => {
 });
 
 test('the points timer is only on playable games for logged-in players', async ({ request }) => {
-  let body = await (await request.get('/Gravity-Balls/')).text();
+  let body = await (await request.get('/Gravity-Balls/Play/')).text();
   expect(body).not.toContain('function addPoints()');
 
   const name = await registerUser(request);
   await login(request, name);
-  body = await (await request.get('/Gravity-Balls/')).text();
+  body = await (await request.get('/Gravity-Balls/Play/')).text();
   expect(body).toContain('function addPoints()');
   expect(body).toContain('onmouseenter="startAdding(); playing();"');
   body = await (await request.get('/game.php?slug=TestStoreGame')).text();

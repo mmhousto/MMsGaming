@@ -34,7 +34,9 @@ $playable = in_array($game['play_type'], ['unity', 'unity2019', 'embed'], true);
 $launchUrl = $game['play_type'] === 'launch' ? unity_safe_url($game['launch_url'] ?? '') : '';
 $storeLinks = unity_game_store_links($game);
 $pageTitle = 'Play ' . $game['title'] . " for Free | MM's Gaming Community";
-$canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
+// A game with its own landing page plays at another address (e.g. /Gravity-Balls/Play/).
+$canonical = $gameCanonical ?? 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
+$landingUrl = unity_safe_url($gameLandingUrl ?? '');
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -107,6 +109,9 @@ $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
     <h2><strong><u><?php echo e($game['title']); ?></u></strong></h2>
 <?php if ($game['tagline'] !== '') { ?>
     <h3><?php echo e($game['tagline']); ?></h3>
+<?php } ?>
+<?php if ($landingUrl !== '') { ?>
+    <a class="button store-badge" id="game-landing-link" href="<?php echo e($landingUrl); ?>">About <?php echo e($game['title']); ?>: screenshots and press kit</a><br>
 <?php } ?>
 <?php foreach ($storeLinks as $label => $url) { ?>
 <?php if ($label === 'App Store') { ?>

@@ -160,6 +160,29 @@
 .gl-medieval .gl-feature li::before { background: #6fd36b; box-shadow: 0 0 8px #6fd36b; }
 .gl-medieval .gl-video { box-shadow: 0 0 30px rgba(242, 179, 61, 0.2); }
 
+/* "paddle" theme (Paddle Balls): the game's blue-to-purple sky, neon cyan logo and orange buttons */
+.gl-paddle {
+  --gl-bg: #150c45;
+  --gl-panel: #21156a;
+  --gl-line: #3b2c97;
+  --gl-text: #f1efff;
+  --gl-muted: #c3bbf2;
+  --gl-cyan: #6ff5ff;
+  --gl-pink: #ffbe2e;
+  --gl-yellow: #ffd84a;
+  background: linear-gradient(160deg, #19105a 0%, #150c45 45%, #240c55 100%);
+}
+.gl-paddle h1, .gl-paddle h2, .gl-paddle h3, .gl-paddle .gl-tagline { font-family: Righteous, Arial, Helvetica, sans-serif; letter-spacing: 0.04em; }
+.gl-paddle.gl h1 { text-shadow: 0 0 18px rgba(111, 245, 255, 0.65); }
+.gl-paddle .gl-tagline { text-transform: none; letter-spacing: 0.02em; }
+.gl-paddle .gl-store-primary { background: linear-gradient(180deg, #ffd04a, #ff9f1c); color: #2a1300; border: 0; box-shadow: 0 4px 0 #c46a00, 0 0 18px rgba(255, 176, 40, 0.4); }
+.gl.gl-paddle .gl-store-primary:hover, .gl.gl-paddle .gl-store-primary:focus { color: #2a1300; background: linear-gradient(180deg, #ffdc6e, #ffae36); box-shadow: 0 4px 0 #c46a00, 0 0 26px rgba(255, 176, 40, 0.7); }
+.gl-paddle .gl-icon img { box-shadow: 0 0 24px rgba(111, 245, 255, 0.5); }
+.gl-paddle .gl-feature li::before { background: #3ef06a; box-shadow: 0 0 8px #3ef06a; }
+
+/* Portrait (phone) screenshots: three across, two on phones */
+.gl .gl-shots-portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 /* Each store's own color on hover (after the themes, so it wins) */
 .gl .gl-store-steam:hover, .gl .gl-store-steam:focus { background: rgba(102, 192, 244, 0.2); }
 .gl .gl-store-microsoft:hover, .gl .gl-store-microsoft:focus { background: rgba(0, 164, 239, 0.2); }
@@ -177,6 +200,7 @@
   .gl { width: 100%; border-radius: 0; border-left: 0; border-right: 0; margin-top: 12px; }
   .gl-features, .gl-shots, .gl-press { grid-template-columns: 1fr; }
   .gl-hero h1 { font-size: 1.7rem; }
+  .gl .gl-shots-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 480px) {
   .gl-hero-body { flex-direction: column; align-items: flex-start; padding: 18px 16px 0; }
