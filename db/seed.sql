@@ -171,6 +171,16 @@ UPDATE unity_games SET
   meta_description = 'Magnet Destroyer is a free arcade endless runner. Flip between red and blue polarity, dodge magnetic beams and launch office furniture through walls. On iPhone, iPad, PC and Mac, or play free in your browser.'
 WHERE slug = 'Magnet-Destroyer';
 
+-- Row from db/migrations/035_kaleidoscopic_illusions.sql
+INSERT INTO unity_games (slug, title, tagline, description, thumbnail, play_type,
+  app_store_url, privacy_url, meta_description, published, sort_order)
+VALUES ('Kaleidoscopic-Illusions', 'Kaleidoscopic Illusions', '97 moving optical illusions and kaleidoscopes for iPhone and iPad.',
+  'Can you trust your eyes? Watch flat shapes turn into tunnels, still pictures start to move, and kaleidoscopes bloom across your screen.',
+  '/Kaleidoscopic-Illusions/images/icon-256.png', 'store',
+  'https://apps.apple.com/us/app/kaleidoscopic-illusions/id6476451526', '/OurGames/PrivacyPolicy.html#kaleidoscopic-illusions',
+  'Kaleidoscopic Illusions is a collection of 97 moving optical illusions and kaleidoscopes for iPhone and iPad. Start with 13 free illusions and a free pick every day.',
+  1, 3);
+
 -- Showcase test games: one live, one not live yet, one hidden.
 INSERT INTO showcase_games (slug, title, developer, developer_url, tagline, thumbnail, genre, platforms, live_from, published, sort_order) VALUES
 ('Test-Showcase', 'Test Showcase Game', 'Pixel Pine Games', 'https://pixelpine.example/', 'A cosy test adventure.', '/Ricomet/images/icon-256.png', 'Adventure', 'Windows, Mac', '2026-01-01', 1, 10),
