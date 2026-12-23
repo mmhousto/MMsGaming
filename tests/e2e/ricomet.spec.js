@@ -62,3 +62,15 @@ test('Ricomet comes first in "Play Our Games" and on the Our Games page', async 
     expect(first && first[1], page).toBe('/Ricomet/');
   }
 });
+
+test('the shared games privacy policy covers Ricomet and Kaleidoscopic Illusions', async ({ request }) => {
+  const res = await request.get('/OurGames/PrivacyPolicy.html');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  for (const id of ['ricomet', 'kaleidoscopic-illusions']) expect(body).toContain(`<tr id="${id}">`);
+  // Kaleidoscopic Illusions: ads and purchases, but no sign-in, cloud save or Game Center.
+  const ki = body.match(/<tr id="kaleidoscopic-illusions">([\s\S]*?)<\/tr>/)[1];
+  expect(ki).toContain('Unity LevelPlay');
+  expect(ki).toContain('In-app purchases');
+  expect(ki).toContain('No sign-in, cloud save or Game Center');
+});
