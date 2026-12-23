@@ -152,3 +152,28 @@ test.describe('our games come first', () => {
     expect(menu.indexOf('>Home<')).toBeLessThan(menu.indexOf('>Our Games<'));
   });
 });
+
+test('Kaleidoscopic Illusions shows its header, screenshots, App Store button and share picture', async ({ request }) => {
+  const res = await request.get('/Kaleidoscopic-Illusions/');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body).toContain('<img src="/Kaleidoscopic-Illusions/images/header.jpg" alt="Kaleidoscopic Illusions"');
+  expect((body.match(/<a href="\/Kaleidoscopic-Illusions\/images\/iphone-/g) || []).length).toBe(8);
+  expect(body).toContain('alt="Ruby Rose: flower or gemstone?"');
+  expect(body).toContain('href="https://apps.apple.com/us/app/kaleidoscopic-illusions/id6476451526"');
+  expect(body).toContain('<meta property="og:image" content="https://mms-gaming.com/Kaleidoscopic-Illusions/images/social.jpg">');
+  expect(body).toContain('<meta name="twitter:card" content="summary_large_image">');
+  expect((body.match(/property="og:title"/g) || []).length).toBe(1);
+  expect(body).toContain('WARNING: This app contains moving patterns');
+  expect(body).not.toContain('GAME ON!');
+
+  const list = await (await request.get('/Unity-Games.php')).text();
+  expect(list).toContain('href="/Kaleidoscopic-Illusions/"');
+});
+
+test('games without pictures show no header or screenshot strip', async ({ request }) => {
+  const body = await (await request.get('/game.php?slug=TestStoreGame')).text();
+  expect(body).not.toContain('id="game-header"');
+  expect(body).not.toContain('id="game-screenshots"');
+  expect(body).not.toContain('summary_large_image');
+});

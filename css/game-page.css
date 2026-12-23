@@ -397,3 +397,54 @@ kbd {
     text-align: center;
 }
 .store-badge { display: inline-block; margin: 6px; vertical-align: middle; }
+
+/* Optional wide header picture and screenshot strip (game.php). */
+.game-header {
+  width: 90%;
+  max-width: 1200px;
+  margin: -20px auto 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.game-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.game-shots {
+  width: 90%;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 16px 0 8px;
+  background: #111;
+  border-radius: 18px;
+  color: white;
+}
+.game-shots h2 {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+.game-shots-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 16px 14px;
+  text-align: left;
+}
+.game-shots-strip a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.game-shots-strip img {
+  display: block;
+  height: 520px;
+  width: auto;
+  border-radius: 14px;
+}
+@media (max-width: 600px) {
+  .game-header { width: 96%; border-radius: 12px; }
+  .game-shots { width: 96%; }
+  .game-shots-strip img { height: 400px; }
+}

@@ -35,6 +35,13 @@ $launchUrl = $game['play_type'] === 'launch' ? unity_safe_url($game['launch_url'
 $storeLinks = unity_game_store_links($game);
 $pageTitle = 'Play ' . $game['title'] . " for Free | MM's Gaming Community";
 $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
+// Optional pictures: a wide header, screenshots, and a picture for shared links.
+$headerImage = unity_safe_url($game['header_image'] ?? '');
+$screenshots = unity_game_screenshots($game);
+$socialImage = unity_safe_url($game['social_image'] ?? '');
+if ($socialImage !== '' && $socialImage[0] === '/') {
+    $socialImage = SITE_URL . $socialImage;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -45,7 +52,17 @@ $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
     <title><?php echo e($pageTitle); ?></title>
     <meta name="description" content="<?php echo e($game['meta_description'] ?: $game['tagline']); ?>">
     <link rel="canonical" href="<?php echo e($canonical); ?>">
-    <?php echo seo_game_json_ld($game, $canonical, $storeLinks); ?>
+    <?php echo seo_game_json_ld($game, $canonical, $storeLinks), "\n"; ?>
+<?php if ($socialImage !== '') { ?>
+    <meta property="og:site_name" content="<?php echo e(SITE_NAME); ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?php echo e($pageTitle); ?>">
+    <meta property="og:description" content="<?php echo e($game['meta_description'] ?: $game['tagline']); ?>">
+    <meta property="og:url" content="<?php echo e($canonical); ?>">
+    <meta property="og:image" content="<?php echo e($socialImage); ?>">
+    <meta property="og:image:alt" content="<?php echo e($game['title']); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+<?php } ?>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -53,7 +70,7 @@ $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
     <link rel="stylesheet" type="text/css" href="/footer.css">
     <link rel="stylesheet" href="/basic.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link rel="stylesheet" href="/css/game-page.css">
+    <link rel="stylesheet" href="/css/game-page.css?v=2">
     <style type="text/css">
       /* This player's own look (cursor, font, trail colour). */
       body {
@@ -95,6 +112,11 @@ $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
 <br><br>
 <center>
 <br>
+<?php if ($headerImage !== '') { ?>
+<div class="game-header" id="game-header">
+    <img src="<?php echo e($headerImage); ?>" alt="<?php echo e($game['title']); ?>" width="1920" height="823">
+</div>
+<?php } ?>
 <?php if ($playable || $launchUrl !== '') { ?>
     <p style="color:black; margin: -30px 10px 10px;"><font size="+2">GAME ON!</font></p>
 <?php } ?>
@@ -138,6 +160,17 @@ $canonical = 'https://mms-gaming.com/' . rawurlencode($game['slug']) . '/';
 <?php if ($launchUrl !== '') { ?>
 <div id="game" style="height: auto; padding: 30px;">
     <a class="button" id="play-game" href="<?php echo e($launchUrl); ?>">PLAY GAME</a>
+</div>
+<?php } ?>
+
+<?php if ($screenshots) { ?>
+<div class="game-shots" id="game-screenshots">
+    <h2><strong><?php echo e($game['title']); ?> Screenshots</strong></h2>
+    <div class="game-shots-strip" tabindex="0" aria-label="<?php echo e($game['title']); ?> screenshots, scroll for more">
+<?php foreach ($screenshots as [$shotSrc, $shotAlt]) { ?>
+        <a href="<?php echo e($shotSrc); ?>" target="_blank" rel="noopener"><img src="<?php echo e($shotSrc); ?>" alt="<?php echo e($shotAlt); ?>" loading="lazy"></a>
+<?php } ?>
+    </div>
 </div>
 <?php } ?>
 

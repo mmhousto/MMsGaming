@@ -127,6 +127,9 @@ CREATE TABLE unity_games (
   sort_order int NOT NULL DEFAULT 0,
   launch_url varchar(255) NOT NULL DEFAULT '',
   credits text,
+  header_image varchar(255) NOT NULL DEFAULT '',
+  screenshots text,
+  social_image varchar(255) NOT NULL DEFAULT '',
   UNIQUE KEY slug (slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

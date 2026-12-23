@@ -103,3 +103,20 @@ function unity_game_paragraphs(?string $text): string
     }
     return $html;
 }
+
+/**
+ * Screenshots text ("path | alt text" per line) as [[src, alt], ...].
+ * Only site paths and https:// addresses are kept.
+ */
+function unity_game_screenshots(array $game): array
+{
+    $shots = [];
+    foreach (preg_split('/\r?\n|\\\\n/', (string) ($game['screenshots'] ?? '')) as $line) {
+        [$src, $alt] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+        $src = unity_safe_url($src);
+        if ($src !== '') {
+            $shots[] = [$src, $alt !== '' ? $alt : (string) $game['title']];
+        }
+    }
+    return $shots;
+}
