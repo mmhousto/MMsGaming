@@ -62,3 +62,27 @@ test('Ricomet comes first in "Play Our Games" and on the Our Games page', async 
     expect(first && first[1], page).toBe('/Ricomet/');
   }
 });
+
+test('the shared games privacy policy covers Ricomet and Kaleidoscopic Illusions', async ({ request }) => {
+  const res = await request.get('/OurGames/PrivacyPolicy.html');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  for (const id of ['ricomet', 'kaleidoscopic-illusions']) expect(body).toContain(`<tr id="${id}">`);
+  // Kaleidoscopic Illusions: ads and purchases, but no sign-in, cloud save or Game Center.
+  const ki = body.match(/<tr id="kaleidoscopic-illusions">([\s\S]*?)<\/tr>/)[1];
+  expect(ki).toContain('Unity LevelPlay');
+  expect(ki).toContain('In-app purchases');
+  expect(ki).toContain('No sign-in, cloud save or Game Center');
+  expect(body).toContain('"Yes, personalize my ads" or "No, don\'t personalize"');
+  expect(body).toContain('Settings &gt; Ad privacy choices');
+});
+
+test('the old Kaleidoscopic Illusions policy address goes to the games policy', async ({ request }) => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..', '..');
+  const htaccess = fs.readFileSync(path.join(root, '.htaccess'), 'utf8');
+  expect(htaccess).toContain('RewriteRule ^KaleidoscopicIllusionsPrivacyPolicy\\.html$ /OurGames/PrivacyPolicy.html#kaleidoscopic-illusions [R=301,L,NE]');
+  expect(fs.existsSync(path.join(root, 'KaleidoscopicIllusionsPrivacyPolicy.html'))).toBe(false);
+  expect(await (await request.get('/sitemap.php')).text()).not.toContain('KaleidoscopicIllusionsPrivacyPolicy');
+});

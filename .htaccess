@@ -32,6 +32,9 @@ RewriteRule ^\.well-known/mcp(/server-card)?\.json$ mcp.php?card=1 [L,QSA]
 # policy lives in /OurGames/. (Case-sensitive, so the site's /privacyPolicy.html is untouched.)
 RewriteRule ^PrivacyPolicy\.html$ /OurGames/PrivacyPolicy.html [R=301,L]
 
+# Kaleidoscopic Illusions is covered by the same games policy; its old standalone page was removed.
+RewriteRule ^KaleidoscopicIllusionsPrivacyPolicy\.html$ /OurGames/PrivacyPolicy.html#kaleidoscopic-illusions [R=301,L,NE]
+
 # UNO Online was renamed Duo with Friends: send old links and bookmarks to the new page.
 RewriteRule ^UNO(/.*)?$ /Duo/ [R=301,L]
 
