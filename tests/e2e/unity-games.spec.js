@@ -218,6 +218,47 @@ test('Magnet Destroyer: landing page with Play in browser, gameplay video, store
   }
 });
 
+test('Kaleidoscopic Illusions: app page with App Store button, tablet screenshots and press kit', async ({ request }) => {
+  const res = await request.get('/Kaleidoscopic-Illusions/');
+  expect(res.status()).toBe(200);
+  const ki = await res.text();
+  expect(ki).toContain('<h1 id="gl-title">Kaleidoscopic Illusions</h1>');
+  expect(ki).toContain('<main class="gl gl-kaleido" id="game-landing">');
+  expect(ki).toContain('href="https://apps.apple.com/us/app/kaleidoscopic-illusions/id6476451526"');
+  expect(ki).toContain('97 moving optical illusions');
+  expect(ki).toContain('photosensitive epilepsy');
+  expect(ki).toContain('<h2 id="gl-about-title">About the App</h2>');
+  // No video yet, so no Trailer section or jump link.
+  expect(ki).not.toContain('href="#trailer"');
+  expect(ki).not.toContain('youtube');
+  // Eight tablet (3:4) screenshots.
+  expect(ki.match(/class="gl-shot"/g)).toHaveLength(8);
+  expect(ki).toContain('class="gl-shots gl-shots-portrait"');
+  expect(ki).toContain('width="600" height="800"');
+  // It's an app, so its structured data is a MobileApplication, not a VideoGame.
+  const ld = [...ki.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const app = ld.find((d) => d.name === 'Kaleidoscopic Illusions');
+  expect(app['@type']).toBe('MobileApplication');
+  expect(app.applicationCategory).toBe('EntertainmentApplication');
+  expect(app.operatingSystem).toBe('iOS, iPadOS');
+  expect(app.gamePlatform).toBeUndefined();
+  expect(ki).toContain('href="/OurGames/PrivacyPolicy.html#kaleidoscopic-illusions"');
+  // Every image and download on the page exists.
+  const urls = new Set([...ki.matchAll(/(?:src|srcset|href|data-gl-full)="(\/Kaleidoscopic-Illusions\/[^" ]+)/g)].map((m) => m[1]));
+  expect(urls.size).toBeGreaterThan(20);
+  for (const url of urls) {
+    const path = url.includes('.') ? url : url + '.jpg';
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  for (const file of ['KaleidoscopicIllusions-Press-Kit.zip', 'KaleidoscopicIllusions_Icon_1024.png', 'KaleidoscopicIllusions_KeyArt_3840x2560.jpg']) {
+    expect(ki).toContain(`href="/Kaleidoscopic-Illusions/press/${file}" download`);
+  }
+  // Games still say VideoGame.
+  const mag = await (await request.get('/Magnet-Destroyer/')).text();
+  expect(mag).toContain('"@type":"VideoGame"');
+  expect(mag).toContain('<h2 id="gl-about-title">About the Game</h2>');
+});
+
 test('Retro Space Ball shows its itch.io build in a frame', async ({ request }) => {
   const body = await (await request.get('/RetroSpaceBall/')).text();
   expect(body).toContain('<iframe src="https://v6p9d9t4.ssl.hwcdn.net/html/2032191/WebGL_b1.2.0/index.html"');
@@ -232,11 +273,12 @@ test('Our Games lists every published game from the table, and only those', asyn
   expect(body).toMatch(/<h1 class="showcase-title"><strong>OUR GAMES<\/strong><\/h1>/);
   expect(list).toContain('class="showcase-card"');
   expect(list).not.toContain('See all our games');
-  for (const slug of ['Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer', 'RetroSpaceBall']) {
+  for (const slug of ['Kaleidoscopic-Illusions', 'Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer', 'RetroSpaceBall']) {
     expect(list, slug).toContain(`href="/${slug}/"`);
   }
   expect(list).not.toContain('TestHiddenGame');
-  // Shown in sort order: Imprecision (5) before HGWK (10) before Paddle Balls (20).
+  // Shown in sort order: Kaleidoscopic Illusions (3) before Imprecision (5) before HGWK (10) before Paddle Balls (20).
+  expect(list.indexOf('/Kaleidoscopic-Illusions/')).toBeLessThan(list.indexOf('/Imprecision/'));
   expect(list.indexOf('/Imprecision/')).toBeLessThan(list.indexOf('/HGWK/'));
   expect(list.indexOf('/HGWK/')).toBeLessThan(list.indexOf('/Gravity-Balls/'));
 });

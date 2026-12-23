@@ -203,8 +203,31 @@
 .gl-magnet .gl-feature:nth-child(odd) li::before { background: #ff3b3f; box-shadow: 0 0 8px #ff3b3f; }
 .gl-magnet .gl-video { box-shadow: 0 0 30px rgba(79, 179, 255, 0.25); }
 
+/* "kaleido" theme (Kaleidoscopic Illusions): near-black with the header's neon magenta and cyan */
+.gl-kaleido {
+  --gl-bg: #08050f;
+  --gl-panel: #130b1f;
+  --gl-line: #2d1840;
+  --gl-text: #f6f0ff;
+  --gl-muted: #c4b5d9;
+  --gl-cyan: #3fe2f0;
+  --gl-pink: #ff3fb4;
+  --gl-yellow: #ffd23f;
+  background: radial-gradient(ellipse at 50% 0%, #1e0b2e 0%, #08050f 60%);
+}
+.gl-kaleido h1, .gl-kaleido h2, .gl-kaleido h3, .gl-kaleido .gl-tagline { font-family: Comfortaa, Arial, Helvetica, sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+.gl-kaleido.gl h1 { text-shadow: -2px 0 12px rgba(255, 63, 180, 0.7), 2px 0 12px rgba(63, 226, 240, 0.7); }
+.gl-kaleido .gl-tagline { text-transform: none; }
+.gl-kaleido .gl-store-primary { background: linear-gradient(135deg, #ff3fb4, #7b3fff 55%, #3fe2f0); color: #fff; border: 0; box-shadow: 0 0 18px rgba(255, 63, 180, 0.45); }
+.gl.gl-kaleido .gl-store-primary:hover, .gl.gl-kaleido .gl-store-primary:focus { color: #fff; box-shadow: 0 0 26px rgba(63, 226, 240, 0.75); }
+.gl-kaleido .gl-icon img { box-shadow: -4px 0 18px rgba(255, 63, 180, 0.6), 4px 0 18px rgba(63, 226, 240, 0.6); }
+.gl-kaleido .gl-feature li::before { background: #3fe2f0; box-shadow: 0 0 8px #3fe2f0; }
+.gl-kaleido .gl-feature:nth-child(odd) li::before { background: #ff3fb4; box-shadow: 0 0 8px #ff3fb4; }
+
 /* Portrait (phone) screenshots: three across, two on phones */
 .gl .gl-shots-portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Kaleidoscopic Illusions has 8 tablet screenshots: four across */
+.gl.gl-kaleido .gl-shots-portrait { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Each store's own color on hover (after the themes, so it wins) */
 .gl .gl-store-steam:hover, .gl .gl-store-steam:focus { background: rgba(102, 192, 244, 0.2); }
@@ -223,7 +246,7 @@
   .gl { width: 100%; border-radius: 0; border-left: 0; border-right: 0; margin-top: 12px; }
   .gl-features, .gl-shots, .gl-press { grid-template-columns: 1fr; }
   .gl-hero h1 { font-size: 1.7rem; }
-  .gl .gl-shots-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gl .gl-shots-portrait, .gl.gl-kaleido .gl-shots-portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 480px) {
   .gl-hero-body { flex-direction: column; align-items: flex-start; padding: 18px 16px 0; }

@@ -61,6 +61,14 @@ $jsonLd = [
     'genre' => $g['facts']['Genre'] ?? 'Game',
     'datePublished' => $g['release_date'],
 ];
+// Apps that aren't games ('app_category', e.g. 'EntertainmentApplication') are a MobileApplication.
+if (!empty($g['app_category'])) {
+    $jsonLd['@type'] = 'MobileApplication';
+    $jsonLd['applicationCategory'] = $g['app_category'];
+    $jsonLd['operatingSystem'] = implode(', ', $jsonLd['gamePlatform']);
+    unset($jsonLd['gamePlatform']);
+    $jsonLd['offers'] = ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'];
+}
 if (!empty($g['trailer']['youtube'])) {
     $jsonLd['trailer'] = ['@type' => 'VideoObject', 'name' => $g['trailer']['title'],
         'embedUrl' => 'https://www.youtube.com/embed/' . $g['trailer']['youtube'],
@@ -193,7 +201,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 <?php } ?>
 
   <section class="gl-section" id="about" aria-labelledby="gl-about-title">
-    <h2 id="gl-about-title">About the Game</h2>
+    <h2 id="gl-about-title">About the <?php echo empty($g['app_category']) ? 'Game' : 'App'; ?></h2>
 <?php foreach ($g['about'] as $para) { ?>
     <p class="gl-lead"><?php echo e($para); ?></p>
 <?php } ?>
