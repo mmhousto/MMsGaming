@@ -74,6 +74,7 @@ test('the shared games privacy policy covers Ricomet and Kaleidoscopic Illusions
   expect(ki).toContain('In-app purchases');
   expect(ki).toContain('No sign-in, cloud save or Game Center');
   expect(body).toContain('"Yes, personalize my ads" or "No, don\'t personalize"');
+  expect(body).toContain('Settings &gt; Ad privacy choices');
 });
 
 test('the old Kaleidoscopic Illusions policy address goes to the games policy', async ({ request }) => {
