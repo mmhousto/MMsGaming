@@ -75,6 +75,10 @@ test('the shared games privacy policy covers Ricomet and Kaleidoscopic Illusions
   expect(ki).toContain('No sign-in, cloud save or Game Center');
   expect(body).toContain('"Yes, personalize my ads" or "No, don\'t personalize"');
   expect(body).toContain('Settings &gt; Ad privacy choices');
+  // What Unity's purchase system and Unity Ads receive, for both games.
+  const text = body.replace(/\s+/g, ' ');
+  expect(text).toContain('In Ricomet and Kaleidoscopic Illusions, purchases go through Unity\'s purchase system (Unity In-App Purchasing), which receives your purchase history, a user or device ID, and usage and diagnostic data.');
+  expect(text).toContain('In Ricomet and Kaleidoscopic Illusions, Unity Ads may also use your purchase history and performance data.');
 });
 
 test('the old Kaleidoscopic Illusions policy address goes to the games policy', async ({ request }) => {
