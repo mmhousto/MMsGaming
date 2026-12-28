@@ -87,17 +87,19 @@ test('the games privacy policy covers House Flippin\'', async ({ request }) => {
   const row = body.match(/<tr id="house-flippin">([\s\S]*?)<\/tr>/)[1].replace(/\s+/g, ' ');
   expect(row).toContain('iPhone, iPad, PC (Steam), Xbox');
   expect(row).toContain('No ads, no cloud save');
+  expect(row).toContain('DLC (Steam, Xbox), achievements and leaderboards (Steamworks, Xbox, Game Center)');
   expect(body).toContain('<h3 id="house-flippin-data">House Flippin\'</h3>');
   for (const phrase of [
     'Nothing goes online until you open the Online Frenzy screen.',
     'On Steam it\'s your Steam name; otherwise it\'s a name Unity generates at random.',
     'Players can\'t send each other messages.',
     'purchase history, a user ID, a device ID, product interaction and diagnostic data',
-    'On Steam they\'re bought as DLC through Steam.',
+    'On Steam they\'re bought as DLC through Steam, and on Xbox as DLC through the Microsoft Store.',
+    'On Xbox, achievements and leaderboards go through the Xbox network',
     'House Flippin\' has no ads and uses no advertising identifier.',
     'isn\'t in the App Store Kids category',
   ]) expect(text, phrase).toContain(phrase);
-  for (const href of ['https://unity.com/legal/privacy-policy', 'https://store.steampowered.com/privacy_agreement/', 'https://www.apple.com/legal/privacy/']) {
+  for (const href of ['https://unity.com/legal/privacy-policy', 'https://store.steampowered.com/privacy_agreement/', 'https://privacy.microsoft.com/privacystatement', 'https://www.apple.com/legal/privacy/']) {
     expect(body, href).toContain(`href="${href}"`);
   }
 });
