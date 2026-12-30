@@ -124,7 +124,7 @@ const DEV_SERVICES = [
     DEV_WEBSITE_INTERACTIVE => [
         'name' => 'Interactive Website', 'group' => 'Websites', 'price' => '250.00', 'dates' => 'delivery', 'date_label' => 'Preview ready by',
         'needs' => [],
-        'summary' => 'One page people can play with: a short browser demo of your game (from your web build) or an interactive showcase of your products. Two rounds of changes and hosting included.',
+        'summary' => 'One page people can play with. We make a short interactive demo, about a minute long, of your game or your products. Two rounds of changes and hosting included.',
     ],
     'publishing' => [
         'name' => 'Publishing', 'group' => 'Publishing', 'price' => null, 'dates' => 'target', 'from' => '$20 / platform',
@@ -1296,7 +1296,7 @@ function dev_website_prompt(array $order): string
         'Follow docs/client-websites.md in the MMsGaming repository. In short:',
         '1. Make a new folder and a new GitHub repository for this customer only, named ' . $repo . ' (private to start with). Nothing goes in the MMsGaming repository.',
         '2. Build ONE page: ' . ($interactive
-            ? 'HTML, CSS and JavaScript kept in the repository, with one interactive part: the game demo or product showcase described below. Follow "Interactive websites" in the guide, above all for running a customer\'s game build. '
+            ? 'HTML, CSS and JavaScript kept in the repository, with one short interactive demo (about a minute) of the game or products described below. Making the demo is included in the price. Follow "Interactive websites" in the guide, above all if the customer sent a game build. '
             : 'plain HTML and CSS in index.html. ') . 'No accounts, no online checkout, no forms that collect data. Use only facts from the customer material; list anything missing instead of making it up.',
         '3. Show me the page and wait for my OK before it is made public on GitHub Pages as a preview.',
         '4. After the customer approves it, and once they have a domain, connect the domain.',

@@ -54,6 +54,29 @@ a { color: var(--deep); text-underline-offset: 3px; }
 .page dd { margin: 0; font-variant-numeric: tabular-nums; }
 .sample figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 12px; }
 
+/* The two websites, next to a small working example (radio buttons and CSS, no script) */
+.choose { padding-bottom: clamp(56px, 8vw, 96px); scroll-margin-top: 24px; }
+.offers { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 72px); margin-top: 28px; align-items: start; }
+.offer { border-top: 3px solid var(--ink); padding: 20px 0 36px; display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: baseline; }
+.offer:last-child { padding-bottom: 0; }
+.offer h3 { font-size: 1.4rem; font-weight: 700; }
+.offer-price strong { font-size: 1.7rem; font-weight: 800; }
+.offer p:nth-of-type(n+2) { grid-column: 1 / -1; }
+.offer p:nth-of-type(2) { color: var(--soft); max-width: 34em; }
+.offer .btn { margin-top: 8px; }
+.try { margin: 0; }
+.try fieldset { margin: 0; min-width: 0; border: 0; border-radius: 14px; background: var(--glass); padding: 24px; text-align: center; }
+.try legend { float: left; width: 100%; padding: 0; margin-bottom: 16px; font-weight: 700; font-size: 1.15rem; }
+.try legend + input { clear: both; }
+.try input { position: absolute; opacity: 0; }
+.try label { display: inline-block; padding: 8px 16px; margin: 0 2px 6px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.try input:checked + label { border-color: var(--ink); font-weight: 600; }
+.try input:focus-visible + label { outline: 3px solid var(--deep); outline-offset: 2px; }
+.mug { display: block; width: min(100%, 300px); margin: 22px auto 0; color: #f0a500; transition: color 0.25s; }
+#glaze-2:checked ~ .mug { color: #14808a; }
+#glaze-3:checked ~ .mug { color: #b4452c; }
+.try figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 12px; }
+
 .band { background: var(--glass); padding: clamp(48px, 7vw, 80px) 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); }
 .split ul { padding: 0; margin: 22px 0 0; list-style: none; }
@@ -87,12 +110,12 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px var(--gutter); display
 footer a { color: inherit; margin-right: 14px; }
 
 @media (max-width: 860px) {
-  .hero, .split, .faq { grid-template-columns: minmax(0, 1fr); }
+  .hero, .split, .faq, .offers { grid-template-columns: minmax(0, 1fr); }
   .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .nav-link { display: none; }
   .how ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .hero .btn, .close .btn { display: block; text-align: center; }
+  .hero .btn, .close .btn, .offer .btn { display: block; text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mug { transition: none; } }

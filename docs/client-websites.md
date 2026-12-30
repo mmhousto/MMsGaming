@@ -1,7 +1,7 @@
 # Client websites: how to build, host and hand over
 
 For orders of the **One-Page Website** (dev.mms-gaming.com and
-sites.mms-gaming.com) and the **Interactive Website** (dev.mms-gaming.com). The order email
+sites.mms-gaming.com) and the **Interactive Website** (both sites). The order email
 has a ready-to-paste prompt that points here.
 
 ## Rules
@@ -22,14 +22,19 @@ has a ready-to-paste prompt that points here.
 
 ## Interactive websites
 
-Still one page, with **one** interactive part. Everything above applies.
+Still one page, with **one short interactive demo**: about a minute, one idea.
+Making it is included in the price. Everything above applies. Before building,
+send the customer one or two sentences on what the demo will do and get a yes;
+a full level, multiplayer or several demos is Unity Development (quoted).
 
 - **Product showcase**: a gallery, comparison or viewer in plain JavaScript that
   is kept in the repository. It shows products; it doesn't sell them. Link to
   the customer's own store for buying. It must work with a keyboard and on a
   phone, and show the products even if the script fails.
-- **Game demo**: the customer supplies a web build. Making the demo isn't part
-  of the order.
+- **Game demo we make**: a small browser version of the game's main idea in plain
+  JavaScript, using only art, sound and names the customer sent and may use.
+  It needs touch and keyboard controls. Label it as a demo.
+- **Game demo they already have**: if the customer sent a web build, use it.
   - Prefer embedding it from the customer's own itch.io page.
   - A build is someone else's code. Never run it, or its scripts, outside a
     browser, and don't open it in a browser signed in to anything.

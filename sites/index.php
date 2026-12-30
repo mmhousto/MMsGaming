@@ -1,25 +1,28 @@
 <?php
 /*
  * sites.mms-gaming.com: the landing page for local and small businesses that
- * need a website. Its Order buttons go to the developer portal's sign-up and
- * order form (dev/register.php?service=website), so accounts, orders and
- * payments are the portal's. The price comes from DEV_SERVICES in
+ * need a website: the one-page and the interactive one. Its Order buttons go to the developer portal's sign-up and
+ * order form (dev/register.php?service=...), so accounts, orders and
+ * payments are the portal's. The prices come from DEV_SERVICES in
  * lib/devportal.php. This folder is the subdomain's web root: everything the
  * page loads must be in here.
  */
 require_once __DIR__ . '/../config.php';
 
-$svc = DEV_SERVICES[DEV_WEBSITE];
-$price = '$' . (float) $svc['price'];
-$order = DEV_URL . '/register.php?service=' . DEV_WEBSITE;
-$title = 'One-page websites for local businesses, ' . $price;
-$desc = 'We build a one-page website for your small business: what you do, your hours, photos and how to reach you. ' . $price . ' once, with hosting included.';
+$price = '$' . (float) DEV_SERVICES[DEV_WEBSITE]['price'];
+$priceInteractive = '$' . (float) DEV_SERVICES[DEV_WEBSITE_INTERACTIVE]['price'];
+$orderUrl = function (string $key): string {
+    return DEV_URL . '/register.php?service=' . $key;
+};
+$title = 'One-page websites for local businesses, from ' . $price;
+$desc = 'We build a one-page website for your small business: what you do, your hours, photos and how to reach you. From ' . $price . ' once, with hosting included.';
 
 $faq = [
     'What do I need to get started?' => 'Your business name, what you do, your hours, and the phone number or email you want on the page. A logo and photos help, but you can order without them.',
+    'What can the interactive demo be?' => 'One short thing for people to try, about a minute long. For example: pick the colors of a product, slide between before and after photos of your work, or get a rough price from a few choices. We agree on the idea with you before we build it, and making it is included in the price.',
     'Do I need a domain name?' => 'No. Your page gets a free web address on GitHub (ending in github.io). If you have a domain, or buy one later, we connect it to your page. The domain is yours: you buy it in your own name and pay its yearly fee to the company you buy it from.',
-    'Are there monthly fees?' => 'No. You pay ' . $price . ' once. Hosting is on GitHub Pages, which has no monthly charge.',
-    'Can I have more than one page, or an online store?' => 'Not right now. We only build one-page websites that tell people about your business. They can link to a store, booking page or menu you already have somewhere else.',
+    'Are there monthly fees?' => 'No. You pay once: ' . $price . ' for the one-page website or ' . $priceInteractive . ' for the interactive one. Hosting is on GitHub Pages, which has no monthly charge.',
+    'Can I have more than one page, or an online store?' => 'Not right now. We only build one-page websites that tell people about your business. The interactive one is also a single page, with a short demo on it. Both can link to a store, booking page or menu you already have somewhere else.',
     'What if I want changes?' => 'You see the page before it’s finished and get two rounds of changes, included in the price.',
     'Is anything about my order public?' => 'Your finished page and its files are public, because the page is hosted from a public GitHub repository. Your account, payment and order details are not part of it.',
 ];
@@ -32,11 +35,13 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 $schema = [
     '@context' => 'https://schema.org',
     '@type' => 'Service',
-    'name' => $svc['name'],
+    'name' => 'One-page websites for local businesses',
     'description' => $desc,
     'url' => SITES_URL . '/',
     'provider' => ['@type' => 'Organization', 'name' => 'MM\'s Gaming Community LLC', 'url' => SITE_URL . '/', 'email' => SITE_EMAIL, 'telephone' => SITE_PHONE],
-    'offers' => ['@type' => 'Offer', 'price' => $svc['price'], 'priceCurrency' => DEV_CURRENCY, 'url' => $order],
+    'offers' => array_map(function ($key) use ($orderUrl) {
+        return ['@type' => 'Offer', 'name' => DEV_SERVICES[$key]['name'], 'price' => DEV_SERVICES[$key]['price'], 'priceCurrency' => DEV_CURRENCY, 'url' => $orderUrl($key)];
+    }, [DEV_WEBSITE, DEV_WEBSITE_INTERACTIVE]),
 ];
 ?>
 <!DOCTYPE html>
@@ -61,6 +66,7 @@ $schema = [
   <header class="top">
     <a class="brand" href="./">Websites <span>by MM’s Gaming</span></a>
     <nav aria-label="Main">
+      <a class="nav-link" href="#choose">Prices</a>
       <a class="nav-link" href="#included">What you get</a>
       <a class="nav-link" href="#questions">Questions</a>
       <a href="<?= e(DEV_URL) ?>/login.php">Sign in</a>
@@ -72,8 +78,8 @@ $schema = [
       <div class="hero-text">
         <h1>A website for your business, built for you</h1>
         <p class="lead">One clear page that tells people what you do, when you’re open and how to reach you.</p>
-        <p class="cost"><strong><?= e($price) ?></strong> once. Hosting included, no monthly fee.</p>
-        <p><a class="btn" href="<?= e($order) ?>">Order your website</a></p>
+        <p class="cost">From <strong><?= e($price) ?></strong> once. Hosting included, no monthly fee.</p>
+        <p><a class="btn" href="#choose">Choose your website</a></p>
       </div>
       <figure class="sample">
         <div class="window">
@@ -94,10 +100,47 @@ $schema = [
       </figure>
     </section>
 
+    <section class="wrap choose" id="choose">
+      <h2>Choose your website</h2>
+      <div class="offers">
+        <div>
+          <article class="offer">
+            <h3>One-Page Website</h3>
+            <p class="offer-price"><strong><?= e($price) ?></strong> once</p>
+            <p>What you do, your hours, photos and contact details, on one clear page.</p>
+            <p><a class="btn" href="<?= e($orderUrl(DEV_WEBSITE)) ?>">Order One-Page</a></p>
+          </article>
+          <article class="offer">
+            <h3>Interactive Website</h3>
+            <p class="offer-price"><strong><?= e($priceInteractive) ?></strong> once</p>
+            <p>Everything in the one-page website, plus a short interactive demo we make for you, so people can try what you sell or do.</p>
+            <p><a class="btn" href="<?= e($orderUrl(DEV_WEBSITE_INTERACTIVE)) ?>">Order Interactive</a></p>
+          </article>
+        </div>
+        <figure class="try">
+          <fieldset>
+            <legend>Try one: pick a glaze</legend>
+            <input type="radio" name="glaze" id="glaze-1" checked><label for="glaze-1">Marigold</label>
+            <input type="radio" name="glaze" id="glaze-2"><label for="glaze-2">Lagoon</label>
+            <input type="radio" name="glaze" id="glaze-3"><label for="glaze-3">Brick</label>
+            <svg class="mug" viewBox="0 0 240 190" role="img" aria-label="A coffee mug in the glaze you picked">
+              <ellipse cx="112" cy="176" rx="82" ry="8" fill="#10292b" opacity=".14"/>
+              <path d="M168 62h16c24 0 36 16 36 37s-14 39-38 39h-17" fill="none" stroke="currentColor" stroke-width="16"/>
+              <path d="M44 32h132v108c0 20-14 34-34 34H78c-20 0-34-14-34-34z" fill="currentColor"/>
+              <ellipse cx="110" cy="32" rx="66" ry="13" fill="#fff"/>
+              <ellipse cx="110" cy="34" rx="56" ry="9" fill="#4a2c1d"/>
+              <path d="M44 116h132v24c0 20-14 34-34 34H78c-20 0-34-14-34-34z" fill="#f1dcba"/>
+            </svg>
+          </fieldset>
+          <figcaption>A small example for a made-up pottery shop. Yours is built around what you sell or do.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="band" id="included">
       <div class="wrap split">
         <div>
-          <h2>What you get</h2>
+          <h2>What you get with both</h2>
           <ul class="yes">
             <li><strong>One page, designed for your business.</strong> Your services, hours, location, photos and contact details.</li>
             <li><strong>Works on phones.</strong> Customers can tap to call, email or get directions.</li>
@@ -123,7 +166,7 @@ $schema = [
       <h2>How it works</h2>
       <ol>
         <li><h3>Tell us about your business</h3><p>Create an account and fill in one short form.</p></li>
-        <li><h3>Pay <?= e($price) ?></h3><p>Through PayPal, with a debit or credit card if you like. We never see your card details.</p></li>
+        <li><h3>Pay once</h3><p>Through PayPal, with a debit or credit card if you like. We never see your card details.</p></li>
         <li><h3>Check your preview</h3><p>You pick the date, from <?= (int) DEV_LEAD_DAYS ?> days after you order. Ask for changes until it’s right, up to two rounds.</p></li>
         <li><h3>Go live</h3><p>Once you approve it, your page is up. If you have a domain, we connect it.</p></li>
       </ol>
@@ -141,7 +184,7 @@ $schema = [
     <section class="close">
       <h2>Ready when you are</h2>
       <p>Not sure it’s right for you? Call <a href="tel:<?= e(SITE_PHONE) ?>"><?= e(site_phone_display()) ?></a> or email <a href="mailto:<?= e(SITE_EMAIL) ?>?subject=Website%20question"><?= e(SITE_EMAIL) ?></a>.</p>
-      <p><a class="btn" href="<?= e($order) ?>">Order your website</a></p>
+      <p><a class="btn" href="#choose">Choose your website</a></p>
     </section>
   </main>
 

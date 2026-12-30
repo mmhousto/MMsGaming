@@ -528,12 +528,14 @@ const websiteForm = (overrides = {}) => ({
   go_live_date: chicagoDate(5), agree: '1', ...overrides,
 });
 
-test('the business landing page sells the one-page website through the portal', async ({ request }) => {
+test('the business landing page sells both websites through the portal', async ({ request }) => {
   const res = await request.get('/sites/');
   const html = await res.text();
   expect(res.headers()['content-security-policy']).toContain("default-src 'none'");
-  expect(html).toContain('<strong>$149</strong> once.');
-  expect(html).toContain('href="https://dev.mms-gaming.com/register.php?service=website"');
+  for (const [price, service] of [['$149', 'website'], ['$250', 'interactive-website']]) {
+    expect(html).toContain(`<strong>${price}</strong> once`);
+    expect(html).toContain(`href="https://dev.mms-gaming.com/register.php?service=${service}"`);
+  }
   expect(html).toContain('<link rel="canonical" href="https://sites.mms-gaming.com/">');
   expect(html).not.toContain('noindex');
   // The subdomain only serves the sites/ folder, so everything it loads is in there.
@@ -619,7 +621,7 @@ test('an interactive website is ordered for $250, with its own form and work pro
   const page = await (await request.get('/dev/order-new.php?service=interactive-website')).text();
   expect(page).toContain('$250.00');
   expect(page).toContain('name="service" value="interactive-website"');
-  expect(page).toContain('making the demo itself isn’t included');
+  expect(page).toContain('one short interactive demo, about a minute long, that we make for you');
 
   const form = (o) => websiteForm({ service: 'interactive-website', game_title: 'Starfall Courier', ...o });
   expect(await (await postForm(request, '/dev/order-new.php', { form: form({ details: '' }) })).text()).toContain('Tell us what people should be able to do on the page.');
@@ -631,6 +633,6 @@ test('an interactive website is ordered for $250, with its own form and work pro
   expect(await payFor(request, ref)).toBe('paid');
   const mail = lastEmailTo(ADMIN).html;
   expect(mail).toContain('Interactive Website, preview due');
-  expect(mail).toContain('one interactive part');
+  expect(mail).toContain('Making the demo is included in the price');
   expect(mail).toContain('site-starfall-courier');
 });
