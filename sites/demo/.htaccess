@@ -1,0 +1,7 @@
+# main.js loads shop.js and three.js by plain name, so have browsers ask each
+# time whether they changed (a quick "no" when they didn't).
+<IfModule mod_headers.c>
+<FilesMatch "\.js$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

@@ -58,7 +58,7 @@ $schema = [
   <meta property="og:url" content="<?= e(SITES_URL) ?>/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/sites.css">
+  <link rel="stylesheet" href="<?= e(dev_asset(__DIR__, 'css/sites.css')) ?>">
   <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 </head>
 <body>

@@ -55,21 +55,21 @@ a { color: var(--deep); text-underline-offset: 3px; }
 .sample figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 12px; }
 
 /* The two websites, next to a way into the 3D example (demo/) */
-.choose { padding-bottom: clamp(56px, 8vw, 96px); scroll-margin-top: 24px; }
-.offers { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 72px); margin-top: 28px; align-items: start; }
-.offer { border-top: 3px solid var(--ink); padding: 20px 0 clamp(72px, 8vw, 104px); display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; align-items: baseline; }
+.choose { padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(80px, 11vw, 144px); }
+.offers { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 72px); margin-top: clamp(36px, 4vw, 52px); align-items: start; }
+.offer { border-top: 3px solid var(--ink); padding: 32px 0 clamp(80px, 9vw, 120px); display: grid; grid-template-columns: 1fr auto; gap: 18px 20px; align-items: baseline; }
 .offer:last-child { padding-bottom: 0; }
 .offer h3 { font-size: 1.4rem; font-weight: 700; }
 .offer-price strong { font-size: 1.7rem; font-weight: 800; }
 .offer p:nth-of-type(n+2) { grid-column: 1 / -1; }
 .offer p:nth-of-type(2) { color: var(--soft); max-width: 34em; }
-.offer .btn { margin-top: 8px; }
+.offer .btn { margin-top: 14px; }
 .try { margin: 0; }
 .try a { display: block; position: relative; border-radius: 14px; overflow: hidden; }
 .try img { display: block; width: 100%; height: auto; }
 .try .btn { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); white-space: nowrap; }
 .try a:hover .btn { background: #ffcb55; }
-.try figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 12px; }
+.try figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 20px; }
 
 .band { background: var(--glass); padding: clamp(48px, 7vw, 80px) 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); }
@@ -104,6 +104,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px var(--gutter); display
 footer a { color: inherit; margin-right: 14px; }
 
 @media (max-width: 860px) {
+  .offers { row-gap: 64px; }
   .hero, .split, .faq, .offers { grid-template-columns: minmax(0, 1fr); }
   .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

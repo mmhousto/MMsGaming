@@ -214,6 +214,16 @@ function dev_service(string $key): ?array
     return DEV_SERVICES[$key] ?? null;
 }
 
+/**
+ * A style or script's address with its last change in it, like css/a.css?v=123.
+ * Browsers keep these files for a week, so without it people who have been here
+ * before would see a new page with the old styles.
+ */
+function dev_asset(string $folder, string $file): string
+{
+    return $file . '?v=' . (@filemtime($folder . '/' . $file) ?: 1);
+}
+
 /** Is this service one of the websites (rather than work on a game)? */
 function dev_is_website(string $serviceKey): bool
 {

@@ -26,8 +26,8 @@ header('X-Robots-Tag: noindex');
   <meta name="description" content="Walk around a made-up pottery shop in 3D: an example of the Interactive Website.">
   <meta name="theme-color" content="#0c4a4e">
   <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="demo.css">
-  <script type="module" src="main.js"></script>
+  <link rel="stylesheet" href="<?= e(dev_asset(__DIR__, 'demo.css')) ?>">
+  <script type="module" src="<?= e(dev_asset(__DIR__, 'main.js')) ?>"></script>
 </head>
 <body>
   <canvas id="world" aria-hidden="true"></canvas>

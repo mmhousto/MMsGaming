@@ -71,7 +71,7 @@ function dev_page_start(string $title, array $opts = []): void
   <meta property="og:title" content="<?= e($title) ?> · MM’s Gaming Developer Portal">
   <meta property="og:image" content="<?= e(SITE_URL . SITE_DEFAULT_IMAGE) ?>">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="<?= e(dev_asset(__DIR__ . '/../dev', 'css/portal.css')) ?>">
 </head>
 <body>
   <a class="dp-skip" href="#main">Skip to content</a>
@@ -119,7 +119,7 @@ function dev_page_end(array $scripts = []): void
     include __DIR__ . '/footer.php';
     ?>
   <?php foreach ($scripts as $src): ?>
-  <script src="<?= e($src) ?>" defer></script>
+  <script src="<?= e(dev_asset(__DIR__ . '/../dev', $src)) ?>" defer></script>
   <?php endforeach; ?>
 </body>
 </html>

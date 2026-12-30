@@ -672,3 +672,10 @@ test('the 3D example can be walked through, and its stops work', async ({ page }
   expect(problems).toEqual([]);
   expect(outside).toEqual([]);
 });
+
+test('styles and scripts change address when they change, so browsers never mix old and new', async ({ request }) => {
+  for (const [page, files] of [['/sites/', ['css/sites.css']], ['/sites/demo/', ['demo.css', 'main.js']], ['/dev/', ['css/portal.css']], ['/dev/login.php', ['css/portal.css']]]) {
+    const html = await (await request.get(page)).text();
+    for (const file of files) expect(html, page).toMatch(new RegExp(`"${file.replace('.', '\\.')}\\?v=\\d{9,}"`));
+  }
+});
