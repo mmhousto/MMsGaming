@@ -59,6 +59,7 @@ dev_page_start($order ? 'Admin · ' . $order['ref'] : 'Admin', ['account' => $ac
 if ($order):
     $owner = dev_account($link, (int) $order['account_id']) ?: ['name' => '?', 'studio' => '', 'email' => ''];
     $svc = dev_service($order['service']);
+    $words = dev_order_words($order['service']);
     $trailers = array_filter(explode("\n", (string) $order['trailer_urls']));
 ?>
 <div class="dp-head">
@@ -80,12 +81,12 @@ if ($order):
     <div class="dp-card">
       <h2>Details</h2>
       <dl class="dp-dl">
-        <dt>Developer</dt><dd><?= e($owner['name']) ?><?= $owner['studio'] !== '' ? ' (' . e($owner['studio']) . ')' : '' ?> · <a href="mailto:<?= e($owner['email']) ?>?subject=<?= rawurlencode('Your order ' . $order['ref']) ?>"><?= e($owner['email']) ?></a></dd>
-        <dt>Game</dt><dd><?= e($order['game_title']) ?><?php if ($order['game_url'] !== ''): ?> · <a href="<?= e($order['game_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['game_url']) ?></a><?php endif; ?></dd>
+        <dt><?= e($words['customer']) ?></dt><dd><?= e($owner['name']) ?><?= $owner['studio'] !== '' ? ' (' . e($owner['studio']) . ')' : '' ?> · <a href="mailto:<?= e($owner['email']) ?>?subject=<?= rawurlencode('Your order ' . $order['ref']) ?>"><?= e($owner['email']) ?></a></dd>
+        <dt><?= e($words['subject']) ?></dt><dd><?= e($order['game_title']) ?><?php if ($order['game_url'] !== ''): ?> · <a href="<?= e($order['game_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['game_url']) ?></a><?php endif; ?></dd>
         <dt>Price</dt><dd><?= $order['amount'] !== null ? e(dev_money($order['amount'])) : 'Not quoted yet' ?><?= $order['paid_at'] !== null ? ' · paid ' . e(dev_money($order['paid_amount'])) . ' on ' . e(date('M j, Y g:i a', strtotime($order['paid_at']))) . ' (PayPal ' . e($order['txn_id']) . ', ' . e($order['payer_email']) . ')' : '' ?></dd>
-        <dt>Go live</dt><dd><?= e(dev_order_dates($order)) ?></dd>
-        <?php if ($order['press_kit_url'] !== ''): ?><dt>Press kit</dt><dd><a href="<?= e($order['press_kit_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['press_kit_url']) ?></a></dd><?php endif; ?>
-        <?php if ($order['press_kit_token']): ?><dt>Press kit file</dt><dd><a href="download.php?f=<?= e($order['press_kit_token']) ?>"><?= e($order['press_kit_name']) ?></a></dd><?php endif; ?>
+        <dt><?= e($words['date']) ?></dt><dd><?= e(dev_order_dates($order)) ?></dd>
+        <?php if ($order['press_kit_url'] !== ''): ?><dt><?= e($words['kit']) ?></dt><dd><a href="<?= e($order['press_kit_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['press_kit_url']) ?></a></dd><?php endif; ?>
+        <?php if ($order['press_kit_token']): ?><dt><?= e($words['kit']) ?> file</dt><dd><a href="download.php?f=<?= e($order['press_kit_token']) ?>"><?= e($order['press_kit_name']) ?></a></dd><?php endif; ?>
         <?php foreach ($trailers as $i => $t): ?><dt><?= $i === 0 ? 'Trailers' : '' ?></dt><dd><a href="<?= e($t) ?>" target="_blank" rel="noopener noreferrer"><?= e($t) ?></a></dd><?php endforeach; ?>
         <?php if ($order['details'] !== ''): ?><dt>Notes</dt><dd style="white-space:pre-wrap"><?= e($order['details']) ?></dd><?php endif; ?>
       </dl>
@@ -154,15 +155,15 @@ if ($order):
   <div class="dp-card dp-empty"><p class="dp-muted" style="margin:0">Nothing here.</p></div>
 <?php else: ?>
   <table class="dp-table">
-    <thead><tr><th>Order</th><th>Go live</th><th>Service</th><th>Game</th><th>Developer</th><th>Price</th><th>Status</th></tr></thead>
+    <thead><tr><th>Order</th><th>Go live</th><th>Service</th><th>For</th><th>Customer</th><th>Price</th><th>Status</th></tr></thead>
     <tbody>
     <?php foreach ($rows as $o): $svc = dev_service($o['service']); ?>
       <tr>
         <td data-label="Order"><a href="admin.php?order=<?= e($o['ref']) ?>"><strong><?= e($o['ref']) ?></strong></a></td>
         <td data-label="Go live"><?= e(dev_order_dates($o)) ?></td>
         <td data-label="Service"><?= e($svc ? $svc['name'] : $o['service']) ?></td>
-        <td data-label="Game"><?= e($o['game_title']) ?></td>
-        <td data-label="Developer"><?= e($o['dev_name']) ?><?= $o['dev_studio'] !== '' ? ' (' . e($o['dev_studio']) . ')' : '' ?></td>
+        <td data-label="For"><?= e($o['game_title']) ?></td>
+        <td data-label="Customer"><?= e($o['dev_name']) ?><?= $o['dev_studio'] !== '' ? ' (' . e($o['dev_studio']) . ')' : '' ?></td>
         <td data-label="Price"><?= $o['amount'] !== null ? e(dev_money($o['amount'])) : '—' ?></td>
         <td data-label="Status"><?= dev_badge($o['status']) ?></td>
       </tr>

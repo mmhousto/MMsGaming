@@ -1,0 +1,98 @@
+/* sites.mms-gaming.com (sites/index.php) */
+@font-face { font-family: Rubik; src: url(../fonts/rubik-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --ink: #10292b;
+  --soft: #48605f;
+  --glass: #e4f0ee;
+  --line: #bfd4d1;
+  --deep: #0c4a4e;
+  --sign: #ffbf2e;
+  --gutter: clamp(20px, 5vw, 48px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.6 Rubik, system-ui, sans-serif; color: var(--ink); background: #fff; }
+h1, h2, h3 { line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--deep); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; padding: 8px 14px; background: #fff; z-index: 2; }
+.skip:focus { left: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+
+.top { max-width: 1120px; margin: 0 auto; padding: 18px var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.brand span { font-weight: 400; color: var(--soft); }
+.top nav { display: flex; gap: 24px; }
+.top nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { text-decoration: underline; }
+
+.btn { display: inline-block; padding: 15px 28px; border-radius: 10px; background: var(--sign); color: var(--ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 3px 0 #c98a00; }
+.btn:hover { background: #ffcb55; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #c98a00; }
+
+.hero { max-width: 1120px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(48px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--soft); margin: 20px 0 22px; max-width: 30em; }
+.cost { margin: 0 0 26px; font-size: 1.1rem; }
+.cost strong { font-size: 2rem; font-weight: 800; }
+
+/* The sample page: a shop window */
+.sample { margin: 0; }
+.window { border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--deep); }
+.bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #fff; border-bottom: 2px solid var(--ink); }
+.bar i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+.bar b { font-weight: 400; font-size: 0.85rem; color: var(--soft); margin-left: 8px; }
+.page { padding: 28px 26px 26px; color: #fff; }
+.page-name { font-weight: 600; color: var(--sign); }
+.page-head { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; line-height: 1.1; margin: 8px 0 18px; }
+.page-call { display: inline-block; background: #fff; color: var(--deep); font-weight: 700; padding: 8px 18px; border-radius: 8px; }
+.page dl { margin: 24px 0 0; }
+.page dl div { display: flex; justify-content: space-between; border-top: 1px solid #ffffff40; padding: 8px 0; }
+.page dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sample figcaption { font-size: 0.9rem; color: var(--soft); margin-top: 12px; }
+
+.band { background: var(--glass); padding: clamp(48px, 7vw, 80px) 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); }
+.split ul { padding: 0; margin: 22px 0 0; list-style: none; }
+.yes li { padding: 14px 0 14px 34px; border-top: 1px solid var(--line); position: relative; }
+.yes li::before { content: ""; position: absolute; left: 4px; top: 20px; width: 14px; height: 7px; border: solid var(--deep); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.yes strong { font-weight: 600; }
+.not h2 { font-size: 1.25rem; padding-top: 0.5rem; }
+.not li { padding: 9px 0; border-top: 1px solid var(--line); color: var(--soft); }
+.not p { margin-top: 16px; }
+
+.how { padding-top: clamp(48px, 7vw, 80px); padding-bottom: clamp(48px, 7vw, 80px); }
+.how ol { list-style: none; counter-reset: s; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.how li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 14px; }
+.how li::before { content: counter(s); font-weight: 800; font-size: 1.5rem; color: var(--deep); }
+.how p { color: var(--soft); margin-top: 6px; }
+
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px clamp(32px, 6vw, 72px); padding-bottom: clamp(56px, 8vw, 96px); scroll-margin-top: 24px; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 600; }
+details p { padding: 0 0 20px; color: var(--soft); max-width: 62ch; }
+
+.close { background: var(--deep); color: #fff; text-align: center; padding: clamp(48px, 7vw, 80px) var(--gutter); }
+.close p { margin-top: 16px; overflow-wrap: anywhere; }
+.close p:last-child { margin-top: 28px; }
+.close a:not(.btn) { color: #fff; }
+.close a[href^="tel:"] { white-space: nowrap; }
+.close :focus-visible { outline-color: #fff; }
+
+footer { max-width: 1120px; margin: 0 auto; padding: 24px var(--gutter); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; font-size: 0.92rem; color: var(--soft); }
+footer a { color: inherit; margin-right: 14px; }
+
+@media (max-width: 860px) {
+  .hero, .split, .faq { grid-template-columns: minmax(0, 1fr); }
+  .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .nav-link { display: none; }
+  .how ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero .btn, .close .btn { display: block; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -180,7 +180,7 @@ if ($body === null) {
     exit;
 }
 
-// A batch is a JSON array (keys 0, 1, 2, ...). The live server runs PHP 7.4: no array_is_list().
+// A batch is a JSON array (keys 0, 1, 2, ...).
 if (is_array($body) && $body !== [] && array_keys($body) === range(0, count($body) - 1)) {
     $replies = array_values(array_filter(array_map(fn ($m) => mcp_handle($link, $m), $body)));
     if ($replies === []) {

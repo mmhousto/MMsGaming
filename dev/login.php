@@ -33,7 +33,7 @@ dev_page_start('Sign in', ['nav' => 'login']);
 <div class="dp-narrow">
   <div class="dp-card">
     <h1>Sign in</h1>
-    <p class="dp-muted">to your MM’s Gaming developer account.</p>
+    <p class="dp-muted">to your MM’s Gaming account.</p>
     <?php if ($error !== ''): ?><div class="dp-banner dp-bad" role="alert"><?= e($error) ?></div><?php endif; ?>
     <form class="dp-form" method="post" action="login.php">
       <input type="hidden" name="next" value="<?= e($next) ?>">

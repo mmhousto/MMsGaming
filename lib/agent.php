@@ -7,7 +7,7 @@
  * Studio prices also feed the home page (templates/studio-services.php);
  * tests/e2e/agents.spec.js checks that the two agree.
  *
- * The live server runs PHP 7.4: no PHP 8-only functions or syntax here.
+ * The live server runs PHP 8.3.
  */
 
 const SITE_EMAIL = 'morgan.houston@mms-gaming.com';

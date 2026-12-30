@@ -18,6 +18,10 @@ RewriteRule (^|/)(package(-lock)?\.json|\.git[^/]*|\.user\.ini)$ - [R=404,L]
 RewriteCond %{HTTP_HOST} ^(www\.)?mms-gaming\.com$ [NC]
 RewriteRule ^dev(/(.*))?$ https://dev.mms-gaming.com/$2 [R=301,L,QSA]
 
+# The same for the business websites page: /sites/ is sites.mms-gaming.com.
+RewriteCond %{HTTP_HOST} ^(www\.)?mms-gaming\.com$ [NC]
+RewriteRule ^sites(/(.*))?$ https://sites.mms-gaming.com/$2 [R=301,L,QSA]
+
 # The sitemap is built from the site itself (sitemap.php).
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 

@@ -22,6 +22,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['cancel']) && 
 }
 
 $svc = dev_service($order['service']);
+$words = dev_order_words($order['service']);
+$website = $order['service'] === DEV_WEBSITE;
 $events = dev_order_events($link, (int) $order['id']);
 $trailers = array_filter(explode("\n", (string) $order['trailer_urls']));
 $status = $order['status'];
@@ -29,8 +31,8 @@ $status = $order['status'];
 // The steps every paid order goes through, for the progress list.
 $steps = [
     'paid' => ['Paid', 'Payment confirmed by PayPal'],
-    'in_progress' => ['In progress', 'We’re preparing your posts'],
-    'scheduled' => ['Scheduled', 'Ready to go on your date'],
+    'in_progress' => ['In progress', $website ? 'We’re building your page' : 'We’re preparing your posts'],
+    'scheduled' => ['Scheduled', $website ? 'Approved and about to launch' : 'Ready to go on your date'],
     'live' => ['Live', 'Out in the world'],
     'completed' => ['Completed', 'All done'],
 ];
@@ -59,10 +61,10 @@ dev_page_start('Order ' . $order['ref'], ['account' => $acct, 'nav' => 'orders']
       <dl class="dp-dl">
         <dt>Service</dt><dd><?= e($svc ? $svc['name'] : $order['service']) ?></dd>
         <dt>Price</dt><dd><?= $order['amount'] !== null ? e(dev_money($order['amount'])) : 'We’ll send you a quote' ?></dd>
-        <dt>Go live</dt><dd><?= e(dev_order_dates($order)) ?></dd>
-        <dt>Game</dt><dd><?= e($order['game_title']) ?><?php if ($order['game_url'] !== ''): ?> · <a href="<?= e($order['game_url']) ?>" target="_blank" rel="noopener noreferrer">store page</a><?php endif; ?></dd>
-        <?php if ($order['press_kit_url'] !== ''): ?><dt>Press kit</dt><dd><a href="<?= e($order['press_kit_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['press_kit_url']) ?></a></dd><?php endif; ?>
-        <?php if ($order['press_kit_name'] !== ''): ?><dt>Press kit file</dt><dd><?= e($order['press_kit_name']) ?></dd><?php endif; ?>
+        <dt><?= e($words['date']) ?></dt><dd><?= e(dev_order_dates($order)) ?></dd>
+        <dt><?= e($words['subject']) ?></dt><dd><?= e($order['game_title']) ?><?php if ($order['game_url'] !== ''): ?> · <a href="<?= e($order['game_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e(lcfirst($words['link'])) ?></a><?php endif; ?></dd>
+        <?php if ($order['press_kit_url'] !== ''): ?><dt><?= e($words['kit']) ?></dt><dd><a href="<?= e($order['press_kit_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e($order['press_kit_url']) ?></a></dd><?php endif; ?>
+        <?php if ($order['press_kit_name'] !== ''): ?><dt><?= e($words['kit']) ?> file</dt><dd><?= e($order['press_kit_name']) ?></dd><?php endif; ?>
         <?php foreach ($trailers as $i => $t): ?><dt><?= $i === 0 ? 'Trailers' : '' ?></dt><dd><a href="<?= e($t) ?>" target="_blank" rel="noopener noreferrer"><?= e($t) ?></a></dd><?php endforeach; ?>
         <?php if ($order['details'] !== ''): ?><dt>Notes</dt><dd style="white-space:pre-wrap"><?= e($order['details']) ?></dd><?php endif; ?>
       </dl>
