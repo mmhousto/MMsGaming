@@ -94,8 +94,8 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
       <input type="text" id="domain" name="domain" maxlength="253" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="example.com" value="<?= e($in['domain']) ?>"<?= dev_field_aria($errors, 'domain') ?>>
       <?= dev_field_error($errors, 'domain') ?>
 
-      <label for="go_live_date"><?= e(dev_date_label_for($svc)) ?> <span class="dp-hint">The day you’d like to see the first version. The earliest is <?= e(dev_date_label(dev_earliest_date())) ?>.</span></label>
-      <input type="date" id="go_live_date" name="go_live_date" min="<?= e(dev_earliest_date()) ?>" max="<?= e(dev_latest_date()) ?>" value="<?= e((string) $in['go_live_date']) ?>"<?= dev_field_aria($errors, 'go_live_date') ?>>
+      <label for="go_live_date"><?= e(dev_date_label_for($svc)) ?> <span class="dp-hint">The day you’d like to see the first version. The earliest is <?= e(dev_date_label(dev_earliest_date($serviceKey))) ?>.</span></label>
+      <input type="date" id="go_live_date" name="go_live_date" min="<?= e(dev_earliest_date($serviceKey)) ?>" max="<?= e(dev_latest_date()) ?>" value="<?= e((string) $in['go_live_date']) ?>"<?= dev_field_aria($errors, 'go_live_date') ?>>
       <?= dev_field_error($errors, 'go_live_date') ?>
 
       <label class="dp-check"><input type="checkbox" name="agree" value="1"<?= dev_field_aria($errors, 'agree') ?>>

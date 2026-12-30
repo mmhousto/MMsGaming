@@ -623,8 +623,12 @@ test('an interactive website is ordered for $250, with its own form and work pro
   expect(page).toContain('name="service" value="interactive-website"');
   expect(page).toContain('one short interactive demo, about a minute long, that we make for you');
 
-  const form = (o) => websiteForm({ service: 'interactive-website', game_title: 'Starfall Courier', ...o });
+  const form = (o) => websiteForm({ service: 'interactive-website', game_title: 'Starfall Courier', go_live_date: chicagoDate(7), ...o });
   expect(await (await postForm(request, '/dev/order-new.php', { form: form({ details: '' }) })).text()).toContain('Tell us what people should be able to do on the page.');
+  // The demo takes longer to make: 7 days, while the one-page website stays at 3.
+  expect(page).toContain(`min="${chicagoDate(7)}"`);
+  expect(await (await postForm(request, '/dev/order-new.php', { form: form({ go_live_date: chicagoDate(6) }) })).text()).toContain('we need 7 days to make this one');
+  expect(await (await request.get('/dev/order-new.php?service=website')).text()).toContain(`min="${chicagoDate(3)}"`);
   const placed = await postForm(request, '/dev/order-new.php', { form: form({ details: 'Play level one.' }), maxRedirects: 0 });
   expect(placed.status()).toBe(302);
   const ref = placed.headers()['location'].match(/ref=(MMSG-[A-Z0-9]{6})/)[1];

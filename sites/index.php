@@ -167,7 +167,7 @@ $schema = [
       <ol>
         <li><h3>Tell us about your business</h3><p>Create an account and fill in one short form.</p></li>
         <li><h3>Pay once</h3><p>Through PayPal, with a debit or credit card if you like. We never see your card details.</p></li>
-        <li><h3>Check your preview</h3><p>You pick the date, from <?= (int) DEV_LEAD_DAYS ?> days after you order. Ask for changes until it’s right, up to two rounds.</p></li>
+        <li><h3>Check your preview</h3><p>You pick the date, from <?= dev_lead_days(DEV_WEBSITE) ?> days after you order (<?= dev_lead_days(DEV_WEBSITE_INTERACTIVE) ?> for an interactive website). Ask for changes until it’s right, up to two rounds.</p></li>
         <li><h3>Go live</h3><p>Once you approve it, your page is up. If you have a domain, we connect it.</p></li>
       </ol>
     </section>

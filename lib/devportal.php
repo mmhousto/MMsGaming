@@ -7,7 +7,7 @@
  * How an order works:
  *   1. A developer with a verified email fills in an order (dev/order-new.php):
  *      game, press kit, trailers and go-live date(s). Go-live dates are at least
- *      DEV_LEAD_DAYS days away: every order takes 24-72 hours, nothing posts instantly.
+ *      DEV_LEAD_DAYS days away (a service can set its own 'lead_days'): every order takes 24-72 hours, nothing posts instantly.
  *   2. They pay with PayPal (dev/order.php). The checkout carries a signed order
  *      code ("custom"), like the Store's Donate button (lib/donations.php).
  *   3. PayPal posts a payment notice to dev/paypal-ipn.php. Once PayPal confirms
@@ -123,6 +123,7 @@ const DEV_SERVICES = [
     ],
     DEV_WEBSITE_INTERACTIVE => [
         'name' => 'Interactive Website', 'group' => 'Websites', 'price' => '250.00', 'dates' => 'delivery', 'date_label' => 'Preview ready by',
+        'lead_days' => 7, // time to agree on the demo and make it
         'needs' => [],
         'summary' => 'One page people can play with. We make a short interactive demo, about a minute long, of your game or your products. Two rounds of changes and hosting included.',
     ],
@@ -170,10 +171,16 @@ function dev_today(): string
     return dev_now()->format('Y-m-d');
 }
 
-/** The earliest go-live date a new order can choose. */
-function dev_earliest_date(): string
+/** How many days ahead a service has to be ordered. */
+function dev_lead_days(string $serviceKey = ''): int
 {
-    return dev_now()->modify('+' . DEV_LEAD_DAYS . ' days')->format('Y-m-d');
+    return DEV_SERVICES[$serviceKey]['lead_days'] ?? DEV_LEAD_DAYS;
+}
+
+/** The earliest go-live date a new order can choose. */
+function dev_earliest_date(string $serviceKey = ''): string
+{
+    return dev_now()->modify('+' . dev_lead_days($serviceKey) . ' days')->format('Y-m-d');
 }
 
 function dev_latest_date(): string
@@ -839,8 +846,9 @@ function dev_validate_order(string $serviceKey, array $in, ?array $file): array
     } elseif ($date !== '') {
         if (!dev_valid_date($date)) {
             $errors['go_live_date'] = 'Choose a date from the calendar.';
-        } elseif ($date < dev_earliest_date()) {
-            $errors['go_live_date'] = 'The earliest date is ' . dev_date_label(dev_earliest_date()) . ': every order takes 24–72 hours to prepare.';
+        } elseif ($date < dev_earliest_date($serviceKey)) {
+            $errors['go_live_date'] = 'The earliest date is ' . dev_date_label(dev_earliest_date($serviceKey))
+                . (isset($svc['lead_days']) ? ': we need ' . $svc['lead_days'] . ' days to make this one.' : ': every order takes 24–72 hours to prepare.');
         } elseif ($date > dev_latest_date()) {
             $errors['go_live_date'] = 'Choose a date within the next year.';
         } else {
