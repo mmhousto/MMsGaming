@@ -137,3 +137,9 @@ test('a reset request emails the link from the site', async ({ request }) => {
   expect(mail.subject).toBe("Reset your password for MM's Gaming Community");
   expect(mail.html).toMatch(/https:\/\/mms-gaming\.com\/create-new-password\.php\?selector=[0-9a-f]{16}&validator=[0-9a-f]{64}/);
 });
+
+test('every reset code can be hashed (PHP 8 refuses zero bytes)', () => {
+  const out = execFileSync('php', ['-r', `require '${path.join(__dirname, '../../lib/accounts.php')}';
+    for ($i = 0; $i < 2000; $i++) { $t = random_reset_token(); if (strlen($t) !== 32 || strpos($t, "\\0") !== false) { exit('bad'); } } echo 'ok';`], { encoding: 'utf8' });
+  expect(out).toBe('ok');
+});

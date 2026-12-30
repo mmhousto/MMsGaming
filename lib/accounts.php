@@ -103,3 +103,16 @@ function login_blocked(mysqli $link, string $username): bool
     return rate_count($link, 'login', $username, null, LOGIN_WINDOW) >= LOGIN_MAX_PER_ACCOUNT
         || rate_count($link, 'login', null, client_ip(), LOGIN_WINDOW) >= LOGIN_MAX_PER_IP;
 }
+
+/**
+ * 32 random bytes for a password reset link, never including a zero byte:
+ * password_hash() refuses those since PHP 8 (and ignored everything after them
+ * before that).
+ */
+function random_reset_token(): string
+{
+    do {
+        $token = random_bytes(32);
+    } while (strpos($token, "\0") !== false);
+    return $token;
+}

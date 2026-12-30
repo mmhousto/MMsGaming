@@ -2,14 +2,14 @@
 
 if(isset($_POST["forgot-password"])){
 	
+	require_once 'config.php';
+
 	$selector = bin2hex(random_bytes(8));
-	$token = random_bytes(32);
+	$token = random_reset_token();
 	
 	$url = "https://mms-gaming.com/create-new-password.php?selector=$selector&validator=".bin2hex($token);
 	
 	$expires = date("U") + 1800;
-	
-	require_once 'config.php';
 		
 	$userEmail = trim((string) ($_POST["user-email"] ?? ''));
 
