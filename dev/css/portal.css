@@ -98,8 +98,6 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
 .dp-section-sub { text-align: center; color: var(--muted); margin: 0 0 20px; }
 .dp-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .dp-services-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-left: auto; margin-right: auto; }
-/* One card on its own (websites) */
-.dp-services-1 { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-left: auto; margin-right: auto; }
 .dp-service { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 22px 20px; display: flex; flex-direction: column; position: relative; }
 .dp-service.is-popular { border-color: var(--magenta); }
 .dp-service .dp-flag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--magenta); color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
@@ -108,8 +106,6 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
 .dp-price { font-size: 2rem; font-weight: 800; margin: 2px 0 8px; }
 .dp-price small { font-size: 1rem; font-weight: 600; color: var(--muted); }
 .dp-service p { color: var(--muted); margin: 0 0 16px; flex: 1; }
-/* .dp-service prefix: beats ".dp-service p" */
-.dp-service .dp-service-more { flex: none; margin: 12px 0 0; text-align: center; }
 .dp-quote { font-size: 1.15rem; font-weight: 800; margin: 2px 0 8px; }
 .dp-more-title { text-align: center; font-size: 1.3rem; margin: 28px 0 14px; }
 .dp-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }

@@ -23,8 +23,8 @@ dev_page_start('My orders', ['account' => $acct, 'nav' => 'orders']);
 <?php if (!$orders): ?>
   <div class="dp-card dp-empty">
     <h2>No orders yet</h2>
-    <p class="dp-muted">Pick a service to get your game in front of players, or order a one-page website for your business.</p>
-    <p><a class="dp-btn" href="<?= dev_is_verified($acct) ? 'order-new.php' : './#services' ?>">See services</a><?php if (dev_is_verified($acct)): ?> <a class="dp-btn dp-btn-ghost" href="order-new.php?service=<?= e(DEV_WEBSITE) ?>">Order a website</a><?php endif; ?></p>
+    <p class="dp-muted">Pick a service to get your game in front of players, or order a website for your game or studio.</p>
+    <p><a class="dp-btn" href="<?= dev_is_verified($acct) ? 'order-new.php' : './#services' ?>">See services</a> <a class="dp-btn dp-btn-ghost" href="./#websites">See websites</a></p>
   </div>
 <?php else: ?>
   <table class="dp-table">

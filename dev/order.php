@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['cancel']) && 
 
 $svc = dev_service($order['service']);
 $words = dev_order_words($order['service']);
-$website = $order['service'] === DEV_WEBSITE;
+$website = dev_is_website($order['service']);
 $events = dev_order_events($link, (int) $order['id']);
 $trailers = array_filter(explode("\n", (string) $order['trailer_urls']));
 $status = $order['status'];

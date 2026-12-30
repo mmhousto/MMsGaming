@@ -1,6 +1,6 @@
 <?php
 // Place an order: the game, press kit, trailers and go-live date(s), or for
-// ?service=website, the business the one-page website is for.
+// the website services, what the page is for.
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../templates/dev-layout.php';
 
@@ -9,7 +9,8 @@ $serviceKey = (string) ($_POST['service'] ?? $_GET['service'] ?? 'spotlight');
 if (!dev_service($serviceKey)) {
     $serviceKey = 'spotlight';
 }
-$website = $serviceKey === DEV_WEBSITE;
+$website = dev_is_website($serviceKey);
+$interactive = $serviceKey === DEV_WEBSITE_INTERACTIVE;
 $svc = dev_service($serviceKey);
 $errors = [];
 $in = ['game_title' => '', 'game_url' => '', 'press_kit_url' => '', 'trailer_urls' => ['', '', ''], 'go_live_date' => '', 'details' => '', 'domain' => ''];
@@ -45,36 +46,40 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
   <?php if (!dev_is_verified($acct)): ?>
     <div class="dp-card"><p>Please confirm your email address first: click the link we sent to <strong><?= e($acct['email']) ?></strong>.</p></div>
   <?php else: ?>
-  <?php if (!$website): ?><p class="dp-muted">Every order takes 24–72 hours to prepare, so the earliest go-live date is <strong><?= e(dev_date_label(dev_earliest_date())) ?></strong>. Need a website for a business instead? <a href="order-new.php?service=<?= e(DEV_WEBSITE) ?>">Order a one-page website</a>.</p><?php endif; ?>
+  <?php if (!$website): ?><p class="dp-muted">Every order takes 24–72 hours to prepare, so the earliest go-live date is <strong><?= e(dev_date_label(dev_earliest_date())) ?></strong>. Need a website instead? <a href="./#websites">See our websites</a>.</p><?php endif; ?>
   <?php if (isset($errors['form'])): ?><div class="dp-banner dp-bad" role="alert"><?= e($errors['form']) ?></div><?php endif; ?>
   <?php if ($errors && !isset($errors['form'])): ?><div class="dp-banner dp-bad" role="alert">Please fix the highlighted fields below.</div><?php endif; ?>
 
   <?php if ($website): ?>
   <form class="dp-form" method="post" action="order-new.php" enctype="multipart/form-data" novalidate>
-    <input type="hidden" name="service" value="<?= e(DEV_WEBSITE) ?>">
+    <input type="hidden" name="service" value="<?= e($serviceKey) ?>">
     <div class="dp-card">
       <div class="dp-setting"><h2 style="margin:0"><?= e($svc['name']) ?></h2><strong><?= e(dev_money($svc['price'])) ?></strong></div>
-      <p class="dp-muted" style="margin:8px 0 0">One page, two rounds of changes, hosting included. You pay once, on the next step. <a href="<?= e(SITES_URL) ?>/#included">What’s included</a></p>
+      <p class="dp-muted" style="margin:8px 0 0"><?= $interactive ? 'One page with one interactive part, two rounds of changes, hosting included. For a game demo you send us a web build; making the demo itself isn’t included.' : 'One page, two rounds of changes, hosting included.' ?> No online checkout or accounts. You pay once, on the next step.</p>
     </div>
 
     <div class="dp-card">
-      <h2>Your business</h2>
-      <label for="game_title">Business name</label>
+      <h2>Your website</h2>
+      <label for="game_title">Name to show on the website <span class="dp-hint">Your game, studio or business</span></label>
       <input type="text" id="game_title" name="game_title" maxlength="120" autocomplete="organization" required value="<?= e($in['game_title']) ?>"<?= dev_field_aria($errors, 'game_title') ?>>
       <?= dev_field_error($errors, 'game_title') ?>
 
-      <label for="details">What should the page say? <span class="dp-hint">What you do, your hours, address or service area, the phone number and email to show, and anything customers always ask.</span></label>
+      <?php if ($interactive): ?>
+      <label for="details">What should people be able to do on the page? <span class="dp-hint">For example, play the first level of your game, or look through your products and compare them. Add the text to show and how to reach you.</span></label>
+      <?php else: ?>
+      <label for="details">What should the page say? <span class="dp-hint">For a game or studio: what it is, store links and a trailer link. For a business: what you do, your hours and address. Add the contact details to show.</span></label>
+      <?php endif; ?>
       <textarea id="details" name="details" maxlength="4000" rows="9"<?= dev_field_aria($errors, 'details') ?>><?= e((string) $in['details']) ?></textarea>
       <?= dev_field_error($errors, 'details') ?>
 
-      <label for="game_url">Current website, Facebook or Google page <span class="dp-hint">Optional</span></label>
+      <label for="game_url">Current website, store page or social page <span class="dp-hint">Optional</span></label>
       <input type="url" id="game_url" name="game_url" maxlength="500" placeholder="https://" value="<?= e($in['game_url']) ?>"<?= dev_field_aria($errors, 'game_url') ?>>
       <?= dev_field_error($errors, 'game_url') ?>
     </div>
 
     <div class="dp-card">
-      <h2>Logo and photos</h2>
-      <label for="press_kit_url">Link to your photos <span class="dp-hint">Optional: a shared Google Drive, Dropbox or iCloud folder</span></label>
+      <h2><?= $interactive ? 'Images and demo files' : 'Logo and pictures' ?></h2>
+      <label for="press_kit_url">Link to your files <span class="dp-hint">Optional: <?= $interactive ? 'your itch.io page, or a shared folder with your web (HTML5 or WebGL) build and pictures' : 'a shared Google Drive, Dropbox or iCloud folder' ?></span></label>
       <input type="url" id="press_kit_url" name="press_kit_url" maxlength="500" placeholder="https://" value="<?= e($in['press_kit_url']) ?>"<?= dev_field_aria($errors, 'press_kit_url') ?>>
       <?= dev_field_error($errors, 'press_kit_url') ?>
       <label for="press_kit_file">…or upload them <span class="dp-hint">One .zip or .pdf, up to 25 MB</span></label>
@@ -86,7 +91,7 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
     <div class="dp-card">
       <h2>Domain and date</h2>
       <label for="domain">Your domain name <span class="dp-hint">Optional: leave this empty if you don’t have one. Your page gets a free web address, and we can connect a domain later.</span></label>
-      <input type="text" id="domain" name="domain" maxlength="253" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" value="<?= e($in['domain']) ?>"<?= dev_field_aria($errors, 'domain') ?>>
+      <input type="text" id="domain" name="domain" maxlength="253" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="example.com" value="<?= e($in['domain']) ?>"<?= dev_field_aria($errors, 'domain') ?>>
       <?= dev_field_error($errors, 'domain') ?>
 
       <label for="go_live_date"><?= e(dev_date_label_for($svc)) ?> <span class="dp-hint">The day you’d like to see the first version. The earliest is <?= e(dev_date_label(dev_earliest_date())) ?>.</span></label>
@@ -94,7 +99,7 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
       <?= dev_field_error($errors, 'go_live_date') ?>
 
       <label class="dp-check"><input type="checkbox" name="agree" value="1"<?= dev_field_aria($errors, 'agree') ?>>
-        <span>I may use the text, logo and photos I’m sending, and I understand that the finished page and its files are public on GitHub. I won’t send passwords or private customer information.</span></label>
+        <span>I may use everything I’m sending, and I understand that the finished page and its files are public on GitHub. I won’t send passwords or private customer information.</span></label>
       <?= dev_field_error($errors, 'agree') ?>
 
       <div class="dp-actions">
@@ -111,7 +116,7 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
         <?php foreach (['Order now' => true, 'Get a quote' => false] as $groupName => $paid): ?>
           <p class="dp-svc-group"><?= e($groupName) ?></p>
           <div class="dp-svc-pick">
-            <?php foreach (DEV_SERVICES as $key => $svc): if ($key === DEV_WEBSITE || ($svc['price'] !== null) !== $paid) { continue; } ?>
+            <?php foreach (DEV_SERVICES as $key => $svc): if (dev_is_website($key) || ($svc['price'] !== null) !== $paid) { continue; } ?>
               <label>
                 <input type="radio" name="service" value="<?= e($key) ?>" data-dates="<?= e($svc['dates']) ?>" data-date-label="<?= e(dev_date_label_for($svc)) ?>" data-needs="<?= e(implode(' ', $svc['needs'] ?? [])) ?>" data-quote="<?= $svc['price'] === null ? '1' : '0' ?>"<?= $key === $serviceKey ? ' checked' : '' ?>>
                 <strong><?= e($svc['name']) ?></strong>

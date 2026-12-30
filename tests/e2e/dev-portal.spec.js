@@ -544,10 +544,13 @@ test('the business landing page sells the one-page website through the portal', 
   const portal = await (await request.get('/dev/')).text();
   expect(portal.match(/One-Page Website<\/h3>/g)).toHaveLength(1);
   expect(portal).toContain('$149.00');
+  expect(portal.match(/Interactive Website<\/h3>/g)).toHaveLength(1);
+  expect(portal).toContain('$250.00');
+  expect(portal).not.toContain('Not a game developer?');
 });
 
 test('a business owner goes from sign-up straight to the website order form', async ({ request }) => {
-  expect(await (await request.get('/dev/register.php?service=website')).text()).toContain('Business name');
+  expect(await (await request.get('/dev/register.php?service=website')).text()).toContain('Business or studio name');
   const email = uniqueEmail('biz');
   const done = await (await postForm(request, '/dev/register.php', {
     form: { service: 'website', name: 'Bea', studio: 'Cedar & Sons', email, password: PASSWORD, confirm_password: PASSWORD, terms: '1' },
@@ -567,7 +570,7 @@ test('a website order is checked, paid and turned into a safe work prompt', asyn
   const email = await developer(request, { studio: '' });
   const post = async (o) => (await postForm(request, '/dev/order-new.php', { form: websiteForm(o) })).text();
   let html = await post({ game_title: '', details: '', domain: 'not a domain', agree: '' });
-  for (const s of ['Enter your business’s name.', 'Tell us about your business', 'Enter just the domain name', 'Please confirm this before ordering.']) expect(html).toContain(s);
+  for (const s of ['Enter the name to show on the website.', 'Tell us what to put on the page.', 'Enter just the domain name', 'Please confirm this before ordering.']) expect(html).toContain(s);
   // Typed text comes back as typed after an error.
   html = await post({ go_live_date: chicagoDate(1), domain: 'cedar.example' });
   expect(html).toContain('every order takes 24–72 hours');
@@ -584,7 +587,7 @@ test('a website order is checked, paid and turned into a safe work prompt', asyn
   expect(orderRow(ref, 'amount')).toBe('149.00');
   expect(orderRow(ref, 'details')).toContain('Domain: cedar-plumbing.example');
   const page = await (await request.get(`/dev/order.php?ref=${ref}`)).text();
-  expect(page).toContain('<dt>Business</dt>');
+  expect(page).toContain('<dt>Website for</dt>');
   expect(page).not.toContain('<dt>Game</dt>');
 
   expect(await payFor(request, ref)).toBe('paid');
@@ -603,5 +606,31 @@ test('the website service is not offered inside the game order form', async ({ r
   await developer(request);
   const page = await (await request.get('/dev/order-new.php')).text();
   expect(page).not.toContain('value="website"');
-  expect(page).toContain('order-new.php?service=website');
+  expect(page).not.toContain('value="interactive-website"');
+  expect(page).toContain('./#websites');
+});
+
+test('an interactive website is ordered for $250, with its own form and work prompt', async ({ request }) => {
+  // The service is carried through sign-in.
+  expect(await (await request.get('/dev/register.php?service=interactive-website')).text()).toContain('login.php?next=order-new.php%3Fservice%3Dinteractive-website');
+  await developer(request);
+  const res = await postForm(request, '/dev/login.php', { form: { email: 'x@example.com', password: 'x', next: 'order-new.php?service=interactive-website' }, maxRedirects: 0 });
+  expect(res.headers()['location']).toBe('order-new.php?service=interactive-website');
+  const page = await (await request.get('/dev/order-new.php?service=interactive-website')).text();
+  expect(page).toContain('$250.00');
+  expect(page).toContain('name="service" value="interactive-website"');
+  expect(page).toContain('making the demo itself isn’t included');
+
+  const form = (o) => websiteForm({ service: 'interactive-website', game_title: 'Starfall Courier', ...o });
+  expect(await (await postForm(request, '/dev/order-new.php', { form: form({ details: '' }) })).text()).toContain('Tell us what people should be able to do on the page.');
+  const placed = await postForm(request, '/dev/order-new.php', { form: form({ details: 'Play level one.' }), maxRedirects: 0 });
+  expect(placed.status()).toBe(302);
+  const ref = placed.headers()['location'].match(/ref=(MMSG-[A-Z0-9]{6})/)[1];
+  expect(orderRow(ref, 'amount')).toBe('250.00');
+  expect(orderRow(ref, 'service')).toBe('interactive-website');
+  expect(await payFor(request, ref)).toBe('paid');
+  const mail = lastEmailTo(ADMIN).html;
+  expect(mail).toContain('Interactive Website, preview due');
+  expect(mail).toContain('one interactive part');
+  expect(mail).toContain('site-starfall-courier');
 });

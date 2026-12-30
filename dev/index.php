@@ -51,7 +51,7 @@ dev_page_start('Order indie game marketing, publishing and development', [
 
 <h3 class="dp-more-title">More marketing services</h3>
 <div class="dp-more">
-  <?php foreach (DEV_SERVICES as $key => $svc): if (!empty($svc['featured']) || $svc['price'] === null || $key === DEV_WEBSITE) { continue; } ?>
+  <?php foreach (DEV_SERVICES as $key => $svc): if (!empty($svc['featured']) || $svc['price'] === null || dev_is_website($key)) { continue; } ?>
     <article class="dp-more-item">
       <div class="dp-more-text">
         <h4><?= e($svc['name']) ?></h4>
@@ -79,18 +79,18 @@ dev_page_start('Order indie game marketing, publishing and development', [
   <?php endforeach; ?>
 </div>
 
-<?php $site = DEV_SERVICES[DEV_WEBSITE]; ?>
-<h2 class="dp-section-title" id="websites">Websites for businesses</h2>
-<p class="dp-section-sub">Not a game developer? We build one-page websites for local and small businesses too.</p>
-<div class="dp-services dp-services-1">
+<h2 class="dp-section-title" id="websites">Websites</h2>
+<p class="dp-section-sub">Give your game or studio a home of its own, with everything players and press need on one page.</p>
+<div class="dp-services dp-services-2">
+  <?php foreach (DEV_SERVICES as $key => $site): if (!dev_is_website($key)) { continue; } ?>
   <article class="dp-service">
     <span class="dp-group"><?= e($site['group']) ?></span>
     <h3><?= e($site['name']) ?></h3>
     <div class="dp-price"><?= e(dev_money($site['price'])) ?></div>
     <p><?= e($site['summary']) ?></p>
-    <a class="dp-btn dp-btn-block" href="<?= e($orderHref(DEV_WEBSITE)) ?>">Order <?= e($site['name']) ?></a>
-    <p class="dp-service-more"><a href="<?= e(SITES_URL) ?>/">See what’s included</a></p>
+    <a class="dp-btn dp-btn-block" href="<?= e($orderHref($key)) ?>">Order <?= e($site['name']) ?></a>
   </article>
+  <?php endforeach; ?>
 </div>
 
 <div class="dp-trust">

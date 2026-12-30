@@ -3,10 +3,11 @@
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../templates/dev-layout.php';
 
-// "Order" buttons link here with the service: business owners see their own
+// "Order" buttons link here with the service: websites get their own
 // wording, and signing in later goes straight to the website order form.
-$website = ($_POST['service'] ?? $_GET['service'] ?? '') === DEV_WEBSITE;
-$orderPage = 'order-new.php?service=' . DEV_WEBSITE;
+$service = $_POST['service'] ?? $_GET['service'] ?? '';
+$website = is_string($service) && dev_is_website($service);
+$orderPage = $website ? 'order-new.php?service=' . $service : '';
 if (dev_current($link)) {
     header('Location: ' . ($website ? $orderPage : 'dashboard.php'));
     exit;
@@ -73,12 +74,12 @@ dev_page_start($website ? 'Create your account' : 'Create a developer account', 
       <p class="dp-muted"><?= $website ? 'Step 1 of 2: your account, so you can order your website and follow its progress.' : 'Order marketing, publishing and development for your game, and track every order.' ?></p>
       <?php if (isset($errors['form'])): ?><div class="dp-banner dp-bad" role="alert"><?= e($errors['form']) ?></div><?php endif; ?>
       <form class="dp-form" method="post" action="register.php" novalidate>
-        <?php if ($website): ?><input type="hidden" name="service" value="<?= e(DEV_WEBSITE) ?>"><?php endif; ?>
+        <?php if ($website): ?><input type="hidden" name="service" value="<?= e($service) ?>"><?php endif; ?>
         <label for="name">Your name</label>
         <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required value="<?= e($in['name']) ?>"<?= dev_field_aria($errors, 'name') ?>>
         <?= dev_field_error($errors, 'name') ?>
 
-        <label for="studio"><?= $website ? 'Business name' : 'Studio' ?> <span class="dp-hint">Optional</span></label>
+        <label for="studio"><?= $website ? 'Business or studio name' : 'Studio' ?> <span class="dp-hint">Optional</span></label>
         <input type="text" id="studio" name="studio" autocomplete="organization" maxlength="100" value="<?= e($in['studio']) ?>">
 
         <label for="email">Email</label>
