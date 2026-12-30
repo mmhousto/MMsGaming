@@ -88,6 +88,7 @@ dev_page_start('Order indie game marketing, publishing and development', [
     <h3><?= e($site['name']) ?></h3>
     <div class="dp-price"><?= e(dev_money($site['price'])) ?></div>
     <p><?= e($site['summary']) ?></p>
+    <?php if ($key === DEV_WEBSITE_INTERACTIVE): ?><p class="dp-service-more"><a href="<?= e(SITES_URL) ?>/demo/">Walk through an example</a></p><?php endif; ?>
     <a class="dp-btn dp-btn-block" href="<?= e($orderHref($key)) ?>">Order <?= e($site['name']) ?></a>
   </article>
   <?php endforeach; ?>

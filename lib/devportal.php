@@ -48,7 +48,7 @@ const DEV_PENDING_MINUTES = 10;   // time to finish the 2FA step after the passw
 const DEV_SESSION_HOURS = 12;     // signed-in sessions end after this
 const DEV_CURRENCY = 'USD';
 const DEV_WEBSITE = 'website';     // the DEV_SERVICES key of the one-page website
-const DEV_WEBSITE_INTERACTIVE = 'interactive-website'; // ... and of the one with a demo or showcase
+const DEV_WEBSITE_INTERACTIVE = 'interactive-website'; // ... and of the one with a 3D scene
 const SITES_URL = 'https://sites.mms-gaming.com'; // its landing page (sites/)
 
 /*
@@ -123,9 +123,9 @@ const DEV_SERVICES = [
     ],
     DEV_WEBSITE_INTERACTIVE => [
         'name' => 'Interactive Website', 'group' => 'Websites', 'price' => '250.00', 'dates' => 'delivery', 'date_label' => 'Preview ready by',
-        'lead_days' => 7, // time to agree on the demo and make it
+        'lead_days' => 7, // time to agree on the 3D scene and build it
         'needs' => [],
-        'summary' => 'One page people can play with. We make a short interactive demo, about a minute long, of your game or your products. Two rounds of changes and hosting included.',
+        'summary' => 'One page with an immersive 3D scene we build for you, where people walk around and explore your game or product. Two rounds of changes and hosting included.',
     ],
     'publishing' => [
         'name' => 'Publishing', 'group' => 'Publishing', 'price' => null, 'dates' => 'target', 'from' => '$20 / platform',
@@ -868,7 +868,7 @@ function dev_validate_order(string $serviceKey, array $in, ?array $file): array
     if ($website) {
         if ($o['details'] === '') {
             $errors['details'] = $serviceKey === DEV_WEBSITE_INTERACTIVE
-                ? 'Tell us what people should be able to do on the page.'
+                ? 'Tell us what the 3D scene should show.'
                 : 'Tell us what to put on the page.';
         }
         $typed = trim((string) ($in['domain'] ?? ''));
@@ -1304,7 +1304,7 @@ function dev_website_prompt(array $order): string
         'Follow docs/client-websites.md in the MMsGaming repository. In short:',
         '1. Make a new folder and a new GitHub repository for this customer only, named ' . $repo . ' (private to start with). Nothing goes in the MMsGaming repository.',
         '2. Build ONE page: ' . ($interactive
-            ? 'HTML, CSS and JavaScript kept in the repository, with one short interactive demo (about a minute) of the game or products described below. Making the demo is included in the price. Follow "Interactive websites" in the guide, above all if the customer sent a game build. '
+            ? 'HTML, CSS and JavaScript kept in the repository, with one fully immersive 3D scene that people walk around in, showing off the game or product described below. Building the scene is included in the price. Use sites/demo in the MMsGaming repository as the model. Follow "Interactive websites" in the guide, above all if the customer sent a game build. '
             : 'plain HTML and CSS in index.html. ') . 'No accounts, no online checkout, no forms that collect data. Use only facts from the customer material; list anything missing instead of making it up.',
         '3. Show me the page and wait for my OK before it is made public on GitHub Pages as a preview.',
         '4. After the customer approves it, and once they have a domain, connect the domain.',

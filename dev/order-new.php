@@ -55,7 +55,7 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
     <input type="hidden" name="service" value="<?= e($serviceKey) ?>">
     <div class="dp-card">
       <div class="dp-setting"><h2 style="margin:0"><?= e($svc['name']) ?></h2><strong><?= e(dev_money($svc['price'])) ?></strong></div>
-      <p class="dp-muted" style="margin:8px 0 0"><?= $interactive ? 'One page with one short interactive demo, about a minute long, that we make for you. Two rounds of changes and hosting included.' : 'One page, two rounds of changes, hosting included.' ?> No online checkout or accounts. You pay once, on the next step.</p>
+      <p class="dp-muted" style="margin:8px 0 0"><?= $interactive ? 'One page with one immersive 3D scene that we build for you, with up to three things to try. Two rounds of changes and hosting included.' : 'One page, two rounds of changes, hosting included.' ?> No online checkout or accounts. You pay once, on the next step.</p>
     </div>
 
     <div class="dp-card">
@@ -65,7 +65,7 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
       <?= dev_field_error($errors, 'game_title') ?>
 
       <?php if ($interactive): ?>
-      <label for="details">What should people be able to do on the page? <span class="dp-hint">For example, try your game’s main move, or pick the colors and options of a product. We’ll make one short demo of it. Add the text to show and how to reach you.</span></label>
+      <label for="details">What should the 3D scene show? <span class="dp-hint">For example, a room from your game to explore, or a showroom where people change your product’s colors. List up to three things to try. Add the text to show and how to reach you.</span></label>
       <?php else: ?>
       <label for="details">What should the page say? <span class="dp-hint">For a game or studio: what it is, store links and a trailer link. For a business: what you do, your hours and address. Add the contact details to show.</span></label>
       <?php endif; ?>
@@ -78,8 +78,8 @@ dev_page_start($website ? 'Order your website' : 'New order', ['account' => $acc
     </div>
 
     <div class="dp-card">
-      <h2><?= $interactive ? 'Images and demo files' : 'Logo and pictures' ?></h2>
-      <label for="press_kit_url">Link to your files <span class="dp-hint">Optional: <?= $interactive ? 'a shared folder with pictures and game art, or your web (HTML5 or WebGL) build if you already have one' : 'a shared Google Drive, Dropbox or iCloud folder' ?></span></label>
+      <h2><?= $interactive ? 'Pictures and 3D models' : 'Logo and pictures' ?></h2>
+      <label for="press_kit_url">Link to your files <span class="dp-hint">Optional: <?= $interactive ? 'a shared folder with pictures, game art and any 3D models (.glb or .fbx)' : 'a shared Google Drive, Dropbox or iCloud folder' ?></span></label>
       <input type="url" id="press_kit_url" name="press_kit_url" maxlength="500" placeholder="https://" value="<?= e($in['press_kit_url']) ?>"<?= dev_field_aria($errors, 'press_kit_url') ?>>
       <?= dev_field_error($errors, 'press_kit_url') ?>
       <label for="press_kit_file">…or upload them <span class="dp-hint">One .zip or .pdf, up to 25 MB</span></label>

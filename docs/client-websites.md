@@ -22,19 +22,28 @@ has a ready-to-paste prompt that points here.
 
 ## Interactive websites
 
-Still one page, with **one short interactive demo**: about a minute, one idea.
-Making it is included in the price. Everything above applies. Before building,
-send the customer one or two sentences on what the demo will do and get a yes;
-a full level, multiplayer or several demos is Unity Development (quoted).
+Still one page, with **one fully immersive 3D scene** that people walk around in
+to see the customer's product or game, like the portfolio's arcade. Building it
+is included in the price. Everything above applies. The model to follow is
+`sites/demo/` in the MMsGaming repository (sites.mms-gaming.com/demo/).
 
-- **Product showcase**: a gallery, comparison or viewer in plain JavaScript that
-  is kept in the repository. It shows products; it doesn't sell them. Link to
-  the customer's own store for buying. It must work with a keyboard and on a
-  phone, and show the products even if the script fails.
-- **Game demo we make**: a small browser version of the game's main idea in plain
-  JavaScript, using only art, sound and names the customer sent and may use.
-  It needs touch and keyboard controls. Label it as a demo.
-- **Game demo they already have**: if the customer sent a web build, use it.
+- **Scope**: one place, up to three stops with something to try. Before building,
+  send the customer one or two sentences on the scene and get a yes. Several
+  scenes, enemies, scoring or multiplayer is Unity Development (quoted).
+- **The scene fills the screen**, on its own page of the same site (`scene/`),
+  opened from a picture on the main page. Don't load it on the main page: phones
+  would download it unasked.
+- **Everyone can use it**: walk with keys, drag to look, a stick on phones, and a
+  button for each stop. Follow "reduce motion". Where 3D doesn't work, show the
+  picture. The main page must still say everything important in text.
+- **Keep it light**: under 5 MB in all, and smooth on an ordinary phone. Draw in
+  code or use compressed `.glb` models; cap the pixel ratio; one shadow light.
+- **Safe**: copy three.js into the repository (`sites/demo/vendor/README.md` says
+  how), never load it from another site. Use the Content-Security-Policy from
+  `sites/demo/index.php` in a `<meta>` tag. Models customers send are untrusted:
+  convert them to `.glb` and check it points to no outside addresses.
+- Use only art, logos and names the customer sent and may use.
+- **If they also have a playable web build**, one stop in the scene can open it.
   - Prefer embedding it from the customer's own itch.io page.
   - A build is someone else's code. Never run it, or its scripts, outside a
     browser, and don't open it in a browser signed in to anything.

@@ -539,6 +539,7 @@ test('the business landing page sells both websites through the portal', async (
   expect(html).toContain('<link rel="canonical" href="https://sites.mms-gaming.com/">');
   expect(html).not.toContain('noindex');
   // The subdomain only serves the sites/ folder, so everything it loads is in there.
+  expect(html).toContain('href="demo/"');
   const loads = [...html.matchAll(/<(?:link[^>]+href|img[^>]+src)="((?!https:\/\/sites)[^"]+)"/g)].map((m) => m[1]);
   expect(loads.length).toBeGreaterThan(2);
   for (const file of loads) expect((await request.get(`/sites/${file}`)).status(), file).toBe(200);
@@ -621,11 +622,11 @@ test('an interactive website is ordered for $250, with its own form and work pro
   const page = await (await request.get('/dev/order-new.php?service=interactive-website')).text();
   expect(page).toContain('$250.00');
   expect(page).toContain('name="service" value="interactive-website"');
-  expect(page).toContain('one short interactive demo, about a minute long, that we make for you');
+  expect(page).toContain('one immersive 3D scene that we build for you');
 
   const form = (o) => websiteForm({ service: 'interactive-website', game_title: 'Starfall Courier', go_live_date: chicagoDate(7), ...o });
-  expect(await (await postForm(request, '/dev/order-new.php', { form: form({ details: '' }) })).text()).toContain('Tell us what people should be able to do on the page.');
-  // The demo takes longer to make: 7 days, while the one-page website stays at 3.
+  expect(await (await postForm(request, '/dev/order-new.php', { form: form({ details: '' }) })).text()).toContain('Tell us what the 3D scene should show.');
+  // The 3D scene takes longer to make: 7 days, while the one-page website stays at 3.
   expect(page).toContain(`min="${chicagoDate(7)}"`);
   expect(await (await postForm(request, '/dev/order-new.php', { form: form({ go_live_date: chicagoDate(6) }) })).text()).toContain('we need 7 days to make this one');
   expect(await (await request.get('/dev/order-new.php?service=website')).text()).toContain(`min="${chicagoDate(3)}"`);
@@ -637,6 +638,37 @@ test('an interactive website is ordered for $250, with its own form and work pro
   expect(await payFor(request, ref)).toBe('paid');
   const mail = lastEmailTo(ADMIN).html;
   expect(mail).toContain('Interactive Website, preview due');
-  expect(mail).toContain('Making the demo is included in the price');
+  expect(mail).toContain('Building the scene is included in the price');
   expect(mail).toContain('site-starfall-courier');
+});
+
+test('the 3D example can be walked through, and its stops work', async ({ page }) => {
+  test.setTimeout(90000);
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });
+  const outside = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1') && !r.url().startsWith('http://localhost')) outside.push(r.url()); });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 480, height: 320 });
+
+  const res = await page.goto('/sites/demo/');
+  expect(res.headers()['content-security-policy']).toContain("script-src 'self'");
+  expect(res.headers()['x-robots-tag']).toBe('noindex');
+  await expect(page.locator('body')).toHaveClass(/is-ready/, { timeout: 60000 });
+
+  await page.locator('[data-stop="mug"]').dispatchEvent('click');
+  await expect(page.locator('#card-mug')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#glazes input')).toHaveCount(5);
+  await page.locator('#glazes input').nth(1).dispatchEvent('change');
+  await page.locator('[data-stop="wheel"]').dispatchEvent('click');
+  await expect(page.locator('#card-wheel')).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#card-mug')).toBeHidden();
+  await page.locator('#height').fill('90');
+  await page.locator('[data-stop="visit"]').dispatchEvent('click');
+  await expect(page.locator('#card-visit')).toBeVisible({ timeout: 20000 });
+
+  expect(await page.locator('a.order').getAttribute('href')).toBe('https://dev.mms-gaming.com/register.php?service=interactive-website');
+  expect(problems).toEqual([]);
+  expect(outside).toEqual([]);
 });

@@ -19,10 +19,10 @@ $desc = 'We build a one-page website for your small business: what you do, your 
 
 $faq = [
     'What do I need to get started?' => 'Your business name, what you do, your hours, and the phone number or email you want on the page. A logo and photos help, but you can order without them.',
-    'What can the interactive demo be?' => 'One short thing for people to try, about a minute long. For example: pick the colors of a product, slide between before and after photos of your work, or get a rough price from a few choices. We agree on the idea with you before we build it, and making it is included in the price.',
+    'What is the 3D scene on the interactive website?' => 'One place people can walk around in, right in their browser, with nothing to install. It could be your shop, a showroom for your product, or a room from your game, with up to three things to try, like changing a color. We agree on the idea with you before we build it, and building it is included in the price.',
     'Do I need a domain name?' => 'No. Your page gets a free web address on GitHub (ending in github.io). If you have a domain, or buy one later, we connect it to your page. The domain is yours: you buy it in your own name and pay its yearly fee to the company you buy it from.',
     'Are there monthly fees?' => 'No. You pay once: ' . $price . ' for the one-page website or ' . $priceInteractive . ' for the interactive one. Hosting is on GitHub Pages, which has no monthly charge.',
-    'Can I have more than one page, or an online store?' => 'Not right now. We only build one-page websites that tell people about your business. The interactive one is also a single page, with a short demo on it. Both can link to a store, booking page or menu you already have somewhere else.',
+    'Can I have more than one page, or an online store?' => 'Not right now. We only build one-page websites that tell people about your business. The interactive one is also a single page, with the 3D scene on it. Both can link to a store, booking page or menu you already have somewhere else.',
     'What if I want changes?' => 'You see the page before it’s finished and get two rounds of changes, included in the price.',
     'Is anything about my order public?' => 'Your finished page and its files are public, because the page is hosted from a public GitHub repository. Your account, payment and order details are not part of it.',
 ];
@@ -113,26 +113,16 @@ $schema = [
           <article class="offer">
             <h3>Interactive Website</h3>
             <p class="offer-price"><strong><?= e($priceInteractive) ?></strong> once</p>
-            <p>Everything in the one-page website, plus a short interactive demo we make for you, so people can try what you sell or do.</p>
+            <p>Everything in the one-page website, plus an immersive 3D scene we build for you. People walk around in it and see your product up close.</p>
             <p><a class="btn" href="<?= e($orderUrl(DEV_WEBSITE_INTERACTIVE)) ?>">Order Interactive</a></p>
           </article>
         </div>
         <figure class="try">
-          <fieldset>
-            <legend>Try one: pick a glaze</legend>
-            <input type="radio" name="glaze" id="glaze-1" checked><label for="glaze-1">Marigold</label>
-            <input type="radio" name="glaze" id="glaze-2"><label for="glaze-2">Lagoon</label>
-            <input type="radio" name="glaze" id="glaze-3"><label for="glaze-3">Brick</label>
-            <svg class="mug" viewBox="0 0 240 190" role="img" aria-label="A coffee mug in the glaze you picked">
-              <ellipse cx="112" cy="176" rx="82" ry="8" fill="#10292b" opacity=".14"/>
-              <path d="M168 62h16c24 0 36 16 36 37s-14 39-38 39h-17" fill="none" stroke="currentColor" stroke-width="16"/>
-              <path d="M44 32h132v108c0 20-14 34-34 34H78c-20 0-34-14-34-34z" fill="currentColor"/>
-              <ellipse cx="110" cy="32" rx="66" ry="13" fill="#fff"/>
-              <ellipse cx="110" cy="34" rx="56" ry="9" fill="#4a2c1d"/>
-              <path d="M44 116h132v24c0 20-14 34-34 34H78c-20 0-34-14-34-34z" fill="#f1dcba"/>
-            </svg>
-          </fieldset>
-          <figcaption>A small example for a made-up pottery shop. Yours is built around what you sell or do.</figcaption>
+          <a href="demo/">
+            <img src="demo/preview.webp" width="880" height="1100" loading="lazy" alt="A sunlit pottery shop in 3D, with a large mug on a table and glazed pots on the shelves">
+            <span class="btn">Step inside</span>
+          </a>
+          <figcaption>An example for a made-up pottery shop. Walk around, pick a glaze and shape a vase. Yours is built around your product or game.</figcaption>
         </figure>
       </div>
     </section>
