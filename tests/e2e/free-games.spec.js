@@ -28,29 +28,32 @@ for (const [file, where] of Object.entries(PAGES)) {
     const body = await (await request.get(`/${file}`)).text();
     const count = Number(scalar(`SELECT COUNT(*) FROM games WHERE ${where}`));
     expect(count).toBeGreaterThan(0);
-    expect(body.match(/class="fg-card"/g)).toHaveLength(count);
+    // Games in their own folder (Play/<name>/) are listed too; the rest come from the database.
+    const cards = [...body.matchAll(/class="fg-card" href="([^"]+)"/g)].map((m) => m[1]);
+    expect(cards.filter((href) => !href.startsWith('/Play/'))).toHaveLength(count);
     const current = body.match(/<a class="fg-chip" href="([^"]+)" aria-current="page">[^<]*<span class="fg-count">(\d+)</);
     expect(current[1]).toBe(`/${file}`);
-    expect(Number(current[2])).toBe(count);
+    expect(Number(current[2])).toBe(cards.length);
     expect(body).toContain(`<link rel="canonical" href="https://mms-gaming.com/${file}">`);
   });
 }
 
 test('search, sort and "Show more"', async ({ page }) => {
-  const total = Number(scalar('SELECT COUNT(*) FROM games'));
   query(`INSERT INTO games (title, img, imgDesc, genre) VALUES ${Array.from({ length: PAGE_SIZE }, (_, i) => `('Zz Filler ${i + 1}', 'Krunker', 'Filler', 'Strategy')`).join(',')}`);
   query(`INSERT INTO games (title, img, imgDesc, genre) VALUES ('Aardvark Racer', 'Krunker', 'Racing', 'Car')`);
   try {
     await page.goto('/Free-Games.php');
     const shown = page.locator('.fg-item:visible');
     await expect(shown).toHaveCount(PAGE_SIZE);
-    await expect(shown.first()).toContainText('Aardvark Racer'); // newest first
+    // Newest first: the last row added leads the database games.
+    await expect(page.locator('.fg-card:not([href^="/Play/"])').first()).toContainText('Aardvark Racer');
 
     await page.getByRole('button', { name: 'Show more games' }).click();
-    await expect(shown).toHaveCount(Math.min(total + PAGE_SIZE + 1, PAGE_SIZE * 2));
+    await expect(shown).toHaveCount(PAGE_SIZE * 2);
 
     await page.locator('#fg-sort').selectOption('name');
-    await expect(shown.first()).toContainText('Aardvark Racer');
+    const names = await page.locator('.fg-name').allTextContents();
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })));
     await expect(shown).toHaveCount(PAGE_SIZE);
 
     // Search looks through every game, not only the ones showing.
