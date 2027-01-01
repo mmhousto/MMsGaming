@@ -259,6 +259,53 @@ test('Kaleidoscopic Illusions: app page with App Store button, tablet screenshot
   expect(mag).toContain('<h2 id="gl-about-title">About the Game</h2>');
 });
 
+test('ZombSquare: game page with itch.io button, Steam and Xbox coming soon, trailer and press kit', async ({ request }) => {
+  const res = await request.get('/ZombSquare/');
+  expect(res.status()).toBe(200);
+  const zs = await res.text();
+  expect(zs).toContain('<h1 id="gl-title">ZombSquare</h1>');
+  expect(zs).toContain('<main class="gl gl-zsquare" id="game-landing">');
+  expect(zs).toContain('Two hands. Two blasters. A lot of squares.');
+  // Out now on itch.io, with Steam and Xbox shown as "coming" (not links) until they have a url.
+  expect(zs).toContain('Out now on itch.io for Windows. Coming to Steam and Xbox June 7, 2027');
+  expect(zs).toContain('href="https://mms-gaming-co.itch.io/zombsquare"');
+  const stores = zs.slice(zs.indexOf('id="gl-stores"'), zs.indexOf('</div>', zs.indexOf('id="gl-stores"')));
+  expect(stores).toContain('<span class="gl-store gl-store-soon gl-store-soon-steam">');
+  expect(stores).toContain('Steam: coming June 7, 2027');
+  expect(stores).toContain('Xbox: coming June 7, 2027');
+  expect(stores).not.toContain('store.steampowered.com');
+  // Trailer, every feature from the store description, and the GIFs inside the feature cards.
+  expect(zs).toContain('https://www.youtube-nocookie.com/embed/Y-AQp6ciBdg');
+  for (const heading of ['Story: carry the cure through a dead city', 'Endless: how far can you get?', 'Alone or with friends', 'Use the room', 'Look good while doing it', 'Play it your way']) {
+    expect(zs, heading).toContain(`<h3>${heading}</h3>`);
+  }
+  expect(zs).toContain('Voice chat with push to talk is built in.');
+  expect(zs.match(/class="gl-feature-img"/g)).toHaveLength(5);
+  expect(zs).toContain('src="/ZombSquare/images/customize-colors.gif"');
+  expect(zs.match(/class="gl-shot"/g)).toHaveLength(10);
+  // Its date is the Steam and Xbox launch.
+  const ld = [...zs.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const game = ld.find((d) => d.name === 'ZombSquare');
+  expect(game['@type']).toBe('VideoGame');
+  expect(game.datePublished).toBe('2027-06-07');
+  expect(zs).toContain('Steam and Xbox June 7, 2027');
+  expect(game.trailer.embedUrl).toBe('https://www.youtube.com/embed/Y-AQp6ciBdg');
+  expect(zs).toContain('href="/OurGames/PrivacyPolicy.html#zombsquare"');
+  // Every image and download on the page exists.
+  const urls = new Set([...zs.matchAll(/(?:src|srcset|href|data-gl-full)="(\/ZombSquare\/[^" ]+)/g)].map((m) => m[1]));
+  expect(urls.size).toBeGreaterThan(20);
+  for (const url of urls) {
+    const path = url.includes('.') ? url : url + '.jpg';
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  for (const file of ['ZombSquare-Press-Kit.zip', 'ZombSquare_Logo_1280x560.png', 'ZombSquare_Capsule_920x430.png']) {
+    expect(zs).toContain(`href="/ZombSquare/press/${file}" download`);
+  }
+  // Pages with a release date still have one.
+  const ki = await (await request.get('/Kaleidoscopic-Illusions/')).text();
+  expect(ki).toMatch(/"datePublished":"\d{4}-\d{2}-\d{2}"/);
+});
+
 test('Retro Space Ball shows its itch.io build in a frame', async ({ request }) => {
   const body = await (await request.get('/RetroSpaceBall/')).text();
   expect(body).toContain('<iframe src="https://v6p9d9t4.ssl.hwcdn.net/html/2032191/WebGL_b1.2.0/index.html"');
@@ -273,11 +320,12 @@ test('Our Games lists every published game from the table, and only those', asyn
   expect(body).toMatch(/<h1 class="showcase-title"><strong>OUR GAMES<\/strong><\/h1>/);
   expect(list).toContain('class="showcase-card"');
   expect(list).not.toContain('See all our games');
-  for (const slug of ['Kaleidoscopic-Illusions', 'Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer', 'RetroSpaceBall']) {
+  for (const slug of ['ZombSquare', 'Kaleidoscopic-Illusions', 'Imprecision', 'HGWK', 'Gravity-Balls', 'ZombCube', 'Magnet-Destroyer', 'RetroSpaceBall']) {
     expect(list, slug).toContain(`href="/${slug}/"`);
   }
   expect(list).not.toContain('TestHiddenGame');
-  // Shown in sort order: Kaleidoscopic Illusions (3) before Imprecision (5) before HGWK (10) before Paddle Balls (20).
+  // Shown in sort order: ZombSquare (2) before Kaleidoscopic Illusions (3) before Imprecision (5) before HGWK (10) before Paddle Balls (20).
+  expect(list.indexOf('/ZombSquare/')).toBeLessThan(list.indexOf('/Kaleidoscopic-Illusions/'));
   expect(list.indexOf('/Kaleidoscopic-Illusions/')).toBeLessThan(list.indexOf('/Imprecision/'));
   expect(list.indexOf('/Imprecision/')).toBeLessThan(list.indexOf('/HGWK/'));
   expect(list.indexOf('/HGWK/')).toBeLessThan(list.indexOf('/Gravity-Balls/'));

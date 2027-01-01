@@ -26,7 +26,8 @@ $total = $mmsgStats['total'];
 
 // Release-date switch, in US Central time (the studio's time zone).
 $today = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m-d');
-$released = isset($g['release_date']) && $today >= $g['release_date'];
+// 'released' => true marks a game that is already out without a known date.
+$released = !empty($g['released']) || (!empty($g['release_date']) && $today >= $g['release_date']);
 
 // Showcase pages ('showcase' => true) are other developers' games: they live
 // at /Showcase/<slug>/, sit under the Showcase tab and credit the developer.
@@ -43,7 +44,8 @@ foreach ($g['stores'] as $s) {
     if (isset($s['until']) && $today >= $s['until']) {
         continue;
     }
-    $s['soonOnly'] = isset($s['from']) && $today < $s['from'];
+    // A store with no 'url' yet is shown as "coming soon" ('soon' text) until it has one.
+    $s['soonOnly'] = (isset($s['from']) && $today < $s['from']) || empty($s['url']);
     $visibleStores[] = $s;
 }
 
@@ -59,8 +61,10 @@ $jsonLd = [
     'gamePlatform' => $g['game_platforms'] ?? ['iOS', 'iPadOS'],
     'applicationCategory' => 'Game',
     'genre' => $g['facts']['Genre'] ?? 'Game',
-    'datePublished' => $g['release_date'],
 ];
+if (!empty($g['release_date'])) {
+    $jsonLd['datePublished'] = $g['release_date'];
+}
 // Apps that aren't games ('app_category', e.g. 'EntertainmentApplication') are a MobileApplication.
 if (!empty($g['app_category'])) {
     $jsonLd['@type'] = 'MobileApplication';
@@ -73,7 +77,10 @@ if (!empty($g['trailer']['youtube'])) {
     $jsonLd['trailer'] = ['@type' => 'VideoObject', 'name' => $g['trailer']['title'],
         'embedUrl' => 'https://www.youtube.com/embed/' . $g['trailer']['youtube'],
         'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $g['trailer']['youtube'] . '/hqdefault.jpg',
-        'uploadDate' => $g['release_date'], 'description' => $g['tagline']];
+        'description' => $g['tagline']];
+    if (!empty($g['release_date'])) {
+        $jsonLd['trailer']['uploadDate'] = $g['release_date'];
+    }
 }
 
 /** A store button's icon: templates/store-icons/<type>.svg (brand icons from Simple Icons, CC0). */
@@ -158,13 +165,15 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 <?php if ($isShowcase && !empty($g['developer']['name'])) { $devUrl = unity_safe_url($g['developer']['url'] ?? ''); ?>
     <p class="gl-showcase-credit" id="gl-showcase-credit">Showcase game by <?php echo $devUrl !== '' ? '<a href="' . e($devUrl) . '" target="_blank" rel="noopener">' . e($g['developer']['name']) . '</a>' : e($g['developer']['name']); ?>. <a href="/Showcase/">More showcase games</a></p>
 <?php } ?>
-    <p class="gl-release" id="gl-release"><?php if ($released) { ?>Out now on <?php echo e($g['platforms_label']); ?><?php } else { ?>Coming to <?php echo e($g['platforms_label']); ?> <strong><?php echo e($g['release_label']); ?></strong><?php } ?></p>
+    <p class="gl-release" id="gl-release"><?php if ($released) { ?>Out now on <?php echo e($g['platforms_label']); ?><?php if (!empty($g['release_note'])) { ?>. <?php echo e($g['release_note']); ?><?php } ?><?php } else { ?>Coming to <?php echo e($g['platforms_label']); ?> <strong><?php echo e($g['release_label']); ?></strong><?php } ?></p>
     <div class="gl-stores" id="gl-stores">
 <?php foreach ($visibleStores as $s) {
-    $url = unity_safe_url($s['url']);
+    $url = unity_safe_url($s['url'] ?? '');
     $external = $url !== '' && $url[0] !== '/' ? ' target="_blank" rel="noopener"' : '';
     if ($s['type'] === 'appstore' && $s['soonOnly']) { ?>
       <span class="gl-store gl-store-soon"><img src="/appStore.svg" alt="" width="150" height="50"><span><?php echo e($s['soon']); ?></span></span>
+<?php } elseif ($s['soonOnly']) { ?>
+      <span class="gl-store gl-store-soon gl-store-soon-<?php echo e($s['type']); ?>"><?php echo gl_store_icon($s['type']); ?><span><?php echo e($s['soon']); ?></span></span>
 <?php } elseif ($s['type'] === 'appstore') { ?>
       <a class="gl-store gl-store-badge" href="<?php echo e($url); ?>"<?php echo $external; ?>><img src="/appStore.svg" alt="<?php echo e($s['label']); ?>" width="180" height="60"></a>
 <?php } else {
@@ -209,6 +218,9 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 <?php foreach ($g['features'] as $heading => $items) { ?>
       <div class="gl-feature">
         <h3><?php echo e($heading); ?></h3>
+<?php if (!empty($g['feature_images'][$heading])) { $fi = $g['feature_images'][$heading]; ?>
+        <img class="gl-feature-img" src="<?php echo e($fi['src']); ?>" width="<?php echo (int) $fi['width']; ?>" height="<?php echo (int) $fi['height']; ?>" alt="<?php echo e($fi['alt']); ?>" loading="lazy" decoding="async">
+<?php } ?>
         <ul>
 <?php foreach ($items as $item) { ?>
           <li><?php echo e($item); ?></li>

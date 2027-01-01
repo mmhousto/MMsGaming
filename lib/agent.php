@@ -109,7 +109,8 @@ function agent_game_stores(array $row, ?array $kit): array
     if ($kit) {
         $today = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m-d');
         foreach ($kit['stores'] as $s) {
-            if ($s['type'] === 'discord' || (isset($s['until']) && $today >= $s['until']) || (isset($s['from']) && $today < $s['from'])) {
+            // Skip Discord, stores that aren't open yet (no url, or a 'from' date ahead) and expired ones.
+            if ($s['type'] === 'discord' || empty($s['url']) || (isset($s['until']) && $today >= $s['until']) || (isset($s['from']) && $today < $s['from'])) {
                 continue;
             }
             $url = $s['url'][0] === '/' ? SITE_URL . $s['url'] : $s['url'];
