@@ -5,10 +5,10 @@
     } 
     require_once "config.php";
 
-    $username = $_SESSION['username'];
-    $id = $_SESSION['id'];
-	$ownCursor = $_SESSION['ownCursor'];
-	$cursor = $_SESSION['CursorC'];
+    $username = $_SESSION['username'] ?? null;
+    $id = $_SESSION['id'] ?? null;
+	$ownCursor = $_SESSION['ownCursor'] ?? null;
+	$cursor = $_SESSION['CursorC'] ?? null;
 
 $ownCursor = player_custom($link, $id ?? null)['ownCursor'];
 

@@ -22,7 +22,11 @@ function listPages() {
   return pages.sort();
 }
 
-const PHP_ERROR = /(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|Warning<\/b>:\s+mysqli)/;
+// Any warning, notice or deprecation counts too (PHP 8 prints "Undefined array key" warnings into the page).
+const PHP_ERROR = /(Fatal error|Parse error|Uncaught \w+|You have an error in your SQL syntax|<b>(Warning|Notice|Deprecated)<\/b>:)/;
+
+// The footer prints the year in the studio's timezone, whatever timezone the page itself uses.
+const FOOTER_YEAR = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric' }).format(new Date());
 
 const pages = listPages();
 
@@ -66,7 +70,7 @@ for (const who of ['guest', 'player']) {
             expect(body, `footer address on ${page}`).toContain('3171 S 129th E Ave, Ste A #5197<br>');
             expect(body, `footer phone on ${page}`).toContain('<a href="tel:+1-918-606-2038">(918) 606-2038</a>');
           }
-          expect(body, `footer year on ${page}`).toContain(`© 2019-${new Date().getFullYear()}`);
+          expect(body, `footer year on ${page}`).toContain(`© 2019-${FOOTER_YEAR}`);
           for (const social of ['facebook.com/MMsGamingCo', 'x.com/MMs_Gaming_Co', 'tiktok.com/@mmsgamingco', 'discord.gg/BvEqRUh']) {
             expect(body, `footer ${social} link on ${page}`).toContain(social);
           }

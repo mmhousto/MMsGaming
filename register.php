@@ -9,7 +9,7 @@ $points = $totalPoints = 0;
 $email = $username = $password = $confirm_password = "";
 $ownTrail = $ownBg = $ownImg = $ownCursor = $ownFont = "";
 $lastSet = $cursor = $font = "";
-$username_err = $password_err = $confirm_password_err = "";
+$username_err = $email_err = $password_err = $confirm_password_err = "";
  
 // Processing form data when form is submitted
 if($_SERVER["REQUEST_METHOD"] == "POST"){

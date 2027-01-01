@@ -250,10 +250,10 @@ h2, h3, h4, h5, h6 {
  <div class="row">
     <div class="card">
 <?php
-    $cid = $_POST['cid'];
-    $uid = $_POST['uid'];
-    $date = $_POST['date'];
-    $message = $_POST['message']; 
+    $cid = $_POST['cid'] ?? null;
+    $uid = $_POST['uid'] ?? null;
+    $date = $_POST['date'] ?? null;
+    $message = $_POST['message'] ?? null;
         
     echo "<form method='POST' action='".editComments($link)."'>
             <input type='hidden' name='cid' value='".e($cid)."'>

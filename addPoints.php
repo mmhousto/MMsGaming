@@ -12,7 +12,7 @@
     $mmsgCanAward = empty($_SESSION['lastPointAward']) || ($now - $_SESSION['lastPointAward']) >= 25;
 
     $total = "";
-    $username = $_SESSION['username'];
+    $username = $_SESSION['username'] ?? null;
 
 $mmsgStats = player_stats($link, $username ?? null);
 $points = $mmsgStats['points'];

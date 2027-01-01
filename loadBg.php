@@ -5,13 +5,13 @@
     } 
     require_once "config.php";
 
-    $username = $_SESSION['username'];
-    $bgColor = $_SESSION['BgColor']; 
-    $bgImg = $_SESSION['BgImg'];  
-    $id = $_SESSION['id'];
-	$ownBg = $_SESSION['ownBg'];
-	$ownImg = $_SESSION['ownImg'];
-	$lastSet = $_SESSION['lastSet'];
+    $username = $_SESSION['username'] ?? null;
+    $bgColor = $_SESSION['BgColor'] ?? null; 
+    $bgImg = $_SESSION['BgImg'] ?? null;  
+    $id = $_SESSION['id'] ?? null;
+	$ownBg = $_SESSION['ownBg'] ?? null;
+	$ownImg = $_SESSION['ownImg'] ?? null;
+	$lastSet = $_SESSION['lastSet'] ?? null;
 
 $lastSet = player_custom($link, $id ?? null)['lastSet'];
 
