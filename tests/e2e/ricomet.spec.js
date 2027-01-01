@@ -96,7 +96,7 @@ test('the games privacy policy covers House Flippin\'', async ({ request }) => {
     'purchase history, a user ID, a device ID, product interaction and diagnostic data',
     'On Steam they\'re bought as DLC through Steam, and on Xbox as DLC through the Microsoft Store.',
     'On Xbox, achievements and leaderboards go through the Xbox network',
-    'House Flippin\' has no ads and uses no advertising identifier.',
+    'House Flippin\' and ZombSquare have no ads and use no advertising identifier.',
     'isn\'t in the App Store Kids category',
   ]) expect(text, phrase).toContain(phrase);
   for (const href of ['https://unity.com/legal/privacy-policy', 'https://store.steampowered.com/privacy_agreement/', 'https://privacy.microsoft.com/privacystatement', 'https://www.apple.com/legal/privacy/']) {
