@@ -66,6 +66,7 @@ require_once __DIR__ . '/lib/verify.php';
 require_once __DIR__ . '/lib/unity-games.php';
 require_once __DIR__ . '/lib/browser-games.php';
 require_once __DIR__ . '/lib/showcase.php';
+require_once __DIR__ . '/lib/free-games.php';
 require_once __DIR__ . '/lib/donations.php';
 require_once __DIR__ . '/lib/seo.php';
 require_once __DIR__ . '/lib/agent.php';

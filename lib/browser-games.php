@@ -63,18 +63,3 @@ function browser_games(?string $genre = null): array
     usort($games, fn ($a, $b) => [$b['added'], $a['title']] <=> [$a['added'], $b['title']]);
     return $games;
 }
-
-/** The games as list items, in the same markup as the lists in games.inc.php. */
-function browser_games_list(?string $genre = null): string
-{
-    $html = '';
-    foreach (browser_games($genre) as $g) {
-        $html .= "<li>
-        <a href='" . e($g['url']) . "'><img src='" . e($g['img']) . "' style='max-width:100%;height:200px;' loading='lazy' alt='" . e($g['imgDesc']) . "' title='Play " . e($g['title']) . "'><br>
-        <font size='+3'>" . e($g['title']) . "</font>
-        </a>
-        </li>
-        <br/>";
-    }
-    return $html;
-}
