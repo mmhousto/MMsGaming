@@ -37,6 +37,8 @@ test('llms.txt summarizes the site: games, services, blog, contact', async ({ re
   expect(body).toContain('## Our games');
   expect(body).toContain('- [Ricomet](https://mms-gaming.com/Ricomet/)');
   expect(body).toContain('- [ZombCube](https://mms-gaming.com/ZombCube/)');
+  // A game with stores that aren't open yet (no url) still lists, without them.
+  expect(body).toContain('- [ZombSquare](https://mms-gaming.com/ZombSquare/)');
   expect(body).not.toContain('Join our Discord'); // not a place to play
   expect(body).toContain('Spotlight Combo ($5)');
   expect(body).toContain('## Blog: indie gaming news');

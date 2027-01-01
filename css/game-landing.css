@@ -260,3 +260,30 @@
   .gl-facts dl { grid-template-columns: 1fr; gap: 2px; }
   .gl-facts dd { margin-bottom: 8px; }
 }
+
+/* A picture inside a feature card ('feature_images'), e.g. a GIF from the store page */
+.gl .gl-feature-img { display: block; width: 100%; height: auto; margin: 4px 0 10px; border-radius: 10px; border: 1px solid var(--gl-line); }
+/* A store that isn't open yet ("coming soon") with its brand icon */
+.gl .gl-store-soon svg { opacity: 0.7; }
+
+/* "zsquare" theme (ZombSquare): zombie-square red, the hero's sky blue and the logo's cream, Bungee headings */
+.gl-zsquare {
+  --gl-bg: #121016;
+  --gl-panel: #1c1a22;
+  --gl-line: #34303d;
+  --gl-text: #f4eee0;
+  --gl-muted: #b8b0a3;
+  --gl-cyan: #1ab3f0;
+  --gl-pink: #e8392c;
+  --gl-yellow: #ffd23f;
+}
+.gl-zsquare h1, .gl-zsquare h2, .gl-zsquare h3, .gl-zsquare .gl-tagline { font-family: Bungee, Arial, Helvetica, sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+.gl-zsquare.gl h1 { color: #f4eee0; text-shadow: 3px 3px 0 #b3211a, 0 0 18px rgba(232, 57, 44, 0.45); }
+.gl-zsquare .gl-tagline { text-transform: none; }
+.gl-zsquare .gl-store-primary { background: linear-gradient(135deg, #ff4a3a, #b3211a); color: #fff; box-shadow: 0 0 18px rgba(232, 57, 44, 0.45); }
+.gl-zsquare .gl-store-primary:hover, .gl-zsquare .gl-store-primary:focus { color: #fff; box-shadow: 0 0 26px rgba(232, 57, 44, 0.75); }
+.gl-zsquare .gl-store-ghost:hover, .gl-zsquare .gl-store-ghost:focus { background: rgba(26, 179, 240, 0.15); }
+.gl-zsquare .gl-icon img { border-radius: 18px; box-shadow: 0 0 24px rgba(232, 57, 44, 0.5); }
+.gl-zsquare .gl-video { box-shadow: 0 0 30px rgba(26, 179, 240, 0.25); }
+.gl-zsquare .gl-feature li::before { background: #1ab3f0; box-shadow: 0 0 8px #1ab3f0; }
+.gl-zsquare .gl-feature:nth-child(even) li::before { background: #e8392c; box-shadow: 0 0 8px #e8392c; }
