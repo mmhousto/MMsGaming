@@ -219,8 +219,11 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
       <div class="gl-feature">
         <h3><?php echo e($heading); ?></h3>
 <?php if (!empty($g['feature_images'][$heading])) { $fi = $g['feature_images'][$heading]; ?>
+<?php if (!empty($fi['video'])) { // A looping, silent clip (a GIF made into a small MP4), with a still frame until it plays. ?>
+        <video class="gl-feature-img" src="<?php echo e($fi['video']); ?>" poster="<?php echo e($fi['poster']); ?>" width="<?php echo (int) $fi['width']; ?>" height="<?php echo (int) $fi['height']; ?>" autoplay muted loop playsinline preload="none" aria-label="<?php echo e($fi['alt']); ?>"></video>
+<?php } else { ?>
         <img class="gl-feature-img" src="<?php echo e($fi['src']); ?>" width="<?php echo (int) $fi['width']; ?>" height="<?php echo (int) $fi['height']; ?>" alt="<?php echo e($fi['alt']); ?>" loading="lazy" decoding="async">
-<?php } ?>
+<?php } } ?>
         <ul>
 <?php foreach ($items as $item) { ?>
           <li><?php echo e($item); ?></li>
