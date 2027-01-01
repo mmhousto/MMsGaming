@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../sandbox-storage.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5">
+<title>Tower Defense</title>
+<style>
+html, body { margin: 0; padding: 0; font: 12px/20px Verdana, sans-serif; background: #1A74BA; }
+#td-wrapper { text-align: center; padding: 8px 24px 16px; background: #E0F4FC; }
+#td-board { display: none; font-size: 16px; }
+#td-board canvas#td-canvas { position: relative; background: #fff; border: solid 1px #cdf; }
+#about { color: #fff; padding: 8px 24px; }
+</style>
+</head>
+<body id="tower-defense">
+<div id="wrapper"><div id="td-wrapper">
+  <div id="td-loading">Loading...</div>
+  <div id="td-board"><canvas id="td-canvas"></canvas></div>
+</div>
+</div>
+<div id="about">HTML5 Tower Defense by oldj, MIT License</div>
+<script src="td-pkg-en-min.js"></script>
+<script>
+window.onload = function () {
+  _TD.init("td-board", true);
+  document.getElementById("td-loading").style.display = "none";
+  document.getElementById("td-board").style.display = "block";
+};
+</script>
+</body>
+</html>

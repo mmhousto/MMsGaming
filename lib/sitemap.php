@@ -33,6 +33,9 @@ function sitemap_entries(mysqli $link): array
     foreach (['Free-Games.php', 'IO-Games.php', 'Multiplayer-Games.php', 'FPS-Games.php', 'Car-Games.php', 'Card-Games.php', 'Strategy-Games.php'] as $page) {
         $add('/' . $page, '0.7', [$page]);
     }
+    foreach (browser_games() as $bg) {
+        $add($bg['url'], '0.6', ['Play/' . $bg['slug'] . '/info.php', 'game.php']);
+    }
     foreach (['Store.php', 'Scoreboard.php', 'about.php'] as $page) {
         $add('/' . $page, '0.5', [$page]);
     }
@@ -58,7 +61,7 @@ function sitemap_entries(mysqli $link): array
     // Third-party game pages: every top-level folder with an index.php that isn't ours.
     foreach (glob($root . '/*/index.php') as $index) {
         $slug = basename(dirname($index));
-        if (isset($ours[$slug]) || in_array($slug, ['blog', 'lib', 'templates', 'tests', 'db', 'docs', 'css', 'js', 'social', 'Showcase'], true)) {
+        if (isset($ours[$slug]) || in_array($slug, ['blog', 'lib', 'templates', 'tests', 'db', 'docs', 'css', 'js', 'social', 'Showcase', 'Play', 'browser-games'], true)) {
             continue;
         }
         // Hidden games of ours have a row with published = 0 and a game.php page: leave them out.

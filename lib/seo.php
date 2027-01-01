@@ -78,7 +78,7 @@ function seo_json_ld(array $data): string
 function seo_game_json_ld(array $game, string $canonical, array $storeLinks): string
 {
     $platforms = [];
-    if (in_array($game['play_type'], ['unity', 'unity2019', 'embed', 'launch'], true)) {
+    if (in_array($game['play_type'], ['unity', 'unity2019', 'embed', 'launch', 'sandbox'], true)) {
         $platforms[] = 'Web browser';
     }
     $labels = ['Steam' => 'PC (Steam)', 'Xbox' => 'Xbox', 'itch.io' => 'PC (itch.io)', 'App Store' => 'iOS', 'Google Play' => 'Android'];
@@ -96,6 +96,12 @@ function seo_game_json_ld(array $game, string $canonical, array $storeLinks): st
         'gamePlatform' => array_values(array_unique($platforms)),
         'applicationCategory' => 'Game',
     ];
+    if ($game['play_type'] === 'sandbox') {
+        // Someone else's open-source game: credit its maker, not us.
+        $data['author'] = ['@type' => 'Person', 'name' => $game['developer']];
+        $data['license'] = $game['source'];
+        unset($data['publisher']);
+    }
     if ($game['thumbnail'] !== '') {
         $data['image'] = SITE_URL . $game['thumbnail'];
     }

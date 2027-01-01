@@ -3,6 +3,7 @@ require_once "config.php";
 
 
 function getGames($link) {
+    echo browser_games_list(); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -17,6 +18,7 @@ function getGames($link) {
 }
 
 function getMultGames($link) {
+    echo browser_games_list('Multiplayer'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%Multiplayer%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -31,6 +33,7 @@ function getMultGames($link) {
 }
 
 function getStratGames($link) {
+    echo browser_games_list('Strategy'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%Strategy%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -45,6 +48,7 @@ function getStratGames($link) {
 }
 
 function getIOGames($link) {
+    echo browser_games_list('IO'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%IO%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -59,6 +63,7 @@ function getIOGames($link) {
 }
 
 function getFPSGames($link) {
+    echo browser_games_list('FPS'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%FPS%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -73,6 +78,7 @@ function getFPSGames($link) {
 }
 
 function getCarGames($link) {
+    echo browser_games_list('Car'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%Car%' AND genre NOT LIKE '%Card%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
@@ -87,6 +93,7 @@ function getCarGames($link) {
 }
 
 function getCardGames($link) {
+    echo browser_games_list('Card'); // the games in /Play/, newest first
     $sql = "SELECT title, img, imgDesc FROM games WHERE genre like '%Card%'";
     $result = mysqli_query($link, $sql);
     while ($row = mysqli_fetch_assoc($result)) {
