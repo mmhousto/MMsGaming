@@ -104,6 +104,22 @@ test('the games privacy policy covers House Flippin\'', async ({ request }) => {
   }
 });
 
+test('the games privacy policy covers ZombSquare', async ({ request }) => {
+  const body = await (await request.get('/OurGames/PrivacyPolicy.html')).text();
+  const text = body.replace(/\s+/g, ' ');
+  const row = body.match(/<tr id="zombsquare">([\s\S]*?)<\/tr>/)[1].replace(/\s+/g, ' ');
+  expect(row).toContain('Windows (itch.io); PC (Steam) and Xbox coming soon');
+  expect(row).toContain('voice chat (Unity Gaming Services), cloud save, DLC packs (Steam, Xbox)');
+  expect(body).toContain('<h3 id="zombsquare-data">ZombSquare</h3>');
+  for (const phrase of [
+    'your Steam name on Steam, your gamertag on Xbox, or an anonymous name if you play the itch.io version',
+    'your voice is sent to the other players in your game. We don\'t record it.',
+    'House Flippin\' and ZombSquare have no ads and use no advertising identifier.',
+  ]) expect(text, phrase).toContain(phrase);
+  expect(text).not.toContain('microphone audio');
+  expect(body).toContain('href="https://itch.io/docs/legal/privacy-policy"');
+});
+
 test('the old Kaleidoscopic Illusions policy address goes to the games policy', async ({ request }) => {
   const fs = require('fs');
   const path = require('path');
