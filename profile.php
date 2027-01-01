@@ -10,19 +10,19 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 
 $total = "";
 $secure = "1";
-$username = $_SESSION['username'];
-$rank = $_SESSION['rank'];
-$ownTrail = $_SESSION['ownTrail'];
-$ownBg = $_SESSION['ownBg'];
-$ownImg = $_SESSION['ownImg'];
-$ownFont = $_SESSION['ownFont'];
-$bgColor = $_SESSION['BgColor'];
-$bgImg = $_SESSION['BgImg'];
-$TrailC = $_SESSION['Trail'];
-$CursorC = $_SESSION['CursorC'];
-$font = $_SESSION['Font'];
-$isDonor = $_SESSION['Donor'];
-$id = $_SESSION['id'];
+$username = $_SESSION['username'] ?? null;
+$rank = $_SESSION['rank'] ?? null;
+$ownTrail = $_SESSION['ownTrail'] ?? null;
+$ownBg = $_SESSION['ownBg'] ?? null;
+$ownImg = $_SESSION['ownImg'] ?? null;
+$ownFont = $_SESSION['ownFont'] ?? null;
+$bgColor = $_SESSION['BgColor'] ?? null;
+$bgImg = $_SESSION['BgImg'] ?? null;
+$TrailC = $_SESSION['Trail'] ?? null;
+$CursorC = $_SESSION['CursorC'] ?? null;
+$font = $_SESSION['Font'] ?? null;
+$isDonor = $_SESSION['Donor'] ?? null;
+$id = $_SESSION['id'] ?? null;
 
 if (isset($_GET['box'])) {
   $TrailC = $_GET['box'];
@@ -48,6 +48,8 @@ $bgColor = player_custom($link, $id ?? null)['BgColor'];
 
 $font = player_custom($link, $id ?? null)['Font'];
 
+$email = "";
+$email_err = "";
 $sql6 = "SELECT Email FROM users WHERE username = ?";
 $result12 = db_query($link, $sql6, [$username]);//"SELECT points FROM users WHERE username = $username";
 while($row = mysqli_fetch_assoc($result12)) {
@@ -185,7 +187,7 @@ var bodyColor = document.getElementById("body");
             echo "BgColor : " . js((string) $bgColor) . ", ";
             echo "Trail   : " . js((string) $TrailC) . ", ";
             echo "BgImg   : " . js((string) $bgImg) . ", ";
-            echo "Cursor  : " . js((string) $cursor) . ", ";
+            echo "Cursor  : " . js((string) ($cursor ?? '')) . ", ";
             echo "Font    : " . js((string) $font) . ", ";
             echo "Donor   : " . js((string) $isDonor) . ", ";
             echo "hasTrail: " . js((string) $ownTrail) . ", ";
@@ -827,7 +829,7 @@ if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 ?>
     <div class="accountInfo" align="left">
         <div class="data">
-        <h2>Username:</h2> <p><?php echo htmlspecialchars($username); ?></p>
+        <h2>Username:</h2> <p><?php echo htmlspecialchars((string) $username); ?></p>
         </div>
         <div class="data">
         <h2>Email:</h2> <p><?php echo htmlspecialchars($email); ?></p>

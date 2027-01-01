@@ -47,7 +47,7 @@ $fa = e($footerAssets ?? ($footerBase ?? ''));
   </div>
 <?php } ?>
   <div class="site-footer-bottom">
-    <span>© 2019-<?php echo date('Y'); ?> MM's Gaming Community LLC. All Rights Reserved.</span>
+    <span>© 2019-<?php echo (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y'); ?> MM's Gaming Community LLC. All Rights Reserved.</span>
     <span class="site-footer-legal"><a href="<?php echo $fb; ?>/sitemap.xml">Sitemap</a> <a href="<?php echo $fb; ?>/terms.html">Terms &amp; Conditions</a> <a href="<?php echo e($privacyUrl); ?>">Privacy Policy</a><?php if ($footerSlim) { ?> <a href="<?php echo $fb; ?>/contactform.html">Contact Us!</a><?php } ?></span>
 <?php if ($footerSlim) { include __DIR__ . '/social-icons.php'; } ?>
   </div>
