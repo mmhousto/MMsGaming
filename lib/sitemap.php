@@ -30,8 +30,9 @@ function sitemap_entries(mysqli $link): array
     // Main pages
     $add('/', '1.0', ['index.php', 'templates/studio-services.php', 'templates/my-games-showcase.php', 'lib/agent.php'], $gamesData);
     $add('/Unity-Games.php', '0.9', ['Unity-Games.php', 'templates/my-games-showcase.php'], $gamesData);
+    $freeGamesData = json_encode(free_games($link));
     foreach (['Free-Games.php', 'IO-Games.php', 'Multiplayer-Games.php', 'FPS-Games.php', 'Car-Games.php', 'Card-Games.php', 'Strategy-Games.php'] as $page) {
-        $add('/' . $page, '0.7', [$page]);
+        $add('/' . $page, '0.7', [$page, 'templates/free-games-page.php'], $freeGamesData);
     }
     foreach (browser_games() as $bg) {
         $add($bg['url'], '0.6', ['Play/' . $bg['slug'] . '/info.php', 'game.php']);
