@@ -84,4 +84,7 @@ $tpl = rtrim((string) $game['template_path'], '/');
 </script>
 <?php } elseif ($game['play_type'] === 'embed' && preg_match('#^https://#i', (string) $game['embed_url'])) { ?>
 <iframe src="<?php echo e($game['embed_url']); ?>" width="<?php echo $w; ?>" height="<?php echo $h; ?>" style="border: 0; max-width: 100%;" allowfullscreen loading="lazy" title="<?php echo e($game['title']); ?>"></iframe>
+<?php } elseif ($game['play_type'] === 'sandbox') { ?>
+<iframe id="browser-game" src="/browser-games/<?php echo e($game['slug']); ?>/index.html" sandbox="<?php echo e(BROWSER_GAME_SANDBOX); ?>" allow="autoplay; fullscreen; gamepad" referrerpolicy="no-referrer" style="border: 0; width: 100%; height: <?php echo $h; ?>px;" title="<?php echo e($game['title']); ?>"></iframe>
+<button type="button" class="button" style="margin: 4px; padding: 6px 18px;" onclick="document.getElementById('browser-game').requestFullscreen()">Full screen</button>
 <?php } ?>

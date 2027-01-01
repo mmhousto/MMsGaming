@@ -3,6 +3,7 @@
  * One page for every game in the unity_games table.
  * Each game's folder keeps its address: /HGWK/index.php just sets
  * $gameSlug = 'HGWK' and includes this file. /game.php?slug=HGWK also works.
+ * The free games in /Play/ set $browserGameSlug instead (lib/browser-games.php).
  */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -10,7 +11,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/config.php';
 
 $gameSlug = $gameSlug ?? (string) ($_GET['slug'] ?? '');
-$game = unity_game($link, $gameSlug);
+$game = isset($browserGameSlug) ? browser_game($browserGameSlug) : unity_game($link, $gameSlug);
 if ($game === null) {
     http_response_code(404);
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Game not found</title></head>'
@@ -30,7 +31,7 @@ $rank = $mmsgStats['rank'];
 $total = $mmsgStats['total'];
 
 // Games played right here (the points timer runs while the mouse is over them).
-$playable = in_array($game['play_type'], ['unity', 'unity2019', 'embed'], true);
+$playable = in_array($game['play_type'], ['unity', 'unity2019', 'embed', 'sandbox'], true);
 $launchUrl = $game['play_type'] === 'launch' ? unity_safe_url($game['launch_url'] ?? '') : '';
 $storeLinks = unity_game_store_links($game);
 $pageTitle = 'Play ' . $game['title'] . " for Free | MM's Gaming Community";
