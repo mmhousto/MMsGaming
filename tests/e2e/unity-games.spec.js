@@ -280,6 +280,10 @@ test('ZombSquare: game page with itch.io button, Steam and Xbox coming soon, tra
     expect(zs, heading).toContain(`<h3>${heading}</h3>`);
   }
   expect(zs).toContain('Voice chat with push to talk is built in.');
+  // Cosmetics come from challenges and optional cosmetic DLC packs.
+  expect(zs).not.toContain('None of them costs money.');
+  expect(zs).not.toContain('never bought');
+  expect(zs).toContain('optional cosmetic DLC packs on Steam and Xbox add more');
   // The store GIFs play as small looping, silent MP4s with a poster frame.
   expect(zs.match(/<video class="gl-feature-img" src="\/ZombSquare\/images\/[a-z-]+\.mp4" poster="[^"]+" width="616" height="\d+" autoplay muted loop playsinline/g)).toHaveLength(5);
   expect(zs.match(/class="gl-shot"/g)).toHaveLength(10);

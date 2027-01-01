@@ -65,7 +65,6 @@ return [
         'Look good while doing it' => [
             '40 challenges unlock hats, faces, outfits and more.',
             'They change how you look, never how strong you are.',
-            'None of them costs money.',
         ],
         'Play it your way' => [
             'Change every key and button.',
@@ -114,7 +113,7 @@ return [
         'Website' => 'https://mms-gaming.com/ZombSquare/',
     ],
     'short_description' => 'ZombSquare is a top-down zombie shooter with a blaster in each hand. Carry the cure through ten story levels, or see how far you get in Endless, alone or in cross-platform online co-op with up to four players. Out now on itch.io for Windows, coming to Steam and Xbox June 7, 2027.',
-    'monetization_note' => 'No ads. Cosmetics are unlocked by playing, never bought. Optional DLC packs on Steam and Xbox.',
+    'monetization_note' => 'No ads. Challenges unlock cosmetics as you play, and optional cosmetic DLC packs on Steam and Xbox add more. Cosmetics never change how strong you are.',
     'downloads' => [
         ['label' => 'Full press kit (.zip)', 'detail' => 'Logo, capsule art, icon, 10 screenshots and fact sheet', 'url' => '/ZombSquare/press/ZombSquare-Press-Kit.zip'],
         ['label' => 'Logo', 'detail' => 'PNG, 1280 x 560, transparent', 'url' => '/ZombSquare/press/ZombSquare_Logo_1280x560.png'],
