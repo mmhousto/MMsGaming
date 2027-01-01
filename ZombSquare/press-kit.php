@@ -73,18 +73,18 @@ return [
             'Turn the screen shake down or off. Solo games can run slower.',
         ],
     ],
-    // Pictures inside the feature cards, like the GIFs in the store description.
+    // Moving pictures inside the feature cards: the GIFs from the store description, made into small looping MP4s.
     'feature_images' => [
-        'Story: carry the cure through a dead city' => ['src' => '/ZombSquare/images/quarantine-ward.webp', 'width' => 616, 'height' => 346,
-            'alt' => 'A player with two blasters lights up a quarantine ward full of hospital beds.'],
-        'Endless: how far can you get?' => ['src' => '/ZombSquare/images/swarm.webp', 'width' => 616, 'height' => 346,
-            'alt' => 'A swarm of red zombie squares closes in.'],
-        'Alone or with friends' => ['src' => '/ZombSquare/images/co-op.webp', 'width' => 616, 'height' => 346,
-            'alt' => 'A customized player in a helmet aims two blasters in a dark lab.'],
-        'Use the room' => ['src' => '/ZombSquare/images/dual-blasters.webp', 'width' => 616, 'height' => 346,
-            'alt' => 'The blue player aims one blaster up and one down between zombie squares.'],
-        'Look good while doing it' => ['src' => '/ZombSquare/images/customize-colors.gif', 'width' => 616, 'height' => 250,
-            'alt' => 'Picking colors for the player in the Customize screen.'],
+        'Story: carry the cure through a dead city' => ['video' => '/ZombSquare/images/quarantine-ward.mp4', 'poster' => '/ZombSquare/images/quarantine-ward-poster.jpg',
+            'width' => 616, 'height' => 346, 'alt' => 'A player with two blasters lights up a quarantine ward full of hospital beds.'],
+        'Endless: how far can you get?' => ['video' => '/ZombSquare/images/swarm.mp4', 'poster' => '/ZombSquare/images/swarm-poster.jpg',
+            'width' => 616, 'height' => 346, 'alt' => 'A swarm of red zombie squares closes in.'],
+        'Alone or with friends' => ['video' => '/ZombSquare/images/co-op.mp4', 'poster' => '/ZombSquare/images/co-op-poster.jpg',
+            'width' => 616, 'height' => 346, 'alt' => 'A customized player in a helmet fights zombie squares with two blasters in a dark lab.'],
+        'Use the room' => ['video' => '/ZombSquare/images/dual-blasters.mp4', 'poster' => '/ZombSquare/images/dual-blasters-poster.jpg',
+            'width' => 616, 'height' => 346, 'alt' => 'The blue player aims one blaster up and one down at zombie squares.'],
+        'Look good while doing it' => ['video' => '/ZombSquare/images/customize-colors.mp4', 'poster' => '/ZombSquare/images/customize-colors-poster.jpg',
+            'width' => 616, 'height' => 250, 'alt' => 'Picking colors for the player in the Customize screen.'],
     ],
 
     'screenshots' => [

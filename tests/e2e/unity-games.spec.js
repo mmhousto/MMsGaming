@@ -280,8 +280,8 @@ test('ZombSquare: game page with itch.io button, Steam and Xbox coming soon, tra
     expect(zs, heading).toContain(`<h3>${heading}</h3>`);
   }
   expect(zs).toContain('Voice chat with push to talk is built in.');
-  expect(zs.match(/class="gl-feature-img"/g)).toHaveLength(5);
-  expect(zs).toContain('src="/ZombSquare/images/customize-colors.gif"');
+  // The store GIFs play as small looping, silent MP4s with a poster frame.
+  expect(zs.match(/<video class="gl-feature-img" src="\/ZombSquare\/images\/[a-z-]+\.mp4" poster="[^"]+" width="616" height="\d+" autoplay muted loop playsinline/g)).toHaveLength(5);
   expect(zs.match(/class="gl-shot"/g)).toHaveLength(10);
   // Its date is the Steam and Xbox launch.
   const ld = [...zs.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -292,7 +292,7 @@ test('ZombSquare: game page with itch.io button, Steam and Xbox coming soon, tra
   expect(game.trailer.embedUrl).toBe('https://www.youtube.com/embed/Y-AQp6ciBdg');
   expect(zs).toContain('href="/OurGames/PrivacyPolicy.html#zombsquare"');
   // Every image and download on the page exists.
-  const urls = new Set([...zs.matchAll(/(?:src|srcset|href|data-gl-full)="(\/ZombSquare\/[^" ]+)/g)].map((m) => m[1]));
+  const urls = new Set([...zs.matchAll(/(?:src|srcset|href|poster|data-gl-full)="(\/ZombSquare\/[^" ]+)/g)].map((m) => m[1]));
   expect(urls.size).toBeGreaterThan(20);
   for (const url of urls) {
     const path = url.includes('.') ? url : url + '.jpg';
