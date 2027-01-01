@@ -7,10 +7,10 @@ require_once "../config.php";
 if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
 }
 $total = "";
-$id = $_SESSION['id'];
-$username = $_SESSION['username'];
-$rank = $_SESSION['rank'];
-$donor = $_SESSION['Donor'];
+$id = $_SESSION['id'] ?? null;
+$username = $_SESSION['username'] ?? null;
+$rank = $_SESSION['rank'] ?? null;
+$donor = $_SESSION['Donor'] ?? null;
 $isDonor = player_custom($link, $id ?? null)['Donor'];
 $mmsgStats = player_stats($link, $username ?? null);
 $points = $mmsgStats['points'];

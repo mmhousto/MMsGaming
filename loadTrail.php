@@ -5,10 +5,10 @@
     } 
     require_once "config.php";
 
-    $username = $_SESSION['username'];
-    $id = $_SESSION['id'];
-	$ownTrail = $_SESSION['ownTrail'];
-	$TrailC = $_SESSION['Trail'];
+    $username = $_SESSION['username'] ?? null;
+    $id = $_SESSION['id'] ?? null;
+	$ownTrail = $_SESSION['ownTrail'] ?? null;
+	$TrailC = $_SESSION['Trail'] ?? null;
 
 $ownTrail = player_custom($link, $id ?? null)['ownTrail'];
 

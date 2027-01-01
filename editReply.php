@@ -250,10 +250,10 @@ h2, h3, h4, h5, h6 {
  <div class="row">
     <div class="card">
 <?php
-    $rid = $_POST['rid'];
-    $uid = $_POST['uid'];
-    $date = $_POST['date'];
-    $message = $_POST['message']; 
+    $rid = $_POST['rid'] ?? null;
+    $uid = $_POST['uid'] ?? null;
+    $date = $_POST['date'] ?? null;
+    $message = $_POST['message'] ?? null;
         
     echo "<form method='POST' action='".editReplies($link)."'>
             <input type='hidden' name='rid' value='".e($rid)."'>

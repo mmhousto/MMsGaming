@@ -3,8 +3,8 @@
     require_once "config.php";
 
     $total = "";
-    $username = $_SESSION['username'];
-    $rank = $_SESSION['rank'];
+    $username = $_SESSION['username'] ?? null;
+    $rank = $_SESSION['rank'] ?? null;
 
 $mmsgStats = player_stats($link, $username ?? null);
 $points = $mmsgStats['points'];

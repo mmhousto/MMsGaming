@@ -5,10 +5,10 @@
     } 
     require_once "config.php";
 
-    $username = $_SESSION['username'];
-    $id = $_SESSION['id'];
-	$ownFont = $_SESSION['ownFont'];
-	$font = $_SESSION['Font'];
+    $username = $_SESSION['username'] ?? null;
+    $id = $_SESSION['id'] ?? null;
+	$ownFont = $_SESSION['ownFont'] ?? null;
+	$font = $_SESSION['Font'] ?? null;
 
 $ownFont = player_custom($link, $id ?? null)['ownFont'];
 

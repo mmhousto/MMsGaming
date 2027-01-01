@@ -4,7 +4,7 @@ session_start();
 require_once "config.php";
 include 'comments.inc.php';
 
-$username = $_SESSION['username'];
+$username = $_SESSION['username'] ?? null;
 
 date_default_timezone_set('America/Chicago');
 
@@ -253,6 +253,7 @@ h2, h3, h4, h5, h6 {
     <div class="card">
 <?php
 
+$rid = $cid = null;
 if (isset($_POST['replyR'])) {
     $rid = $_POST['rid'];
     $cid = $_POST['cid'];
