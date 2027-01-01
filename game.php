@@ -153,33 +153,19 @@ $landingUrl = unity_safe_url($gameLandingUrl ?? '');
 <script>(function(d,e,s){if(d.getElementById("likebtn_wjs"))return;a=d.createElement(e);m=d.getElementsByTagName(e)[0];a.async=1;a.id="likebtn_wjs";a.src=s;m.parentNode.insertBefore(a, m)})(document,"script","//w.likebtn.com/js/w/widget.js");</script>
 <!-- LikeBtn.com END -->
 <br>
-<div class="desc-box" id="game-description">
-    <h1><strong><?php echo $playable ? 'Play ' . e($game['title']) . ' for Free' : e($game['title']); ?></strong></h1>
-    <?php echo unity_game_paragraphs($game['description']); ?>
-<?php if (trim((string) $game['how_to_play']) !== '') { ?>
-    <h2><strong>How to play <?php echo e($game['title']); ?></strong></h2>
-    <?php echo unity_game_paragraphs($game['how_to_play']); ?>
-<?php } ?>
-<?php if ($controls = unity_game_controls($game)) { ?>
-    <h2><strong><?php echo e($game['title']); ?> Controls</strong></h2>
-    <ul class="col-lg-12" style="column-count: 1; text-align: left; font-size: 18px;">
-<?php foreach ($controls as [$keys, $action]) { ?>
-        <li><?php foreach ($keys as $k) { echo '<kbd>' . e($k) . '</kbd>&nbsp;'; } ?><?php echo e($action); ?></li>
-<?php } ?>
-    </ul>
-<?php } ?>
-<?php if (trim((string) $game['tips']) !== '') { ?>
-    <h3><strong><?php echo e($game['title']); ?> Tips</strong></h3>
-    <?php echo unity_game_paragraphs($game['tips']); ?>
-<?php } ?>
-<?php if (trim((string) ($game['credits'] ?? '')) !== '') { ?>
-    <h3><strong>Credits</strong></h3>
-    <?php echo unity_game_paragraphs($game['credits']); ?>
-<?php } ?>
-<?php if (trim((string) $game['privacy_url']) !== '') { ?>
-    <p style="text-align: left;"><a href="<?php echo e($game['privacy_url']); ?>"><?php echo e($game['title']); ?> privacy policy</a></p>
-<?php } ?>
-</div>
+<?php
+$details = [
+    'title' => $game['title'],
+    'heading' => $playable ? 'Play ' . $game['title'] . ' for Free' : $game['title'],
+    'description' => unity_game_paragraphs($game['description']),
+    'how_to_play' => unity_game_paragraphs($game['how_to_play']),
+    'controls' => game_text_control_groups($game['controls']),
+    'tips' => unity_game_paragraphs($game['tips']),
+    'credits' => game_credits_html($game['credits'] ?? ''),
+    'privacy_url' => trim((string) $game['privacy_url']),
+];
+include __DIR__ . '/templates/game-details.php';
+?>
 <br>
 <!-- square -->
 <ins class="adsbygoogle"

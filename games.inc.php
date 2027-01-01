@@ -12,16 +12,18 @@ function getSelectedGame($link, $gid) {
         <span class='likebtn-wrapper' data-theme='drop' data-ef_voting='wobble'></span>
         <!-- LikeBtn.com END -->
         <br>
-        <div class='desc-box'>;
-          <h1><strong>Play ".$row['title']." with Friends</strong></h1>
-          <p style='text-align: left;'>".$row['Description']."</p>
-          <h2><strong>How to play ".$row['title']."</strong></h2>
-          <p style='text-align: left;''>".$row['HowToPlay']."</p>
-          <h2><strong>".$row['title']." Controls</strong></h2>
-          ".$row['Controls']."
-          <h3><strong>".$row['title']." Tips</strong></h3>
-          <p>".$row['Tips']."</p>
-        </div>";
+";
+        $multiplayer = stripos((string) $row['genre'], 'Multiplayer') !== false;
+        $details = [
+            'title' => $row['title'],
+            'heading' => 'Play ' . preg_replace('/ with friends$/i', '', $row['title']) . ($multiplayer ? ' with Friends' : ' for Free'),
+            'description' => game_html_paragraphs($row['Description']),
+            'how_to_play' => game_html_paragraphs($row['HowToPlay']),
+            'controls' => game_html_control_groups($row['Controls']),
+            'tips' => game_html_paragraphs($row['Tips']),
+            'credits' => '',
+        ];
+        include __DIR__ . '/templates/game-details.php';
       }
 }
 

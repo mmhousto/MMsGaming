@@ -9,7 +9,7 @@ test('HGWK (Unity 2019 player) keeps its address and loads from the table', asyn
   expect(body).toContain('<title>Play Have Gun, Will Kill for Free | MM&#039;s Gaming Community</title>');
   expect(body).toContain('<script src="/HGWK/Build/UnityLoader.js"></script>');
   expect(body).toContain('UnityLoader.instantiate("gameContainer", "\\/HGWK\\/Build\\/HGWK.json", {onProgress: UnityProgress})');
-  expect(body).toContain('<kbd>WASD</kbd>&nbsp;to move');
+  expect(body).toMatch(/<kbd>W<\/kbd> <kbd>A<\/kbd> <kbd>S<\/kbd> <kbd>D<\/kbd><\/span><\/span>\s*<span class="gd-action">Move<\/span>/);
   expect(body).toContain('<link rel="canonical" href="https://mms-gaming.com/HGWK/">');
 });
 
@@ -24,7 +24,7 @@ test('Paddle Balls (modern Unity player) builds the right file names', async ({ 
   expect(body).toContain('"WebGl.wasm"');
   expect(body).toContain('"WebGl.loader.js"');
   expect(body).toContain('<a href="/GravBallsPrivacyPolicy.html">Paddle Balls privacy policy</a>');
-  expect(body).toContain('<kbd>A</kbd>&nbsp;<kbd>D</kbd>&nbsp;to move paddle');
+  expect(body).toMatch(/<kbd>A<\/kbd> <kbd>D<\/kbd><\/span><\/span>\s*<span class="gd-action">Move paddle<\/span>/);
   // No longer on Google Play; itch.io and the App Store instead.
   expect(body).not.toContain('play.google.com');
   expect(body).toContain('href="https://mms-gaming-co.itch.io/paddle-balls"');
