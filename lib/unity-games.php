@@ -78,20 +78,6 @@ function unity_game_store_links(array $game): array
     return $links;
 }
 
-/** Controls text ("KEY | action" per line) as [[keys, action], ...]. */
-function unity_game_controls(array $game): array
-{
-    $controls = [];
-    foreach (preg_split('/\r?\n|\\\\n/', (string) ($game['controls'] ?? '')) as $line) {
-        if (trim($line) === '') {
-            continue;
-        }
-        [$keys, $action] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
-        $controls[] = [preg_split('/\s+/', $keys), $action];
-    }
-    return $controls;
-}
-
 /** Plain text with blank-line paragraphs, escaped, as <p> tags. */
 function unity_game_paragraphs(?string $text): string
 {

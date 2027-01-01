@@ -28,6 +28,10 @@ Every game must pass all of these. If one is unclear, leave the game out.
 3. Copy an existing `Play/<slug>/index.php` and `info.php` and change them.
    `genre` uses the list words (Multiplayer, IO, Strategy, FPS, Car, Card);
    anything else shows only under all games. `added` is the date, YYYY-MM-DD.
+   `controls` is one control per line, `KEYS | what they do`, for example
+   `W A S D | move`, `LEFT RIGHT | steer`, `SPACE | jump` or `CLICK | shoot`.
+   Spaces separate keys and `/` means "or" (`WASD/Left Stick | move`). The page
+   draws the keys (`lib/game-details.php`), so leave out quotes and HTML.
 4. Save a 600x400 picture of the game being played as `Play/<slug>/cover.webp`.
 5. Play it at `/Play/<slug>/`, then run `npx playwright test browser-games`.
 

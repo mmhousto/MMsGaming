@@ -1,0 +1,88 @@
+/* The "about this game" box under every game (templates/game-details.php).
+   Game pages style p, h1-h6, ul and kbd directly; those rules are undone here. */
+.gd {
+  width: 90%;
+  max-width: 1320px;
+  margin: 15px auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 25px;
+  color: #111;
+  text-align: left;
+}
+.gd, .gd * { box-sizing: border-box; }
+.gd h1, .gd h2, .gd h3, .gd p { width: auto; }
+.gd p { max-width: 70ch; margin: 0 0 12px; font-size: 1.05rem; line-height: 1.6; }
+.gd p:last-child { margin-bottom: 0; }
+.gd .gd-title { margin: 0 0 10px; font-size: 2.1rem; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.gd .gd-lead p { max-width: 80ch; font-size: 1.15rem; }
+.gd h2 { margin: 0 0 10px; font-size: 1.35rem; font-weight: bold; line-height: 1.25; }
+
+.gd-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+/* Words on the left, controls on the right; controls come first on phones. */
+.gd-controls { order: 2; }
+
+.gd-controls, .gd-tips { padding: 20px; border-radius: 18px; }
+.gd-controls { background: #f2f8ff; border: 2px solid #38b6ff; }
+.gd-tips { margin-top: 20px; background: #fff6d6; }
+.gd .gd-controls h3 { margin: 18px 0 2px; font-size: 1.1rem; font-weight: bold; line-height: 1.25; }
+.gd .gd-controls h2 + h3 { margin-top: 0; }
+
+.gd-controls ul { columns: auto; margin: 0; padding: 0; list-style: none; text-align: left; }
+.gd-controls li {
+  display: grid;
+  grid-template-columns: minmax(150px, 2fr) 3fr;
+  gap: 4px 16px;
+  align-items: center;
+  width: auto;
+  padding: 9px 0;
+  border-top: 1px solid #c9e2f5;
+}
+.gd-controls li:first-child { border-top: 0; }
+.gd-action { font-size: 1.05rem; line-height: 1.4; overflow-wrap: anywhere; }
+.gd-action:first-child { grid-column: 1 / -1; }
+.gd-keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #50596b; font-size: 0.95rem; }
+.gd-combo { display: inline-flex; gap: 4px; }
+/* Arrow names for screen readers. */
+.gd-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gd kbd {
+  display: inline-block;
+  min-width: 32px;
+  padding: 7px 9px;
+  border: 1px solid #8fa3b8;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 0 #8fa3b8;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.gd p kbd, .gd .gd-action kbd { min-width: 0; padding: 3px 6px; font-size: 0.85em; }
+
+.gd-credits { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ccc; }
+.gd .gd-credits h2 { font-size: 1.05rem; margin-bottom: 4px; }
+.gd .gd-credits p { max-width: none; margin-bottom: 4px; color: #444; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .gd-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .gd-controls { order: 0; }
+}
+@media (max-width: 620px) {
+  .gd { width: calc(100% - 20px); padding: 18px 14px; border-radius: 18px; }
+  .gd .gd-title { font-size: 1.6rem; }
+  .gd .gd-lead p { font-size: 1.05rem; }
+  .gd-controls, .gd-tips { padding: 14px; }
+  .gd-controls li { grid-template-columns: 130px minmax(0, 1fr); gap: 4px 12px; }
+  .gd .gd-keys kbd { min-width: 29px; padding: 7px; }
+}
