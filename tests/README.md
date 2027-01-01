@@ -13,6 +13,7 @@ check is green, because Hostinger deploys `master` straight to the live site.
 | `e2e/accounts.spec.js` | Sign-up, login, logout, username rules, sign-up error messages |
 | `e2e/points.spec.js` | Only logged-in players earn points; at most once per 25 seconds |
 | `e2e/store.spec.js` | Buying each item, prices, "Already Own", simultaneous purchases, input checks |
+| `e2e/free-games.spec.js` | Free Games and category pages: right games listed, search, sort, "Show more", phone layout |
 | `e2e/comments.spec.js` | Posting, editing, deleting comments; no posting as someone else |
 | `e2e/security.spec.js` | Email change, SQL in usernames, script injection, no password in config |
 
