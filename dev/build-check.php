@@ -53,8 +53,8 @@ header("Content-Security-Policy: default-src 'self'; connect-src 'none'; script-
 
   <div class="dp-card dp-setting">
     <div>
-      <h2 style="margin:0 0 4px">Check every build by itself</h2>
-      <p style="margin:0"><?= e($pro['name']) ?> runs on your computer or build server and stops a bad upload before it happens.</p>
+      <h2 style="margin:0 0 4px">Check all your builds in one go</h2>
+      <p style="margin:0"><?= e($pro['name']) ?> is an app for your computer. Drop in several builds, save reports for your team, and add the same checks to your build server.</p>
     </div>
     <a class="dp-btn" href="downloads#build-preflight">See the <?= e(dev_money($pro['price'])) ?> version</a>
   </div>
