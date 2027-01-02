@@ -141,6 +141,12 @@ VALUES ('Ricomet', 'Ricomet', 'A one-finger neon arcade roguelite. Coming to iOS
   'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Coming to the App Store January 4, 2027. Play the TestFlight beta now.',
   1, 1);
 
+-- Row update from db/migrations/040_ricomet_dateless.sql
+UPDATE unity_games SET
+  tagline = 'A one-finger neon arcade roguelite for iPhone and iPad.',
+  meta_description = 'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Drag, release and ricochet through waves, bosses and wild upgrade builds.'
+WHERE slug = 'Ricomet';
+
 -- Row update from db/migrations/027_imprecision_links.sql
 UPDATE unity_games SET
   steam_url = 'https://store.steampowered.com/app/2466820/Imprecision/',

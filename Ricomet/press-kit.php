@@ -10,13 +10,13 @@ return [
     'full_title' => 'Ricomet',
     'tagline' => 'Drag. Release. Ricochet.',
     'subtitle' => 'A one-finger neon arcade roguelite for iPhone and iPad.',
-    'meta_description' => 'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Drag, release and ricochet through waves, bosses and wild upgrade builds. Coming to the App Store January 4, 2027. Play the TestFlight beta now.',
+    'meta_description' => 'Ricomet is a retro neon arcade roguelite for iPhone and iPad. Drag, release and ricochet through waves, bosses and wild upgrade builds.',
     'theme' => 'neon',
 
     // Release: before this date the page shows the beta and "coming soon";
     // from this date (US Central time) it shows the App Store button instead.
-    'release_date' => '2027-01-04',
-    'release_label' => 'January 4, 2027',
+    'release_date' => '2027-01-11',
+    'release_label' => 'January 11, 2027',
     'platforms_label' => 'iOS',
 
     'hero' => ['base' => '/Ricomet/images/keyart', 'width' => 1200, 'height' => 514,
@@ -26,9 +26,9 @@ return [
     // Store buttons at the top. 'until' hides a button from that date,
     // 'from' shows it only from that date (and 'soon' is shown before it).
     'stores' => [
-        ['type' => 'testflight', 'label' => 'Play the beta on TestFlight', 'url' => 'https://testflight.apple.com/join/Zy8x9raz', 'until' => '2027-01-04'],
-        ['type' => 'appstore', 'label' => 'Download on the App Store', 'url' => 'https://apps.apple.com/app/id6839930359', 'from' => '2027-01-04',
-            'soon' => 'On the App Store January 4, 2027'],
+        ['type' => 'testflight', 'label' => 'Play the beta on TestFlight', 'url' => 'https://testflight.apple.com/join/Zy8x9raz', 'until' => '2027-01-11'],
+        ['type' => 'appstore', 'label' => 'Download on the App Store', 'url' => 'https://apps.apple.com/app/id6839930359', 'from' => '2027-01-11',
+            'soon' => 'On the App Store January 11, 2027'],
         ['type' => 'discord', 'label' => 'Join our Discord', 'url' => 'https://discord.gg/BvEqRUh'],
     ],
 
@@ -78,7 +78,7 @@ return [
         'Title' => 'Ricomet',
         'Developer' => 'Morgan Houston',
         'Publisher' => "MM's Gaming Community LLC",
-        'Release date' => 'January 4, 2027',
+        'Release date' => 'January 11, 2027',
         'Platforms' => 'iPhone and iPad (iOS)',
         'Genre' => 'Action, Roguelite, Retro, Arcade',
         'Price' => 'Free, with optional in-app purchases',
