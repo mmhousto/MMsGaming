@@ -6,6 +6,10 @@ require_once __DIR__ . '/../templates/dev-layout.php';
 
 $acct = dev_require_login($link);
 $serviceKey = (string) ($_POST['service'] ?? $_GET['service'] ?? 'spotlight');
+if (dev_is_product($serviceKey)) {
+    header('Location: products.php');
+    exit;
+}
 if (!dev_service($serviceKey)) {
     $serviceKey = 'spotlight';
 }

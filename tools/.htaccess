@@ -1,0 +1,9 @@
+# tools.mms-gaming.com: a short address for the developer portal's tools. This
+# folder is its web root. Accounts and payments stay on dev.mms-gaming.com, so
+# customers sign in at one place. The redirects are temporary (302), so browsers
+# don't remember them if this becomes a site of its own.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^build-check/?$ https://dev.mms-gaming.com/build-check [R=302,L]
+RewriteRule ^ https://dev.mms-gaming.com/downloads [R=302,L]
+</IfModule>

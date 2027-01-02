@@ -33,6 +33,15 @@
  * is also sold to local businesses on its own landing page (sites/).
  * How the pages are built and hosted: docs/client-websites.md.
  *
+ * Downloads (DEV_PRODUCTS, dev/products.php) are files people buy and get at
+ * once: the same accounts, orders and payments, but PayPal's confirmed notice
+ * completes the order by itself and nobody has any work to do. The files are
+ * never in this repository, which is public. Upload them to dev_product_dir();
+ * until a product's file is there, its page says "Coming soon" and it can't be
+ * bought.
+ *   DEV_PRODUCT_DIR  where the files are (default: mmsg-products, in the folder
+ *                    above the website folder)
+ *
  * The live server runs PHP 8.3.
  */
 
@@ -137,6 +146,41 @@ const DEV_SERVICES = [
     ],
 ];
 
+/*
+ * Files for sale, by the same kind of key as DEV_SERVICES (no key may be in both).
+ * 'file' is the name in dev_product_dir(); buyers always get the newest version.
+ */
+const DEV_PRODUCTS = [
+    'build-preflight' => [
+        'name' => 'Game Build Preflight', 'group' => 'Downloads', 'price' => '19.00', 'dates' => 'target',
+        'file' => 'Game-Build-Preflight.zip',
+        'for' => 'For game developers',
+        'summary' => 'Check every build before you upload it: store rules, leaked keys and files that should not ship.',
+        'points' => [
+            'Double-click one file and drop your builds on it: nothing to install',
+            'Checks many builds in one go and opens Brotli files too',
+            'Hide the checks you don’t need, and save reports to keep or send',
+            'Works offline: your builds never leave your computer',
+            'A command for build servers is included, with an example for GitHub Actions',
+        ],
+        'needs_text' => 'For Windows, macOS and Linux with a current version of Chrome, Edge or Firefox. The command for build servers needs Node.js 20.12 or newer. One studio, any number of your own games.',
+    ],
+    'unity-csharp-quiz-bank' => [
+        'name' => 'Unity C# Quiz Bank', 'group' => 'Downloads', 'price' => '15.00', 'dates' => 'target',
+        'file' => 'Unity-CSharp-Quiz-Bank.zip',
+        'for' => 'For game programming teachers',
+        'summary' => '100 multiple-choice questions in four versions each, ready to print or import.',
+        'points' => [
+            'Ten units, from variables to Unity physics, with ten questions each',
+            'Versions A to D make copying hard and give you quizzes for retakes',
+            'PDF quizzes and answer keys with a short reason for every answer',
+            'Import files for Canvas (QTI) and Moodle (GIFT), plus a CSV',
+            'For every code question, we ran the code to get the answer',
+        ],
+        'needs_text' => 'One teacher, all of your own classes. Written with the help of AI. Not made or approved by Unity Technologies.',
+    ],
+];
+
 /** Order statuses, in order, with what the developer sees. */
 const DEV_STATUSES = [
     'quote_requested' => 'Quote requested',
@@ -211,7 +255,45 @@ function dev_money(?string $amount): string
 
 function dev_service(string $key): ?array
 {
-    return DEV_SERVICES[$key] ?? null;
+    return DEV_SERVICES[$key] ?? DEV_PRODUCTS[$key] ?? null;
+}
+
+/** Is this a download rather than a service? */
+function dev_is_product(string $key): bool
+{
+    return isset(DEV_PRODUCTS[$key]);
+}
+
+function dev_product_dir(): string
+{
+    return rtrim(defined('DEV_PRODUCT_DIR') ? DEV_PRODUCT_DIR : dirname(__DIR__, 2) . '/mmsg-products', '/');
+}
+
+/** The product's file on the server, or null while it hasn't been uploaded. */
+function dev_product_path(string $key): ?string
+{
+    $file = DEV_PRODUCTS[$key]['file'] ?? null;
+    $path = $file !== null ? dev_product_dir() . '/' . $file : '';
+    return $path !== '' && is_file($path) && is_readable($path) ? $path : null;
+}
+
+/** May the owner of this order download its product? Only after a confirmed payment, and not after a refund. */
+function dev_can_download(array $order): bool
+{
+    return dev_is_product($order['service']) && $order['paid_at'] !== null
+        && !in_array($order['status'], ['refunded', 'cancelled'], true);
+}
+
+/** Start an order for a download. An unpaid order for the same product is used again. */
+function dev_order_product(mysqli $link, array $acct, string $key): array
+{
+    $res = db_query($link, 'SELECT * FROM dev_orders WHERE account_id = ? AND service = ? AND status = ? AND amount = ? ORDER BY id DESC LIMIT 1',
+        [(int) $acct['id'], $key, 'awaiting_payment', DEV_PRODUCTS[$key]['price']]);
+    $open = $res ? mysqli_fetch_assoc($res) : null;
+    return $open ?: dev_create_order($link, $acct, [
+        'service' => $key, 'game_title' => '1 license', 'game_url' => '', 'press_kit_url' => '', 'trailer_urls' => [],
+        'go_live_date' => null, 'go_live_end' => null, 'details' => '',
+    ], null);
 }
 
 /**
@@ -288,6 +370,9 @@ function dev_order_words(string $serviceKey): array
 {
     if (dev_is_website($serviceKey)) {
         return ['subject' => 'Website for', 'link' => 'Current website or page', 'kit' => 'Files', 'date' => 'Preview ready by', 'customer' => 'Customer'];
+    }
+    if (dev_is_product($serviceKey)) {
+        return ['subject' => 'Quantity', 'link' => '', 'kit' => 'Files', 'date' => 'Delivery', 'customer' => 'Customer'];
     }
     return ['subject' => 'Game', 'link' => 'store page', 'kit' => 'Press kit', 'date' => 'Go live', 'customer' => 'Developer'];
 }
@@ -831,6 +916,9 @@ function dev_order_event(mysqli $link, int $orderId, string $status, string $not
 /** The order's go-live dates as text: "Wed, Dec 24, 2026" or "Wed, Dec 24 – Tue, Dec 30, 2026". */
 function dev_order_dates(array $order): string
 {
+    if (dev_is_product((string) ($order['service'] ?? ''))) {
+        return 'Instant download';
+    }
     if (empty($order['go_live_date'])) {
         return 'No date set';
     }
@@ -846,7 +934,7 @@ function dev_validate_order(string $serviceKey, array $in, ?array $file): array
 {
     $svc = dev_service($serviceKey);
     $errors = [];
-    if ($svc === null) {
+    if ($svc === null || dev_is_product($serviceKey)) { // downloads are bought on dev/products.php
         return [[], ['service' => 'Choose a service.']];
     }
     $o = [
@@ -1185,9 +1273,10 @@ function dev_handle_ipn(mysqli $link, string $rawBody, array $ipn): string
             return 'wrong-amount';
         }
         $now = date('Y-m-d H:i:s');
+        $product = dev_is_product($order['service']);
         try {
             db_query($link, 'UPDATE dev_orders SET status = ?, txn_id = ?, paid_amount = ?, payer_email = ?, paid_at = ?, updated_at = ? WHERE id = ? AND txn_id IS NULL', [
-                'paid', $txn, (string) $paid, substr((string) ($ipn['payer_email'] ?? ''), 0, 255), $now, $now, (int) $order['id'],
+                $product ? 'completed' : 'paid', $txn, (string) $paid, substr((string) ($ipn['payer_email'] ?? ''), 0, 255), $now, $now, (int) $order['id'],
             ]);
         } catch (mysqli_sql_exception $e) {
             if ((int) $e->getCode() === 1062) {
@@ -1199,12 +1288,31 @@ function dev_handle_ipn(mysqli $link, string $rawBody, array $ipn): string
             return 'duplicate';
         }
         $order = dev_order($link, (int) $order['id']);
-        dev_order_event($link, (int) $order['id'], 'paid', 'Payment of ' . dev_money((string) $paid) . ' received through PayPal. Work starts within 24 hours.');
-        dev_send_paid_emails($link, $order);
+        dev_order_event($link, (int) $order['id'], $product ? 'completed' : 'paid', 'Payment of ' . dev_money((string) $paid) . ' received through PayPal. '
+            . ($product ? 'Your download is ready.' : 'Work starts within 24 hours.'));
+        $product ? dev_send_product_emails($link, $order) : dev_send_paid_emails($link, $order);
         return 'paid';
     } catch (Throwable $t) {
         error_log('MMsGaming: developer portal payment failed: ' . $t->getMessage());
         return 'error';
+    }
+}
+
+/** After a download is paid: the link to the buyer and a note to the studio. */
+function dev_send_product_emails(mysqli $link, array $order): void
+{
+    $acct = dev_account($link, (int) $order['account_id']);
+    if (!$acct) {
+        return;
+    }
+    $name = DEV_PRODUCTS[$order['service']]['name'];
+    dev_mail($acct['email'], 'Your download: ' . $name . ' (' . $order['ref'] . ')', '<p>Hi ' . e($acct['name']) . ',</p>'
+        . '<p>Thanks! We received your payment of <strong>' . e(dev_money($order['paid_amount'])) . '</strong> and your download is ready.</p>'
+        . '<p><a href="' . e(DEV_URL) . '/order.php?ref=' . e($order['ref']) . '">Download ' . e($name) . '</a></p>'
+        . '<p>Sign in with this email address. The link keeps working, and you always get the newest version there.</p>');
+    foreach (dev_admin_emails() as $admin) {
+        dev_mail($admin, 'Sold: ' . $name . ' (' . $order['ref'] . ', ' . dev_money($order['paid_amount']) . ')',
+            '<p>' . e($acct['name']) . ' (' . e($acct['email']) . ') bought ' . e($name) . '. There is nothing to do: the download was delivered by itself.</p>');
     }
 }
 

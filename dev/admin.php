@@ -71,7 +71,7 @@ if ($order):
 </div>
 <div class="dp-order">
   <div>
-    <?php if ($order['paid_at'] !== null): ?>
+    <?php if ($order['paid_at'] !== null && !dev_is_product($order['service'])): ?>
       <div class="dp-card">
         <div class="dp-setting"><h2 style="margin:0">Prompt for Claude</h2><button type="button" class="dp-btn dp-btn-sm" data-copy="#prompt">Copy prompt</button></div>
         <p class="dp-muted dp-small">Paste it into a new Claude Code session on the MMsGaming repository.</p>

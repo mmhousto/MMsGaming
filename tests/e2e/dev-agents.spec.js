@@ -13,12 +13,12 @@ test('robots.txt opens the home page and its agent files only, and names the sit
   expect(body).not.toContain('.php');
 });
 
-test('sitemap.xml lists the home page, apart from the main site’s', async ({ request }) => {
+test('sitemap.xml lists the public pages, apart from the main site’s', async ({ request }) => {
   const res = await request.get('/dev/sitemap.xml');
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('application/xml');
   const xml = await res.text();
-  expect(xml.match(/<loc>[^<]+<\/loc>/g)).toEqual([`<loc>${DEV}/</loc>`]);
+  expect(xml.match(/<loc>[^<]+<\/loc>/g)).toEqual([`<loc>${DEV}/</loc>`, `<loc>${DEV}/build-check</loc>`, `<loc>${DEV}/downloads</loc>`]);
   expect(xml).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain(DEV);
 });

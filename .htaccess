@@ -22,6 +22,10 @@ RewriteRule ^dev(/(.*))?$ https://dev.mms-gaming.com/$2 [R=301,L,QSA]
 RewriteCond %{HTTP_HOST} ^(www\.)?mms-gaming\.com$ [NC]
 RewriteRule ^sites(/(.*))?$ https://sites.mms-gaming.com/$2 [R=301,L,QSA]
 
+# And /tools/ is tools.mms-gaming.com, which leads to the portal's tools.
+RewriteCond %{HTTP_HOST} ^(www\.)?mms-gaming\.com$ [NC]
+RewriteRule ^tools(/(.*))?$ https://tools.mms-gaming.com/$2 [R=302,L,QSA]
+
 # The sitemap is built from the site itself (sitemap.php).
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 

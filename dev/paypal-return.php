@@ -17,7 +17,7 @@ dev_page_start('Thanks for your order', ['account' => dev_current($link)]);
 <div class="dp-narrow">
   <div class="dp-card">
     <h1>Thanks for your order!</h1>
-    <p>PayPal is confirming your payment. Once it does, we’ll email you a confirmation and start on your order within 24 hours.</p>
+    <p>PayPal is confirming your payment. Once it does, we’ll email you a confirmation with what happens next.</p>
     <p><a class="dp-btn" href="dashboard.php">Track your order</a></p>
   </div>
 </div>

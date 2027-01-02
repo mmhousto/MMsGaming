@@ -1,7 +1,7 @@
 <?php
 /*
  * dev.mms-gaming.com/sitemap.xml (see .htaccess): the portal's public pages.
- * That is only the home page; the rest are account, order and payment pages,
+ * the home page, the free build check and the downloads; the rest are account, order and payment pages,
  * which are noindex. Dates work as on the main site (lib/sitemap.php), under
  * the full address so they can't be mixed up with the main site's pages.
  */
@@ -13,6 +13,8 @@ header_register_callback(fn () => header_remove('Set-Cookie'));
 
 $entries = [
     DEV_URL . '/' => ['files' => [__DIR__ . '/index.php'], 'data' => json_encode(DEV_SERVICES)],
+    DEV_URL . '/build-check' => ['files' => [__DIR__ . '/build-check.php', __DIR__ . '/js/build-check.js'], 'data' => ''],
+    DEV_URL . '/downloads' => ['files' => [__DIR__ . '/products.php'], 'data' => json_encode(DEV_PRODUCTS)],
 ];
 $lastmods = sitemap_lastmods($link, $entries);
 

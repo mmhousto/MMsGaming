@@ -11,6 +11,10 @@ RewriteRule ^(.*)$ https://dev.mms-gaming.com/$1 [R=301,L]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+# Short addresses for the free build check and the downloads.
+RewriteRule ^build-check$ build-check.php [L]
+RewriteRule ^downloads$ products.php [L]
+
 # For search engines and AI agents.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^llms\.txt$ llms.php [L]

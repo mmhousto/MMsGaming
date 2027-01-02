@@ -85,6 +85,8 @@ function dev_page_start(string $title, array $opts = []): void
       </a>
       <nav class="dp-nav" aria-label="Portal">
         <a href="./#services"<?= $nav === 'services' ? ' aria-current="page"' : '' ?>>Services</a>
+        <a href="build-check"<?= $nav === 'build-check' ? ' aria-current="page"' : '' ?>>Free build check</a>
+        <a href="downloads"<?= $nav === 'products' ? ' aria-current="page"' : '' ?>>Downloads</a>
         <?php if ($acct): ?>
           <a href="dashboard.php"<?= $nav === 'orders' ? ' aria-current="page"' : '' ?>>My orders</a>
           <a href="settings.php"<?= $nav === 'settings' ? ' aria-current="page"' : '' ?>>Settings</a>
