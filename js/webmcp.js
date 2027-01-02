@@ -1,6 +1,6 @@
 /*
  * Browser tools for AI agents (WebMCP, https://webmachinelearning.github.io/webmcp/).
- * In a browser with an AI agent that supports navigator.modelContext, these
+ * In a browser with an AI agent that supports WebMCP, these
  * let the agent look things up on mms-gaming.com, open pages and fill in the
  * Contact Us form for the visitor (the visitor still presses Send).
  * Lookups use the site's read-only MCP endpoint (/mcp, mcp.php).
@@ -9,7 +9,11 @@
  */
 (function () {
   'use strict';
-  var mc = window.navigator && window.navigator.modelContext;
+  // Chrome 150 moved the API to document.modelContext; 152 removed the navigator one.
+  // The draft standard has since renamed it window.toolManager.
+  var contexts = [window.toolManager, document.modelContext, window.navigator.modelContext].filter(function (mc, i, all) {
+    return mc && typeof mc.registerTool === 'function' && all.indexOf(mc) === i;
+  });
   var PREFILL_KEY = 'mmsg-contact-prefill';
 
   function text(value) {
@@ -63,7 +67,7 @@
     }
   } catch (e) { /* storage blocked: nothing to restore */ }
 
-  if (!mc) return;
+  if (!contexts.length) return;
 
   var PAGES = {
     home: '/', showcase: '/Showcase/', our_games: '/Unity-Games.php', free_games: '/Free-Games.php', blog: '/blog/',
@@ -128,13 +132,31 @@
     }
   ];
 
-  try {
-    if (typeof mc.registerTool === 'function') {
-      tools.forEach(function (tool) { mc.registerTool(tool); });
-    } else if (typeof mc.provideContext === 'function') {
-      mc.provideContext({ tools: tools });
-    }
-  } catch (e) {
-    if (window.console) console.warn('WebMCP tools not registered:', e);
+  // toolManager takes the description, schemas and hints in a group of their own.
+  function forToolManager(tool) {
+    var readOnly = !!(tool.annotations && tool.annotations.readOnlyHint);
+    return {
+      name: tool.name,
+      naturalLanguageProperties: {
+        description: tool.description,
+        inputSchema: tool.inputSchema,
+        outputSchema: { type: 'object' },
+        annotations: { effectHint: readOnly ? 'none' : 'modifies', outputTrustHint: 'trusted', audienceHint: 'user' }
+      },
+      execute: tool.execute
+    };
   }
+
+  function problem(e) {
+    if (window.console) console.warn('WebMCP tool not registered:', e);
+  }
+
+  contexts.forEach(function (mc) {
+    tools.forEach(function (tool) {
+      try {
+        // Newer versions return a promise.
+        Promise.resolve(mc.registerTool(mc === window.toolManager ? forToolManager(tool) : tool)).catch(problem);
+      } catch (e) { problem(e); }
+    });
+  });
 }());
