@@ -255,3 +255,23 @@
 .blog-layout .follow-me .social-tiktok img { width: 50px; height: 50px; border-radius: 50%; }
 .blog-layout .follow-me .social-facebook { background: #3B5998; }
 .blog-layout .follow-me .social-x { background: #000; }
+
+/* Code samples in tutorials */
+.aContent .post pre.post-code {
+  background: #1e1e2e;
+  color: #e6e6f0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font: 15px/1.55 Consolas, Menlo, Monaco, "Courier New", monospace;
+  margin: 0 0 24px;
+  white-space: pre;
+  text-align: left;
+}
+.aContent .post code {
+  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+  background: var(--post-soft, #f4f1f8);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.aContent .post pre.post-code code { background: none; padding: 0; color: inherit; }
