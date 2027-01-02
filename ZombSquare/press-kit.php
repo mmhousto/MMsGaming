@@ -20,7 +20,8 @@ return [
     'release_date' => '2027-06-07',
     'release_label' => 'June 7, 2027',
     'platforms_label' => 'itch.io for Windows',
-    'release_note' => 'Coming to Steam and Xbox June 7, 2027',
+    // Shown under the title instead of "Out now on ...".
+    'release_line' => 'Coming to Steam and Xbox June 7, 2027',
     'game_platforms' => ['Windows', 'Xbox'],
 
     'hero' => ['base' => '/ZombSquare/images/keyart', 'width' => 1200, 'height' => 514,

@@ -165,7 +165,7 @@ function gl_picture(string $base, int $w, int $h, string $alt, string $attrs = '
 <?php if ($isShowcase && !empty($g['developer']['name'])) { $devUrl = unity_safe_url($g['developer']['url'] ?? ''); ?>
     <p class="gl-showcase-credit" id="gl-showcase-credit">Showcase game by <?php echo $devUrl !== '' ? '<a href="' . e($devUrl) . '" target="_blank" rel="noopener">' . e($g['developer']['name']) . '</a>' : e($g['developer']['name']); ?>. <a href="/Showcase/">More showcase games</a></p>
 <?php } ?>
-    <p class="gl-release" id="gl-release"><?php if ($released) { ?>Out now on <?php echo e($g['platforms_label']); ?><?php if (!empty($g['release_note'])) { ?>. <?php echo e($g['release_note']); ?><?php } ?><?php } else { ?>Coming to <?php echo e($g['platforms_label']); ?> <strong><?php echo e($g['release_label']); ?></strong><?php } ?></p>
+    <p class="gl-release" id="gl-release"><?php if (!empty($g['release_line'])) { ?><?php echo e($g['release_line']); ?><?php } elseif ($released) { ?>Out now on <?php echo e($g['platforms_label']); ?><?php } else { ?>Coming to <?php echo e($g['platforms_label']); ?> <strong><?php echo e($g['release_label']); ?></strong><?php } ?></p>
     <div class="gl-stores" id="gl-stores">
 <?php foreach ($visibleStores as $s) {
     $url = unity_safe_url($s['url'] ?? '');
