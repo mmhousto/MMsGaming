@@ -204,17 +204,25 @@ test('sitemap.xml gives every page a last-updated date, and it holds steady', as
   expect(second).toBe(first);
 });
 
-test.describe('browser tools (WebMCP)', () => {
-  // A stand-in for a browser's navigator.modelContext that records the tools.
+for (const where of ['window.toolManager', 'document.modelContext', 'navigator.modelContext']) test.describe(`browser tools (WebMCP) on ${where}`, () => {
+  // A stand-in for the browser's WebMCP object that records the tools. The names changed over time:
+  // navigator.modelContext until Chrome 151, document.modelContext since 150, window.toolManager in the draft standard.
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
+    await page.addInitScript((on) => {
       // @ts-ignore
       window.__tools = {};
-      Object.defineProperty(navigator, 'modelContext', {
+      const [owner, name] = on.split('.');
+      // @ts-ignore
+      Object.defineProperty(window[owner], name, {
         // @ts-ignore
-        value: { registerTool: (tool) => { window.__tools[tool.name] = tool; } },
+        value: { registerTool: async (tool) => {
+          const about = name === 'toolManager' ? tool.naturalLanguageProperties : tool;
+          if (!about || !about.description || !about.inputSchema || (name === 'toolManager' && !about.outputSchema)) throw new TypeError(tool.name);
+          // @ts-ignore
+          window.__tools[tool.name] = tool;
+        } },
       });
-    });
+    }, where);
   });
 
   test('every page registers the site tools; they answer from /mcp', async ({ page }) => {

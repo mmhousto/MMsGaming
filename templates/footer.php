@@ -19,7 +19,7 @@ $fb = e($footerBase ?? '');
 $fa = e($footerAssets ?? ($footerBase ?? ''));
 ?>
 <link rel="stylesheet" href="<?php echo $fa; ?>/css/site-footer.css">
-<?php if ($fb === '') { ?><script src="<?php echo $fb; ?>/js/webmcp.js" defer></script><?php } ?>
+<?php if ($fb === '') { ?><script src="<?php echo e(dev_asset(dirname(__DIR__), '/js/webmcp.js')); ?>" defer></script><?php } ?>
 <footer id="site-footer" class="site-footer<?php echo $footerSlim ? ' site-footer-slim' : ''; ?>">
 <?php if (!$footerSlim) { ?>
   <div class="site-footer-inner">
