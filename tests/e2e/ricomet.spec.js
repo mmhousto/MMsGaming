@@ -2,7 +2,7 @@
 // Ricomet's landing page and press kit (/Ricomet/, built by templates/game-landing.php).
 const { test, expect } = require('@playwright/test');
 
-const RELEASED = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) >= '2027-01-04';
+const RELEASED = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) >= '2027-01-11';
 
 test('Ricomet page: title, store buttons, trailer, screenshots and press kit', async ({ request }) => {
   const res = await request.get('/Ricomet/');
@@ -25,7 +25,7 @@ test('Ricomet page: title, store buttons, trailer, screenshots and press kit', a
     expect(body).not.toContain('testflight.apple.com');
   } else {
     expect(body).toContain('href="https://testflight.apple.com/join/Zy8x9raz"');
-    expect(body).toContain('On the App Store January 4, 2027');
+    expect(body).toContain('On the App Store January 11, 2027');
     expect(body).not.toContain('href="https://apps.apple.com/app/id6839930359"');
   }
 
@@ -60,6 +60,8 @@ test('Ricomet comes first in "Play Our Games" and on the Our Games page', async 
     const body = await (await request.get(page)).text();
     const first = body.match(/class="showcase-card" href="([^"]+)"/);
     expect(first && first[1], page).toBe('/Ricomet/');
+    expect(body, page).toContain('A one-finger neon arcade roguelite for iPhone and iPad.');
+    expect(body, page).not.toContain('January 4');
   }
 });
 
