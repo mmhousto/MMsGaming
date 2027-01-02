@@ -25,7 +25,7 @@ foreach ($groups as $group => $options) {
     }
 }
 
-$out .= "\n## Downloads\n\n";
+$out .= "\n## Downloads\n\nFor buyers in the United States only, for now.\n\n";
 foreach (DEV_PRODUCTS as $key => $p) {
     $out .= '- [' . $p['name'] . '](' . DEV_URL . '/downloads#' . $key . '): ' . dev_money($p['price']) . '. ' . $p['summary'] . "\n";
 }

@@ -30,7 +30,7 @@ async function customer(request) {
   return email;
 }
 async function buy(request, key = 'build-preflight') {
-  const res = await postForm(request, '/dev/products.php', { form: { buy: key }, maxRedirects: 0 });
+  const res = await postForm(request, '/dev/products.php', { form: { buy: key, us: '1' }, maxRedirects: 0 });
   expect(res.status()).toBe(302);
   return (res.headers()['location'].match(/MMSG-[A-Z0-9]{6}/) || [null])[0];
 }
@@ -40,9 +40,12 @@ const notify = async (request, fields) => (await (await request.post('/dev/paypa
 
 test('a download is delivered by itself once PayPal confirms, and only to its buyer', async ({ request, playwright, baseURL }) => {
   const email = await customer(request);
+  await postForm(request, '/dev/products.php', { form: { buy: 'build-preflight' } });
+  expect(await (await request.get('/dev/dashboard.php')).text(), 'only for buyers in the United States').not.toContain('MMSG-');
   const ref = await buy(request);
   expect(col(ref, 'amount')).toBe('19.00');
   expect(await buy(request), 'clicking Buy again uses the same unpaid order').toBe(ref);
+  expect(await (await request.get('/dev/dashboard.php')).text()).toContain(ref);
 
   const file = `/dev/product-download.php?ref=${ref}`;
   expect((await request.get(file)).status()).toBe(404);
