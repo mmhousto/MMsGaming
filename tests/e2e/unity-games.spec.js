@@ -268,7 +268,7 @@ test('ZombSquare: game page with itch.io button, Steam and Xbox coming soon, tra
   expect(zs).toContain('Two hands. Two blasters. A lot of squares.');
   // The release line only names Steam and Xbox, shown as "coming" (not links) until they have a url.
   expect(zs).toContain('<p class="gl-release" id="gl-release">Coming to Steam and Xbox June 7, 2027</p>');
-  expect(zs).not.toContain('Out now on itch.io for Windows.');
+  expect(zs).not.toContain('Out now on itch.io');
   expect(zs).toContain('href="https://mms-gaming-co.itch.io/zombsquare"');
   const stores = zs.slice(zs.indexOf('id="gl-stores"'), zs.indexOf('</div>', zs.indexOf('id="gl-stores"')));
   expect(stores).toContain('<span class="gl-store gl-store-soon gl-store-soon-steam">');
