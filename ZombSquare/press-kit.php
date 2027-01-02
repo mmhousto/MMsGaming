@@ -1,7 +1,7 @@
 <?php
 /*
  * ZombSquare's page content: everything templates/game-landing.php shows.
- * Out now on itch.io (Windows); Steam and Xbox launch June 7, 2027. When a
+ * On itch.io (Windows); Steam and Xbox launch June 7, 2027. When a
  * store page opens, give its entry in 'stores' a 'url' and it becomes a button.
  */
 return [
@@ -11,16 +11,17 @@ return [
     'page_title' => "ZombSquare | Twin-Stick Zombie Shooter with Online Co-op | MM's Gaming Community",
     'tagline' => 'Two hands. Two blasters. A lot of squares.',
     'subtitle' => 'Aim a blaster in each hand and shoot your way out of a dead city, alone or online with up to four players.',
-    'meta_description' => 'ZombSquare is a top-down zombie shooter: a blaster in each hand, ten story levels and an endless mode, solo or in cross-platform online co-op with up to 4 players. Out now on itch.io for Windows, coming to Steam and Xbox June 7, 2027.',
+    'meta_description' => 'ZombSquare is a top-down zombie shooter: a blaster in each hand, ten story levels and an endless mode, solo or in cross-platform online co-op with up to 4 players. Coming to Steam and Xbox June 7, 2027.',
     'theme' => 'zsquare',
     'heading_font' => 'Bungee',
 
-    // Out now on itch.io; release_date is the Steam and Xbox launch.
+    // Already on itch.io; release_date is the Steam and Xbox launch.
     'released' => true,
     'release_date' => '2027-06-07',
     'release_label' => 'June 7, 2027',
     'platforms_label' => 'itch.io for Windows',
-    'release_note' => 'Coming to Steam and Xbox June 7, 2027',
+    // Shown under the title instead of "Out now on ...".
+    'release_line' => 'Coming to Steam and Xbox June 7, 2027',
     'game_platforms' => ['Windows', 'Xbox'],
 
     'hero' => ['base' => '/ZombSquare/images/keyart', 'width' => 1200, 'height' => 514,
@@ -105,14 +106,14 @@ return [
         'Title' => 'ZombSquare',
         'Developer' => 'Morgan Houston',
         'Publisher' => "MM's Gaming Community LLC",
-        'Release' => 'Out now on itch.io (Windows); Steam and Xbox June 7, 2027',
+        'Release' => 'Steam and Xbox June 7, 2027',
         'Platforms' => 'Windows (itch.io, Steam) and Xbox',
         'Genre' => 'Action, Top-Down Shooter, Zombie, Co-op',
         'Players' => '1 to 4 (cross-platform online co-op with voice chat)',
         'Modes' => 'Story (10 levels), Endless and a Daily Run',
         'Website' => 'https://mms-gaming.com/ZombSquare/',
     ],
-    'short_description' => 'ZombSquare is a top-down zombie shooter with a blaster in each hand. Carry the cure through ten story levels, or see how far you get in Endless, alone or in cross-platform online co-op with up to four players. Out now on itch.io for Windows, coming to Steam and Xbox June 7, 2027.',
+    'short_description' => 'ZombSquare is a top-down zombie shooter with a blaster in each hand. Carry the cure through ten story levels, or see how far you get in Endless, alone or in cross-platform online co-op with up to four players. Coming to Steam and Xbox June 7, 2027.',
     'monetization_note' => 'No ads. Challenges unlock cosmetics as you play, and optional cosmetic DLC packs on Steam and Xbox add more. Cosmetics never change how strong you are.',
     'downloads' => [
         ['label' => 'Full press kit (.zip)', 'detail' => 'Logo, capsule art, icon, 10 screenshots and fact sheet', 'url' => '/ZombSquare/press/ZombSquare-Press-Kit.zip'],
