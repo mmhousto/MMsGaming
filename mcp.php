@@ -155,6 +155,7 @@ if ($method === 'OPTIONS') {
 
 if (in_array($method, ['GET', 'HEAD'], true) && isset($_GET['card'])) {
     header('Cache-Control: public, max-age=3600');
+    header_remove('Set-Cookie'); // the same for everyone: no session cookie on a response caches may keep
     mcp_json([
         '$schema' => 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
         'version' => '1.0',

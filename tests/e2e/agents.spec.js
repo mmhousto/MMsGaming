@@ -133,6 +133,17 @@ test('the MCP server card describes the endpoint and its tools', async ({ reques
   }
 });
 
+test('files that caches may keep never carry a session cookie', async ({ playwright, baseURL }) => {
+  for (const p of ['/llms.txt', '/.well-known/mcp/server-card.json', '/.well-known/mcp.json']) {
+    const fresh = await playwright.request.newContext({ baseURL }); // a new visitor each time
+    const res = await fresh.get(p);
+    expect(res.status(), p).toBe(200);
+    expect(res.headers()['cache-control'], p).toContain('public');
+    expect(res.headers()['set-cookie'], p).toBeUndefined();
+    await fresh.dispose();
+  }
+});
+
 test('home page prices and the prices agents see agree', async ({ request }) => {
   // The visible page only: the structured data in <head> lists the same services.
   const home = (await (await request.get('/index.php')).text()).split('</head>')[1];

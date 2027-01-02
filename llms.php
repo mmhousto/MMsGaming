@@ -63,5 +63,6 @@ if (!empty($llmsMarkdown)) {
 } else {
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
+    header_remove('Set-Cookie'); // the same for everyone: no session cookie on a response caches may keep
 }
 echo $out;
