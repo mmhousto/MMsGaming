@@ -17,6 +17,7 @@ check is green, because Hostinger deploys `master` straight to the live site.
 | `e2e/game-details.spec.js` | Description, controls and tips box on every game page |
 | `e2e/comments.spec.js` | Posting, editing, deleting comments; no posting as someone else |
 | `e2e/browser-games.spec.js` | Each free game in `/Play/`: runs without errors, stays in its sandbox, has its licence |
+| `e2e/sites-agents.spec.js` | sites.mms-gaming.com for AI agents: sitemap, llms.txt, Markdown, structured data, server card, browser tools |
 | `e2e/security.spec.js` | Email change, SQL in usernames, script injection, no password in config |
 
 ## Running them on your computer

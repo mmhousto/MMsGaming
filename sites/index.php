@@ -8,41 +8,34 @@
  * page loads must be in here.
  */
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../lib/sites.php';
 
-$price = '$' . (float) DEV_SERVICES[DEV_WEBSITE]['price'];
-$priceInteractive = '$' . (float) DEV_SERVICES[DEV_WEBSITE_INTERACTIVE]['price'];
-$orderUrl = function (string $key): string {
-    return DEV_URL . '/register.php?service=' . $key;
-};
-$title = 'One-page websites for local businesses, from ' . $price;
-$desc = 'We build a one-page website for your small business: what you do, your hours, photos and how to reach you. From ' . $price . ' once, with hosting included.';
+// AI agents that ask for Markdown get the page as Markdown (also at /llms.txt).
+header('Vary: Accept', false);
+if (preg_match('#\btext/markdown\b#i', $_SERVER['HTTP_ACCEPT'] ?? '')) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    header('Content-Location: ' . SITES_URL . '/llms.txt');
+    header('X-Content-Type-Options: nosniff');
+    // Same address as the HTML page: a shared cache (Hostinger's CDN) must not keep it.
+    header('Cache-Control: private, no-store');
+    echo sites_markdown();
+    exit;
+}
 
-$faq = [
-    'What do I need to get started?' => 'Your business name, what you do, your hours, and the phone number or email you want on the page. A logo and photos help, but you can order without them.',
-    'What is the 3D scene on the interactive website?' => 'One place people can walk around in, right in their browser, with nothing to install. It could be your shop, a showroom for your product, or a room from your game, with up to three things to try, like changing a color. We agree on the idea with you before we build it, and building it is included in the price.',
-    'Do I need a domain name?' => 'No. Your page gets a free web address on GitHub (ending in github.io). If you have a domain, or buy one later, we connect it to your page. The domain is yours: you buy it in your own name and pay its yearly fee to the company you buy it from.',
-    'Are there monthly fees?' => 'No. You pay once: ' . $price . ' for the one-page website or ' . $priceInteractive . ' for the interactive one. Hosting is on GitHub Pages, which has no monthly charge.',
-    'Can I have more than one page, or an online store?' => 'Not right now. We only build one-page websites that tell people about your business. The interactive one is also a single page, with the 3D scene on it. Both can link to a store, booking page or menu you already have somewhere else.',
-    'What if I want changes?' => 'You see the page before it’s finished and get two rounds of changes, included in the price.',
-    'Is anything about my order public?' => 'Your finished page and its files are public, because the page is hosted from a public GitHub repository. Your account, payment and order details are not part of it.',
-];
+$websites = sites_websites();
+$title = sites_title();
+$desc = sites_description();
 
+// Point agents at the Markdown version and the other machine-readable files.
+header('Link: ' . implode(', ', [
+    '<' . SITES_URL . '/llms.txt>; rel="alternate"; type="text/markdown"; title="llms.txt"',
+    '<' . SITES_URL . '/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+    '<' . SITES_URL . '/sitemap.xml>; rel="sitemap"; type="application/xml"',
+]));
 header('X-Frame-Options: DENY');
-header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+header("Content-Security-Policy: default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-
-$schema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'Service',
-    'name' => 'One-page websites for local businesses',
-    'description' => $desc,
-    'url' => SITES_URL . '/',
-    'provider' => ['@type' => 'Organization', 'name' => 'MM\'s Gaming Community LLC', 'url' => SITE_URL . '/', 'email' => SITE_EMAIL, 'telephone' => SITE_PHONE],
-    'offers' => array_map(function ($key) use ($orderUrl) {
-        return ['@type' => 'Offer', 'name' => DEV_SERVICES[$key]['name'], 'price' => DEV_SERVICES[$key]['price'], 'priceCurrency' => DEV_CURRENCY, 'url' => $orderUrl($key)];
-    }, [DEV_WEBSITE, DEV_WEBSITE_INTERACTIVE]),
-];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -56,10 +49,14 @@ $schema = [
   <meta property="og:title" content="<?= e($title) ?>">
   <meta property="og:description" content="<?= e($desc) ?>">
   <meta property="og:url" content="<?= e(SITES_URL) ?>/">
+  <link rel="alternate" type="text/markdown" href="<?= e(SITES_URL) ?>/llms.txt" title="llms.txt">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= e(dev_asset(__DIR__, 'css/sites.css')) ?>">
-  <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+  <?= sites_json_ld() ?>
+
+  <script type="application/json" id="agent-data"><?= json_encode(sites_agent_data(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+  <script src="<?= e(dev_asset(__DIR__, 'js/webmcp.js')) ?>" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +75,7 @@ $schema = [
       <div class="hero-text">
         <h1>A website for your business, built for you</h1>
         <p class="lead">One clear page that tells people what you do, when you’re open and how to reach you.</p>
-        <p class="cost">From <strong><?= e($price) ?></strong> once. Hosting included, no monthly fee.</p>
+        <p class="cost">From <strong><?= e($websites[DEV_WEBSITE]['price']) ?></strong> once. Hosting included, no monthly fee.</p>
         <p><a class="btn" href="#choose">Choose your website</a></p>
       </div>
       <figure class="sample">
@@ -104,18 +101,14 @@ $schema = [
       <h2>Choose your website</h2>
       <div class="offers">
         <div>
+          <?php foreach ($websites as $w): ?>
           <article class="offer">
-            <h3>One-Page Website</h3>
-            <p class="offer-price"><strong><?= e($price) ?></strong> once</p>
-            <p>What you do, your hours, photos and contact details, on one clear page.</p>
-            <p><a class="btn" href="<?= e($orderUrl(DEV_WEBSITE)) ?>">Order One-Page</a></p>
+            <h3><?= e($w['name']) ?></h3>
+            <p class="offer-price"><strong><?= e($w['price']) ?></strong> once</p>
+            <p><?= e($w['description']) ?></p>
+            <p><a class="btn" href="<?= e($w['order_url']) ?>">Order <?= e(str_replace(' Website', '', $w['name'])) ?></a></p>
           </article>
-          <article class="offer">
-            <h3>Interactive Website</h3>
-            <p class="offer-price"><strong><?= e($priceInteractive) ?></strong> once</p>
-            <p>Everything in the one-page website, plus an immersive 3D scene we build for you. People walk around in it and see your product up close.</p>
-            <p><a class="btn" href="<?= e($orderUrl(DEV_WEBSITE_INTERACTIVE)) ?>">Order Interactive</a></p>
-          </article>
+          <?php endforeach; ?>
         </div>
         <figure class="try">
           <a href="demo/">
@@ -132,20 +125,17 @@ $schema = [
         <div>
           <h2>What you get with both</h2>
           <ul class="yes">
-            <li><strong>One page, designed for your business.</strong> Your services, hours, location, photos and contact details.</li>
-            <li><strong>Works on phones.</strong> Customers can tap to call, email or get directions.</li>
-            <li><strong>Two rounds of changes.</strong> You see it first and tell us what to fix.</li>
-            <li><strong>Hosting and a secure (https) address.</strong> No monthly charge.</li>
-            <li><strong>Your domain connected.</strong> When you order, or whenever you get one.</li>
+            <?php foreach (sites_included() as [$head, $detail]): ?>
+            <li><strong><?= e($head) ?></strong> <?= e($detail) ?></li>
+            <?php endforeach; ?>
           </ul>
         </div>
         <div class="not">
           <h2>What it doesn’t include</h2>
           <ul>
-            <li>More than one page</li>
-            <li>An online store or taking payments</li>
-            <li>Customer logins or forms that store information</li>
-            <li>The domain name itself, or email addresses on it</li>
+            <?php foreach (sites_not_included() as $item): ?>
+            <li><?= e($item) ?></li>
+            <?php endforeach; ?>
           </ul>
           <p>Already use a booking, menu or store site? We’ll link to it.</p>
         </div>
@@ -155,17 +145,16 @@ $schema = [
     <section class="wrap how">
       <h2>How it works</h2>
       <ol>
-        <li><h3>Tell us about your business</h3><p>Create an account and fill in one short form.</p></li>
-        <li><h3>Pay once</h3><p>Through PayPal, with a debit or credit card if you like. We never see your card details.</p></li>
-        <li><h3>Check your preview</h3><p>You pick the date, from <?= dev_lead_days(DEV_WEBSITE) ?> days after you order (<?= dev_lead_days(DEV_WEBSITE_INTERACTIVE) ?> for an interactive website). Ask for changes until it’s right, up to two rounds.</p></li>
-        <li><h3>Go live</h3><p>Once you approve it, your page is up. If you have a domain, we connect it.</p></li>
+        <?php foreach (sites_steps() as [$head, $detail]): ?>
+        <li><h3><?= e($head) ?></h3><p><?= e($detail) ?></p></li>
+        <?php endforeach; ?>
       </ol>
     </section>
 
     <section class="wrap faq" id="questions">
       <h2>Questions</h2>
       <div>
-        <?php foreach ($faq as $q => $a): ?>
+        <?php foreach (sites_faq() as $q => $a): ?>
           <details><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details>
         <?php endforeach; ?>
       </div>
@@ -180,7 +169,7 @@ $schema = [
 
   <footer>
     <p>© <?= date('Y') ?> MM’s Gaming Community LLC · <?= e(SITE_ADDRESS['addressLocality'] . ', ' . SITE_ADDRESS['addressRegion']) ?></p>
-    <p><a href="<?= e(SITE_URL) ?>/">MM’s Gaming</a> <a href="<?= e(SITE_URL) ?>/terms.html">Terms</a> <a href="<?= e(SITE_URL) ?>/privacyPolicy.html">Privacy</a></p>
+    <p><a href="<?= e(SITE_URL) ?>/">MM’s Gaming</a><?php foreach (sites_links() as [$label, $url]): ?> <a href="<?= e($url) ?>"><?= e($label) ?></a><?php endforeach; ?></p>
   </footer>
 </body>
 </html>
