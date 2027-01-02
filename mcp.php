@@ -44,6 +44,9 @@ function mcp_tools(): array
         ['name' => 'get_services', 'title' => 'Studio services and prices',
          'description' => 'Services the studio offers game developers, with prices: free browser game hosting, publishing packages, indie game marketing (blog features, X posts) and Unity development.',
          'inputSchema' => $none, 'annotations' => $readOnly + ['title' => 'Studio services and prices']],
+        ['name' => 'get_order_options', 'title' => 'What can be ordered online',
+         'description' => 'Everything that can be ordered or quoted in the Developer Portal (dev.mms-gaming.com), websites included: price, what the order form asks for, how many days ahead to order, and the link that starts the order. The person signs in, fills in the order and pays there.',
+         'inputSchema' => $none, 'annotations' => $readOnly + ['title' => 'What can be ordered online']],
         ['name' => 'get_contact_info', 'title' => 'Contact details',
          'description' => "How to reach MM's Gaming Community: email, contact form, Discord and social media.",
          'inputSchema' => $none, 'annotations' => $readOnly + ['title' => 'Contact details']],
@@ -73,6 +76,8 @@ function mcp_call(mysqli $link, string $name, array $args): array
             return [['posts' => $posts, 'blog' => SITE_URL . '/blog/'], null];
         case 'get_services':
             return [['services' => agent_services(), 'details' => SITE_URL . '/#studio-pricing', 'contact' => agent_contact()], null];
+        case 'get_order_options':
+            return [['options' => dev_order_options(), 'portal' => DEV_URL . '/'], null];
         case 'get_contact_info':
             return [agent_contact(), null];
         case 'list_pages':
@@ -148,7 +153,7 @@ if ($method === 'OPTIONS') {
     exit;
 }
 
-if ($method === 'GET' && isset($_GET['card'])) {
+if (in_array($method, ['GET', 'HEAD'], true) && isset($_GET['card'])) {
     header('Cache-Control: public, max-age=3600');
     mcp_json([
         '$schema' => 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',

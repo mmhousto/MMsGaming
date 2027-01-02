@@ -12,6 +12,11 @@ $routes = [
     '/mcp/' => ['mcp.php', []],
     '/.well-known/mcp/server-card.json' => ['mcp.php', ['card' => '1']],
     '/.well-known/mcp.json' => ['mcp.php', ['card' => '1']],
+    // dev/.htaccess
+    '/dev/sitemap.xml' => ['dev/sitemap.php', []],
+    '/dev/llms.txt' => ['dev/llms.php', []],
+    '/dev/.well-known/mcp/server-card.json' => ['dev/server-card.php', []],
+    '/dev/.well-known/mcp.json' => ['dev/server-card.php', []],
 ];
 if (preg_match('#^/browser-games/[a-z0-9./_-]+$#i', $path) && is_file($file = dirname(__DIR__, 2) . $path)) {
     // The headers from browser-games/.htaccess, read from that file so the tests check the real ones.

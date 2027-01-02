@@ -3,14 +3,32 @@
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../templates/dev-layout.php';
 
+// AI agents that ask for Markdown get the portal's summary (llms.txt) instead of the page.
+if (preg_match('#\btext/markdown\b#i', $_SERVER['HTTP_ACCEPT'] ?? '')) {
+    $llmsMarkdown = true;
+    require __DIR__ . '/llms.php';
+    exit;
+}
+// Point agents at the Markdown version and the other machine-readable resources.
+header('Link: ' . implode(', ', [
+    '<' . DEV_URL . '/llms.txt>; rel="alternate"; type="text/markdown"; title="llms.txt"',
+    '<' . DEV_URL . '/.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+    '<' . DEV_URL . '/sitemap.xml>; rel="sitemap"; type="application/xml"',
+]));
+header('Vary: Accept', false);
+
 $acct = dev_current($link);
 $orderHref = function (string $key) use ($acct): string {
     return $acct ? 'order-new.php?service=' . $key : 'register.php?service=' . $key;
 };
 
-dev_page_start('Order indie game marketing, publishing and development', [
+$title = 'Order indie game marketing, publishing and development';
+$description = 'Order Spotlight blog posts, X post campaigns, publishing and Unity development for your indie game from MM’s Gaming Community. Pay with PayPal and track every order.';
+dev_page_start($title, [
     'account' => $acct, 'index' => true, 'canonical' => '/', 'nav' => 'services',
-    'description' => 'Order Spotlight blog posts, X post campaigns, publishing and Unity development for your indie game from MM’s Gaming Community. Pay with PayPal and track every order.',
+    'description' => $description,
+    'head' => '<link rel="alternate" type="text/markdown" href="' . e(DEV_URL) . '/llms.txt" title="llms.txt">' . "\n  "
+        . dev_home_json_ld($title, $description) . "\n",
 ]);
 ?>
 <section class="dp-hero">
@@ -99,4 +117,7 @@ dev_page_start('Order indie game marketing, publishing and development', [
   <div><h3>Payments by PayPal</h3><p>We never see your card details. Your order starts only after PayPal confirms the payment.</p></div>
   <div><h3>Questions first?</h3><p>Email <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a> or <a href="<?= e(SITE_CONTACT_URL) ?>">send us a message</a>.</p></div>
 </div>
-<?php dev_page_end(); ?>
+<script type="application/json" id="dp-agent-data"><?= json_encode(
+    ['options' => dev_order_options(), 'contact' => agent_contact()],
+    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php dev_page_end(['js/webmcp.js']); ?>

@@ -224,6 +224,59 @@ function dev_asset(string $folder, string $file): string
     return $file . '?v=' . (@filemtime($folder . '/' . $file) ?: 1);
 }
 
+/**
+ * What can be ordered, for AI agents: the MCP endpoint (mcp.php), the portal's
+ * llms.txt and its browser tools (dev/js/webmcp.js). Public facts only.
+ */
+function dev_order_options(): array
+{
+    $needs = ['kit' => 'a press kit', 'trailer' => 'a gameplay trailer', 'store' => 'a store page link'];
+    $options = [];
+    foreach (DEV_SERVICES as $key => $svc) {
+        $quoted = $svc['price'] === null;
+        $options[] = [
+            'service' => $key,
+            'name' => $svc['name'],
+            'group' => $svc['group'],
+            'price' => $quoted ? $svc['from'] . ' (quoted first)' : dev_money($svc['price']),
+            'description' => $svc['summary'],
+            'order_needs' => array_map(fn ($n) => $needs[$n], $svc['needs'] ?? []),
+            'order_days_ahead' => $quoted ? null : dev_lead_days($key),
+            'order_url' => DEV_URL . '/register.php?service=' . $key,
+        ];
+    }
+    return $options;
+}
+
+/** The portal home's structured data: the studio, the portal, this page and what can be ordered. */
+function dev_home_json_ld(string $title, string $description): string
+{
+    $org = SITE_URL . '/#org';
+    $groups = [];
+    foreach (DEV_SERVICES as $key => $svc) {
+        $offer = seo_price_offer($svc['price'] === null ? $svc['from'] : '$' . $svc['price'])
+            ?? ['@type' => 'Offer', 'description' => $svc['from']];
+        $offer['url'] = DEV_URL . '/register.php?service=' . $key;
+        $offer['itemOffered'] = ['@type' => 'Service', 'name' => $svc['name'], 'description' => $svc['summary'],
+            'serviceType' => $svc['group'], 'provider' => ['@id' => $org], 'areaServed' => 'Worldwide'];
+        $groups[$svc['group']][] = $offer;
+    }
+    $catalog = [];
+    foreach ($groups as $group => $offers) {
+        $catalog[] = ['@type' => 'OfferCatalog', 'name' => $group, 'itemListElement' => $offers];
+    }
+    return seo_json_ld(['@context' => 'https://schema.org', '@graph' => [
+        seo_org_node(),
+        ['@type' => 'WebSite', '@id' => DEV_URL . '/#site', 'name' => 'MM’s Gaming Developer Portal',
+         'url' => DEV_URL . '/', 'publisher' => ['@id' => $org]],
+        ['@type' => 'WebPage', '@id' => DEV_URL . '/#page', 'url' => DEV_URL . '/', 'name' => $title,
+         'description' => $description, 'isPartOf' => ['@id' => DEV_URL . '/#site'], 'about' => ['@id' => $org],
+         'mainEntity' => ['@id' => DEV_URL . '/#catalog']],
+        ['@type' => 'OfferCatalog', '@id' => DEV_URL . '/#catalog', 'name' => 'Services to order online',
+         'url' => DEV_URL . '/#services', 'itemListElement' => $catalog],
+    ]]);
+}
+
 /** Is this service one of the websites (rather than work on a game)? */
 function dev_is_website(string $serviceKey): bool
 {

@@ -43,7 +43,8 @@ function dev_flash(string $msg, string $kind = 'ok'): void
 
 /**
  * Start a page. $opts: description, canonical (path), index (true lets search
- * engines index it), nav (current nav item), account (signed-in developer).
+ * engines index it), nav (current nav item), account (signed-in developer),
+ * head (extra tags for the <head>, already escaped).
  */
 function dev_page_start(string $title, array $opts = []): void
 {
@@ -72,6 +73,7 @@ function dev_page_start(string $title, array $opts = []): void
   <meta property="og:image" content="<?= e(SITE_URL . SITE_DEFAULT_IMAGE) ?>">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="<?= e(dev_asset(__DIR__ . '/../dev', 'css/portal.css')) ?>">
+  <?= $opts['head'] ?? '' ?>
 </head>
 <body>
   <a class="dp-skip" href="#main">Skip to content</a>
