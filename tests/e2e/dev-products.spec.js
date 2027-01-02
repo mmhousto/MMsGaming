@@ -81,6 +81,16 @@ test('a download is delivered by itself once PayPal confirms, and only to its bu
   expect((await request.get(file)).status()).toBe(404);
 });
 
+test('the portal’s home page shows the tools, and tools.mms-gaming.com leads to them', async ({ page }) => {
+  await page.goto('/dev/');
+  for (const [name, href] of [['Check a build', 'build-check'], ['See Game Build Preflight', 'downloads#build-preflight'], ['See Unity C# Quiz Bank', 'downloads#unity-csharp-quiz-bank']]) {
+    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
+  const rules = fs.readFileSync(path.join(__dirname, '../../tools/.htaccess'), 'utf8').match(/https:\/\/\S+/g);
+  expect(rules).toEqual(['https://dev.mms-gaming.com/build-check', 'https://dev.mms-gaming.com/downloads']);
+  for (const u of rules) expect((await page.goto(u.replace('https://dev.mms-gaming.com', '/dev'))).status()).toBe(200);
+});
+
 test('a product whose file is not on the server can’t be bought', async ({ request }) => {
   await customer(request);
   const html = await (await request.get('/dev/downloads')).text();
@@ -99,7 +109,9 @@ test('the build check works in the browser and sends nothing', async ({ page }) 
   page.on('console', (m) => { if (m.type() === 'error' && /build-check|Security Policy/.test(m.text() + m.location().url)) errors.push(m.text()); });
   await page.goto('/dev/build-check');
   const sent = [];
-  page.on('request', (r) => { if (!r.url().startsWith('blob:')) sent.push(r.url()); });
+  // The page's own pictures may still be loading; they carry nothing from the build.
+  const picture = (r) => r.method() === 'GET' && /^\/Icons\/[\w.-]+$/.test(new URL(r.url()).pathname) && !new URL(r.url()).search;
+  page.on('request', (r) => { if (!r.url().startsWith('blob:') && !picture(r)) sent.push(r.url()); });
   const dir = fs.mkdtempSync('/tmp/bc-');
   fs.mkdirSync(path.join(dir, 'MyGame'));
   fs.writeFileSync(path.join(dir, 'MyGame', 'MyGame.pdb'), 'x');

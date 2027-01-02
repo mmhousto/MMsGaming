@@ -112,6 +112,33 @@ dev_page_start($title, [
   <?php endforeach; ?>
 </div>
 
+<h2 class="dp-section-title" id="tools">Tools and downloads</h2>
+<p class="dp-section-sub">Use them right away. No order form, no waiting.</p>
+<div class="dp-more">
+  <article class="dp-more-item">
+    <div class="dp-more-text">
+      <h4>Free build check</h4>
+      <p>Find out if a store will refuse your game build. It runs in your browser, and your build stays on your device.</p>
+    </div>
+    <div class="dp-more-buy">
+      <span class="dp-more-price">Free</span>
+      <a class="dp-btn dp-btn-sm" href="build-check">Check a build</a>
+    </div>
+  </article>
+  <?php foreach (DEV_PRODUCTS as $key => $p): ?>
+    <article class="dp-more-item">
+      <div class="dp-more-text">
+        <h4><?= e($p['name']) ?></h4>
+        <p><?= e($p['summary']) ?></p>
+      </div>
+      <div class="dp-more-buy">
+        <span class="dp-more-price"><?= e(dev_money($p['price'])) ?></span>
+        <a class="dp-btn dp-btn-sm" href="downloads#<?= e($key) ?>" aria-label="See <?= e($p['name']) ?>">See it</a>
+      </div>
+    </article>
+  <?php endforeach; ?>
+</div>
+
 <div class="dp-trust">
   <div><h3>Secure accounts</h3><p>Email confirmation for every account, plus two-factor sign-in with an authenticator app or emailed codes.</p></div>
   <div><h3>Payments by PayPal</h3><p>We never see your card details. Your order starts only after PayPal confirms the payment.</p></div>
