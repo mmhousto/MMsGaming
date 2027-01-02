@@ -1,3 +1,8 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+Sitemap: https://sites.mms-gaming.com/sitemap.xml
+
+# A summary of the site for AI systems: https://sites.mms-gaming.com/llms.txt
+# MCP server card: https://sites.mms-gaming.com/.well-known/mcp/server-card.json

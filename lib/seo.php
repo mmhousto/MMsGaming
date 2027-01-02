@@ -131,6 +131,25 @@ function seo_price_offer(string $price): ?array
 }
 
 /**
+ * The studio as an Organization, with contact details and social profiles.
+ * Every site of ours (home page, dev/, sites/) uses this same node and @id,
+ * so search engines and agents see one company.
+ */
+function seo_org_node(): array
+{
+    return ['@type' => 'Organization', '@id' => SITE_URL . '/#org', 'name' => SITE_NAME,
+        'legalName' => "MM's Gaming Community LLC", 'url' => SITE_URL . '/',
+        'logo' => SITE_URL . SITE_DEFAULT_IMAGE, 'description' => SITE_SUMMARY,
+        'email' => SITE_EMAIL, 'telephone' => SITE_PHONE,
+        'address' => ['@type' => 'PostalAddress'] + SITE_ADDRESS,
+        'foundingDate' => '2019',
+        'founder' => ['@type' => 'Person', 'name' => 'Morgan Houston'],
+        'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support',
+            'email' => SITE_EMAIL, 'telephone' => SITE_PHONE, 'url' => SITE_CONTACT_URL, 'availableLanguage' => 'English']],
+        'sameAs' => array_values(SITE_SOCIAL)];
+}
+
+/**
  * The home page's structured data: the studio (Organization with contact
  * details), the website, the page itself, the services it sells with their
  * prices, and the games it shows.
@@ -168,16 +187,7 @@ function seo_home_json_ld(mysqli $link): string
     }
 
     $graph = [
-        ['@type' => 'Organization', '@id' => $org, 'name' => SITE_NAME,
-         'legalName' => "MM's Gaming Community LLC", 'url' => SITE_URL . '/',
-         'logo' => SITE_URL . SITE_DEFAULT_IMAGE, 'description' => SITE_SUMMARY,
-         'email' => SITE_EMAIL, 'telephone' => SITE_PHONE,
-         'address' => ['@type' => 'PostalAddress'] + SITE_ADDRESS,
-         'foundingDate' => '2019',
-         'founder' => ['@type' => 'Person', 'name' => 'Morgan Houston'],
-         'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support',
-             'email' => SITE_EMAIL, 'telephone' => SITE_PHONE, 'url' => SITE_CONTACT_URL, 'availableLanguage' => 'English']],
-         'sameAs' => array_values(SITE_SOCIAL),
+        seo_org_node() + [
          'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Game development, publishing and marketing services', 'itemListElement' => $catalog]],
         ['@type' => 'WebSite', '@id' => SITE_URL . '/#site', 'name' => SITE_NAME, 'url' => SITE_URL . '/',
          'publisher' => ['@id' => $org]],

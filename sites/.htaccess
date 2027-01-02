@@ -1,0 +1,19 @@
+# sites.mms-gaming.com. Turning rewriting on here replaces the rules in the
+# site's main .htaccess for this folder, so the ones that matter are repeated.
+# The tests' router (tests/scripts/router.php) mirrors the file rules below.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteRule (^|/)(\.git[^/]*|\.user\.ini)$ - [R=404,L]
+
+# mms-gaming.com/sites/... is this subdomain.
+RewriteCond %{HTTP_HOST} ^(www\.)?mms-gaming\.com$ [NC]
+RewriteRule ^(.*)$ https://sites.mms-gaming.com/$1 [R=301,L,QSA]
+
+# For search engines and AI agents.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
+RewriteRule ^\.well-known/mcp(/server-card)?\.json$ server-card.php [L]
+</IfModule>
