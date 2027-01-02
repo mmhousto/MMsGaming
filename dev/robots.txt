@@ -1,4 +1,15 @@
+# Only the portal's home page is for search engines and AI agents, plus the
+# files that describe it. Accounts, orders and payments stay off limits.
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /$
+Allow: /sitemap.xml$
+Allow: /llms.txt$
+Allow: /.well-known/mcp
+Allow: /css/
+Allow: /js/
+Allow: /img/
+Allow: /Icons/
 Disallow: /
+
+Sitemap: https://dev.mms-gaming.com/sitemap.xml

@@ -59,7 +59,7 @@ test('MCP: initialize, list tools, call each one', async ({ request }) => {
 
   const list = await rpc(request, { jsonrpc: '2.0', id: 2, method: 'tools/list' });
   const names = list.json.result.tools.map((t) => t.name);
-  expect(names).toEqual(['list_games', 'get_game', 'list_blog_posts', 'get_services', 'get_contact_info', 'list_pages']);
+  expect(names).toEqual(['list_games', 'get_game', 'list_blog_posts', 'get_services', 'get_order_options', 'get_contact_info', 'list_pages']);
   for (const tool of list.json.result.tools) {
     expect(tool.inputSchema.type, tool.name).toBe('object');
     expect(tool.annotations.readOnlyHint, tool.name).toBe(true);

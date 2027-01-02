@@ -12,6 +12,11 @@ $routes = [
     '/mcp/' => ['mcp.php', []],
     '/.well-known/mcp/server-card.json' => ['mcp.php', ['card' => '1']],
     '/.well-known/mcp.json' => ['mcp.php', ['card' => '1']],
+    // dev/.htaccess
+    '/dev/sitemap.xml' => ['dev/sitemap.php', []],
+    '/dev/llms.txt' => ['dev/llms.php', []],
+    '/dev/.well-known/mcp/server-card.json' => ['dev/server-card.php', []],
+    '/dev/.well-known/mcp.json' => ['dev/server-card.php', []],
 ];
 // sites/.htaccess
 $routes += [
