@@ -8,7 +8,8 @@
 (function () {
   'use strict';
   // Chrome 150 moved the API to document.modelContext; 152 removed the navigator one.
-  var contexts = [document.modelContext, window.navigator.modelContext].filter(function (mc, i, all) {
+  // The draft standard has since renamed it window.toolManager.
+  var contexts = [window.toolManager, document.modelContext, window.navigator.modelContext].filter(function (mc, i, all) {
     return mc && typeof mc.registerTool === 'function' && all.indexOf(mc) === i;
   });
   var source = document.getElementById('dp-agent-data');
@@ -61,8 +62,22 @@
   function problem(e) {
     if (window.console) console.warn('WebMCP tool not registered:', e);
   }
+  // toolManager takes the description, schemas and hints in a group of their own.
+  function forToolManager(tool) {
+    return {
+      name: tool.name,
+      naturalLanguageProperties: {
+        description: tool.description,
+        inputSchema: tool.inputSchema,
+        outputSchema: { type: 'object' },
+        annotations: { effectHint: tool.annotations.readOnlyHint ? 'none' : 'modifies', outputTrustHint: 'trusted', audienceHint: 'user' }
+      },
+      execute: tool.execute
+    };
+  }
   contexts.forEach(function (mc) {
     tools.forEach(function (tool) {
+      if (mc === window.toolManager) tool = forToolManager(tool);
       try {
         // Newer versions return a promise.
         Promise.resolve(mc.registerTool(tool)).catch(problem);

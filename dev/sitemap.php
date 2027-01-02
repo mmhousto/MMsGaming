@@ -8,6 +8,9 @@
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../lib/sitemap.php';
 
+// Same answer for everyone: no session cookie on a response that caches may keep.
+header_register_callback(fn () => header_remove('Set-Cookie'));
+
 $entries = [
     DEV_URL . '/' => ['files' => [__DIR__ . '/index.php'], 'data' => json_encode(DEV_SERVICES)],
 ];

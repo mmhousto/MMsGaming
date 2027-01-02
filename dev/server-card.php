@@ -10,5 +10,8 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
     header('Allow: GET, HEAD');
     exit;
 }
+require_once __DIR__ . '/../config.php'; // first: it sets a header callback of its own
+// Same answer for everyone: no session cookie on a response that caches may keep.
+header_register_callback(fn () => header_remove('Set-Cookie'));
 $_GET['card'] = '1';
 require __DIR__ . '/../mcp.php';

@@ -36,6 +36,16 @@ test('llms.txt has every service on the page, with its price', async ({ request 
   for (const key of onPage) expect(body).toContain(`?service=${key})`);
 });
 
+test('files that caches may keep never carry a session cookie', async ({ playwright, baseURL }) => {
+  const fresh = await playwright.request.newContext({ baseURL });
+  for (const p of ['sitemap.xml', 'llms.txt', '.well-known/mcp/server-card.json']) {
+    const res = await fresh.get('/dev/' + p);
+    expect(res.status(), p).toBe(200);
+    expect(res.headers()['set-cookie'], p).toBeUndefined();
+  }
+  await fresh.dispose();
+});
+
 test('the home page gives agents Markdown and a Link header; browsers still get the page', async ({ request }) => {
   const md = await request.get('/dev/', { headers: { Accept: 'text/markdown' } });
   expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
@@ -82,12 +92,14 @@ test('the MCP server card describes the studio’s real endpoint, which lists wh
   expect(options.find((o) => o.service === 'development').price).toBe('Quoted per project (quoted first)');
 });
 
-for (const where of ['document', 'navigator']) {
-  test(`browser tools (WebMCP) register on ${where}.modelContext and only open the order page`, async ({ page }) => {
+for (const where of ['window.toolManager', 'document.modelContext', 'navigator.modelContext']) {
+  test(`browser tools (WebMCP) register on ${where} and only open the order page`, async ({ page }) => {
     await page.addInitScript((on) => {
       // @ts-ignore
       window.__tools = {};
-      Object.defineProperty(on === 'document' ? document : navigator, 'modelContext', {
+      const [owner, name] = on.split('.');
+      // @ts-ignore
+      Object.defineProperty(window[owner], name, {
         // @ts-ignore
         value: { registerTool: async (tool) => { window.__tools[tool.name] = tool; } },
       });
