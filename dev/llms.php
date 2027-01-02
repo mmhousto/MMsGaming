@@ -25,6 +25,12 @@ foreach ($groups as $group => $options) {
     }
 }
 
+$out .= "\n## Downloads\n\n";
+foreach (DEV_PRODUCTS as $key => $p) {
+    $out .= '- [' . $p['name'] . '](' . DEV_URL . '/downloads#' . $key . '): ' . dev_money($p['price']) . '. ' . $p['summary'] . "\n";
+}
+$out .= '- [Free build check](' . DEV_URL . "/build-check): checks an APK, AAB, IPA, web or desktop game build in the browser; nothing is uploaded.\n";
+
 $out .= "\n## Contact\n\n";
 $out .= '- Email: ' . SITE_EMAIL . "\n";
 $out .= '- Phone: ' . SITE_PHONE . "\n";

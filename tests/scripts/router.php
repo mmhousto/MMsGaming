@@ -13,6 +13,8 @@ $routes = [
     '/.well-known/mcp/server-card.json' => ['mcp.php', ['card' => '1']],
     '/.well-known/mcp.json' => ['mcp.php', ['card' => '1']],
     // dev/.htaccess
+    '/dev/build-check' => ['dev/build-check.php', []],
+    '/dev/downloads' => ['dev/products.php', []],
     '/dev/sitemap.xml' => ['dev/sitemap.php', []],
     '/dev/llms.txt' => ['dev/llms.php', []],
     '/dev/.well-known/mcp/server-card.json' => ['dev/server-card.php', []],

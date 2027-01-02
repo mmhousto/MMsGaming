@@ -20,6 +20,7 @@ define('PAYPAL_RECEIVER', 'seller@example.com');
 // Developer portal: who may use dev/admin.php, and where press kits go.
 define('DEV_ADMIN_EMAILS', 'studio-admin@example.com');
 define('DEV_UPLOAD_DIR', '$CONF_DIR/dev-uploads');
+define('DEV_PRODUCT_DIR', '/tmp/mmsg-test-products'); // filled by dev-products.spec.js
 PHP
 
 export MMSG_CONFIG="$CONF"

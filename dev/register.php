@@ -7,9 +7,10 @@ require_once __DIR__ . '/../templates/dev-layout.php';
 // wording, and signing in later goes straight to the website order form.
 $service = $_POST['service'] ?? $_GET['service'] ?? '';
 $website = is_string($service) && dev_is_website($service);
-$orderPage = $website ? 'order-new.php?service=' . $service : '';
+$product = is_string($service) && dev_is_product($service);
+$orderPage = $website ? 'order-new.php?service=' . $service : ($product ? 'products.php' : '');
 if (dev_current($link)) {
-    header('Location: ' . ($website ? $orderPage : 'dashboard.php'));
+    header('Location: ' . ($orderPage !== '' ? $orderPage : 'dashboard.php'));
     exit;
 }
 
@@ -50,7 +51,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 $errors['form'] = $err;
             } else {
                 $done = true;
-                if ($website) {
+                if ($orderPage !== '') {
                     $_SESSION['dev_next'] = $orderPage;
                 }
             }
@@ -66,15 +67,15 @@ dev_page_start($website ? 'Create your account' : 'Create a developer account', 
       <h1>Check your email</h1>
       <p>We sent a link to <strong><?= e($in['email']) ?></strong>. Click it to confirm your email address, then sign in to place your first order.</p>
       <p class="dp-muted dp-small">The link works for <?= DEV_LINK_HOURS ?> hours. No email? Check your spam folder, or sign in and ask for a new link.</p>
-      <p><a class="dp-btn" href="login.php<?= $website ? '?next=' . e(rawurlencode($orderPage)) : '' ?>">Sign in</a></p>
+      <p><a class="dp-btn" href="login.php<?= $orderPage !== '' ? '?next=' . e(rawurlencode($orderPage)) : '' ?>">Sign in</a></p>
     </div>
   <?php else: ?>
     <div class="dp-card">
-      <h1><?= $website ? 'Create your account' : 'Create a developer account' ?></h1>
-      <p class="dp-muted"><?= $website ? 'Step 1 of 2: your account, so you can order your website and follow its progress.' : 'Order marketing, publishing and development for your game, and track every order.' ?></p>
+      <h1><?= $orderPage !== '' ? 'Create your account' : 'Create a developer account' ?></h1>
+      <p class="dp-muted"><?= $product ? 'Step 1 of 2: your account, so you can get your download again whenever you need it.' : ($website ? 'Step 1 of 2: your account, so you can order your website and follow its progress.' : 'Order marketing, publishing and development for your game, and track every order.') ?></p>
       <?php if (isset($errors['form'])): ?><div class="dp-banner dp-bad" role="alert"><?= e($errors['form']) ?></div><?php endif; ?>
       <form class="dp-form" method="post" action="register.php" novalidate>
-        <?php if ($website): ?><input type="hidden" name="service" value="<?= e($service) ?>"><?php endif; ?>
+        <?php if ($orderPage !== ''): ?><input type="hidden" name="service" value="<?= e($service) ?>"><?php endif; ?>
         <label for="name">Your name</label>
         <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required value="<?= e($in['name']) ?>"<?= dev_field_aria($errors, 'name') ?>>
         <?= dev_field_error($errors, 'name') ?>
@@ -104,7 +105,7 @@ dev_page_start($website ? 'Create your account' : 'Create a developer account', 
           <button type="submit" class="dp-btn dp-btn-block">Create account</button>
         </div>
       </form>
-      <p class="dp-or">Already have an account? <a href="login.php<?= $website ? '?next=' . e(rawurlencode($orderPage)) : '' ?>">Sign in</a></p>
+      <p class="dp-or">Already have an account? <a href="login.php<?= $orderPage !== '' ? '?next=' . e(rawurlencode($orderPage)) : '' ?>">Sign in</a></p>
     </div>
   <?php endif; ?>
 </div>

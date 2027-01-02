@@ -218,3 +218,35 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
   .dp-dl dd { margin-bottom: 8px; }
   .dp-brand img { height: 48px; }
 }
+
+/* Free build check (dev/build-check.php) and downloads (dev/products.php) */
+.dp-wide { max-width: 820px; margin: 0 auto; }
+.dp-wide > h2 { margin-top: 36px; }
+.dp-products .dp-service { text-align: left; scroll-margin-top: 16px; }
+.dp-products .dp-service h2 { margin: 4px 0; }
+.dp-products .dp-service p { flex: none; }
+.dp-products .dp-service form { margin: 0; }
+.dp-products .dp-service .bc-list { flex: 1; }
+.bc-list { padding-left: 20px; margin: 0 0 16px; }
+.bc-list li { margin: 6px 0; }
+.bc-drop { background: var(--card); border: 2px dashed #8fa3c4; border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+.bc-drop.is-over { border-color: var(--blue); background: #eef5ff; }
+.bc-drop p { margin: 0 0 8px; }
+.bc-drop .dp-cta { margin: 16px 0; }
+.bc-drop label { position: relative; cursor: pointer; }
+.bc-drop input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; }
+.bc-drop label:focus-within { outline: 3px solid var(--sky); outline-offset: 2px; }
+.bc-status { font-weight: 700; min-height: 1.5em; margin: 16px 0 0; }
+.bc-bad, .bc-result .block > h3, .bc-result h2.block, .bc-result .verdict.block { color: var(--bad); }
+.bc-result .verdict { font-size: 1.4rem; font-weight: 800; margin: 4px 0 12px; }
+.bc-result .verdict.ok { color: var(--ok); }
+.bc-result h2 { margin: 28px 0 10px; }
+.bc-result h2 span, .bc-result dt, .bc-result .rules { color: var(--muted); }
+.bc-result h2.warn, .bc-result .verdict.warn { color: var(--warn); }
+.bc-result dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 20px; }
+.bc-result dt { font-size: 0.85rem; }
+.bc-result dd { margin: 0; overflow-wrap: anywhere; }
+.bc-result article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+.bc-result article h3 { overflow-wrap: anywhere; }
+.bc-result article p { margin: 6px 0; }
+.bc-result .where { font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }

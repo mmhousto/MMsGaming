@@ -24,6 +24,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['cancel']) && 
 $svc = dev_service($order['service']);
 $words = dev_order_words($order['service']);
 $website = dev_is_website($order['service']);
+$product = dev_is_product($order['service']);
 $events = dev_order_events($link, (int) $order['id']);
 $trailers = array_filter(explode("\n", (string) $order['trailer_urls']));
 $status = $order['status'];
@@ -45,7 +46,7 @@ dev_page_start('Order ' . $order['ref'], ['account' => $acct, 'nav' => 'orders']
 <div class="dp-head">
   <div>
     <p class="dp-muted" style="margin:0"><a href="dashboard.php">My orders</a> /</p>
-    <h1><?= e($svc ? $svc['name'] : $order['service']) ?> · <?= e($order['game_title']) ?></h1>
+    <h1><?= e($svc ? $svc['name'] : $order['service']) ?><?= $product ? '' : ' · ' . e($order['game_title']) ?></h1>
     <p class="dp-muted" style="margin:4px 0 0">Order <?= e($order['ref']) ?> · placed <?= e(dev_date_label(substr($order['created_at'], 0, 10))) ?></p>
   </div>
   <?= dev_badge($status) ?>
@@ -59,7 +60,7 @@ dev_page_start('Order ' . $order['ref'], ['account' => $acct, 'nav' => 'orders']
     <div class="dp-card">
       <h2>Details</h2>
       <dl class="dp-dl">
-        <dt>Service</dt><dd><?= e($svc ? $svc['name'] : $order['service']) ?></dd>
+        <dt><?= $product ? 'Product' : 'Service' ?></dt><dd><?= e($svc ? $svc['name'] : $order['service']) ?></dd>
         <dt>Price</dt><dd><?= $order['amount'] !== null ? e(dev_money($order['amount'])) : 'We’ll send you a quote' ?></dd>
         <dt><?= e($words['date']) ?></dt><dd><?= e(dev_order_dates($order)) ?></dd>
         <dt><?= e($words['subject']) ?></dt><dd><?= e($order['game_title']) ?><?php if ($order['game_url'] !== ''): ?> · <a href="<?= e($order['game_url']) ?>" target="_blank" rel="noopener noreferrer"><?= e(lcfirst($words['link'])) ?></a><?php endif; ?></dd>
@@ -84,7 +85,7 @@ dev_page_start('Order ' . $order['ref'], ['account' => $acct, 'nav' => 'orders']
       <div class="dp-card dp-pay">
         <h2>Pay for your order</h2>
         <div class="dp-price"><?= e(dev_money($order['amount'])) ?></div>
-        <p class="dp-muted dp-small">PayPal, Venmo, debit or credit card. Work starts once PayPal confirms the payment.</p>
+        <p class="dp-muted dp-small">PayPal, Venmo, debit or credit card. <?= $product ? 'Your download is ready as soon as PayPal confirms the payment.' : 'Work starts once PayPal confirms the payment.' ?></p>
         <?php if ($paypalReady): ?>
           <form method="post" action="https://www.paypal.com/cgi-bin/webscr">
             <?php foreach (dev_paypal_fields($order) as $k => $v): ?>
@@ -110,7 +111,18 @@ dev_page_start('Order ' . $order['ref'], ['account' => $acct, 'nav' => 'orders']
         </form>
       </div>
     <?php endif; ?>
-    <?php if ($nowIndex !== false || $status === 'refunded' || $order['paid_at'] !== null): ?>
+    <?php if ($product && dev_can_download($order)): ?>
+      <div class="dp-card dp-pay">
+        <h2>Your download</h2>
+        <?php if (dev_product_path($order['service']) !== null): ?>
+          <p><a class="dp-btn dp-btn-block" href="product-download.php?ref=<?= e($order['ref']) ?>">Download <?= e($svc['name']) ?></a></p>
+          <p class="dp-muted dp-small">You can come back for it any time, and you always get the newest version.</p>
+        <?php else: ?>
+          <p>We are updating this file. Please try again in an hour, or email <?= e(SITE_EMAIL) ?>.</p>
+        <?php endif; ?>
+      </div>
+    <?php endif; ?>
+    <?php if (!$product && ($nowIndex !== false || $status === 'refunded' || $order['paid_at'] !== null)): ?>
       <div class="dp-card">
         <h2>Progress</h2>
         <ol class="dp-progress">
